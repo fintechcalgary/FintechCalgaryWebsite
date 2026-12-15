@@ -16,6 +16,11 @@ import {
 } from "@/lib/eventRegistration";
 import StatusBadge from "@/components/ui/StatusBadge";
 import EmptyState from "@/components/ui/EmptyState";
+import {
+  getEventTypeLabel,
+  shouldShowEventTypeBadge,
+} from "@/lib/eventHelpers";
+import { EVENT_TYPE } from "@/lib/constants";
 
 export default function EventsPageClient({ initialEvents }) {
   const [filter, setFilter] = useState("all");
@@ -38,10 +43,13 @@ export default function EventsPageClient({ initialEvents }) {
         if (filter !== "partner" && isPartner) return false;
 
         if (filter === "upcoming") return isUpcoming;
-        else if (filter === "past") return isPast;
-        else if (filter === "partner") return isPartner;
+        if (filter === "past") return isPast;
+        if (filter === "partner") return isPartner;
+        if (filter === "competitions") {
+          return event.eventType === EVENT_TYPE.COMPETITION;
+        }
 
-        // "all" filter (show all events except partner)
+        // "all" filter (show all non-partner listings)
         return true;
       })
       .sort((a, b) => {
@@ -66,25 +74,37 @@ export default function EventsPageClient({ initialEvents }) {
   const pageContent = useMemo(() => {
     const headings = {
       all: {
-        title: "Events and Webinars",
-        description: "Explore all our past and upcoming events and webinars.",
+        title: "Events, Webinars & Competitions",
+        description:
+          "Explore our past and upcoming events, webinars, and competitions.",
+        emptyMessage:
+          "No events, webinars, or competitions match the selected filter.",
       },
       upcoming: {
         title: "Upcoming Events and Webinars",
         description:
           "Check out our upcoming events and webinars and register now.",
+        emptyMessage: "No upcoming events or webinars match the selected filter.",
       },
       past: {
         title: "Past Events and Webinars",
         description:
           "Take a look at our past events and webinars and what we've accomplished.",
+        emptyMessage: "No past events or webinars match the selected filter.",
       },
       partner: {
         title: "Partner Events",
         description: "Explore all of our partner events.",
+        emptyMessage: "No partner events match the selected filter.",
+      },
+      competitions: {
+        title: "Competitions",
+        description:
+          "Case comps, hackathons, and other fintech competitions hosted by FinTech Calgary.",
+        emptyMessage: "No competitions match the selected filter.",
       },
     };
-    return headings[filter];
+    return headings[filter] ?? headings.all;
   }, [filter]);
 
   // Memoize filter change handler
@@ -108,9 +128,10 @@ export default function EventsPageClient({ initialEvents }) {
             onChange={handleFilterChange}
             className="form-input form-input-auto"
           >
-            <option value="all">All Events & Webinars</option>
+            <option value="all">All Events, Webinars & Competitions</option>
             <option value="upcoming">Upcoming Events & Webinars</option>
             <option value="past">Past Events & Webinars</option>
+            <option value="competitions">Competitions</option>
             <option value="partner">Partner Events</option>
           </select>
         </div>
@@ -154,13 +175,13 @@ export default function EventsPageClient({ initialEvents }) {
                       >
                         {isUpcoming ? "Upcoming" : "Past"}
                       </StatusBadge>
-                      {event.eventType === "webinar" && (
+                      {shouldShowEventTypeBadge(event.eventType) && (
                         <StatusBadge
                           tone="primary"
                           size="sm"
                           className="backdrop-blur-md justify-center"
                         >
-                          Webinar
+                          {getEventTypeLabel(event.eventType)}
                         </StatusBadge>
                       )}
                     </div>
@@ -209,7 +230,7 @@ export default function EventsPageClient({ initialEvents }) {
             minHeightClass="min-h-[400px]"
             className="mt-12 animate-fadeIn"
           >
-            No events or webinars available for the selected filter.
+            {pageContent.emptyMessage}
           </EmptyState>
         )}
       </PublicPageFrame>

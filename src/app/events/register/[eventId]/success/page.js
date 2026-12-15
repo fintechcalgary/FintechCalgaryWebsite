@@ -4,15 +4,15 @@ import { motion } from "framer-motion";
 import { FiCheck } from "react-icons/fi";
 import BackLink from "@/components/ui/BackLink";
 import PublicPageShell from "@/components/layout/PublicPageShell";
+import { PublicPageFrame } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
 
 export default function RegistrationSuccess() {
 
   return (
     <PublicPageShell title="Registration Successful | FinTech Calgary">
-
-      <div className="relative flex-grow flex items-center justify-center">
-        <div className="relative z-10 w-full max-w-2xl px-4">
+      <PublicPageFrame>
+        <div className="mx-auto w-full max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -37,7 +37,7 @@ export default function RegistrationSuccess() {
             </div>
           </motion.div>
         </div>
-      </div>
+      </PublicPageFrame>
     </PublicPageShell>
   );
 }

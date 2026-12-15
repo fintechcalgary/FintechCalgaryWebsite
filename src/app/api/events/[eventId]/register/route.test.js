@@ -98,6 +98,35 @@ describe("POST /api/events/[eventId]/register", () => {
     expect(data.error).toBe("Already registered for this event");
   });
 
+  it("returns 400 when required custom answers are missing", async () => {
+    mockDbWithEvent({
+      title: "Case Competition",
+      date: "2025-06-01",
+      customQuestions: [
+        {
+          id: "resume",
+          label: "Upload resume",
+          type: "file",
+          required: true,
+        },
+      ],
+    });
+
+    const res = await POST(
+      createRegisterRequest({
+        email: "user@example.com",
+        name: "User",
+        customAnswers: {},
+      }),
+      { params: Promise.resolve({ eventId: EVENT_ID }) },
+    );
+    const data = await res.json();
+
+    expect(res.status).toBe(400);
+    expect(data.error).toMatch(/Upload resume/);
+    expect(registerForEvent).not.toHaveBeenCalled();
+  });
+
   it("registers user and sends confirmation email", async () => {
     mockDbWithEvent({ title: "Summit", date: "2025-06-01", time: "10:00" });
     isUserRegistered.mockResolvedValue(false);

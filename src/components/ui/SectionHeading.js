@@ -73,9 +73,17 @@ export function PageHeading({
 
 export const PageTitle = PageHeading;
 
-export function AdminPageTitle({ className = "", children, ...props }) {
+export function AdminPageTitle({
+  className = "",
+  sizeClass = "",
+  children,
+  ...props
+}) {
   return (
-    <h1 className={`heading-accent ${className}`.trim()} {...props}>
+    <h1
+      className={`heading-accent ${sizeClass} ${className}`.trim()}
+      {...props}
+    >
       {children}
     </h1>
   );

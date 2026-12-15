@@ -1,6 +1,6 @@
 /* Default field chrome for native inputs (modals/dashboard use .fc-form-input instead). */
 @layer base {
-  input:not([type="file"]),
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
   textarea,
   select {
     @apply w-full rounded-lg border border-gray-700/50 bg-gray-900/50 px-4 py-3 text-white shadow-sm shadow-black/10 backdrop-blur-sm ring-0 placeholder:text-gray-400 transition-[border-color] duration-200 focus:border-primary focus:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-primary/25;
@@ -11,9 +11,9 @@
     appearance: none;
   }
 
-  input:not([type="file"]):-webkit-autofill,
-  input:not([type="file"]):-webkit-autofill:hover,
-  input:not([type="file"]):-webkit-autofill:focus,
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill,
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill:hover,
+  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill:focus,
   textarea:-webkit-autofill,
   textarea:-webkit-autofill:hover,
   textarea:-webkit-autofill:focus,
@@ -106,13 +106,39 @@
     @apply space-y-1;
   }
 
-  .input-group label,
-  .fc-input-group label {
+  .input-group > label:not(.file-dropzone-label),
+  .fc-input-group > label:not(.file-dropzone-label) {
     @apply mb-1.5 block text-sm font-medium text-gray-300 transition-[color] duration-200;
   }
 
-  .input-group:focus-within label,
-  .fc-input-group:focus-within label {
+  .input-group:focus-within > label:not(.file-dropzone-label),
+  .fc-input-group:focus-within > label:not(.file-dropzone-label) {
     @apply text-primary;
+  }
+
+  /* Checkboxes — excluded from full-width field chrome above */
+  .form-checkbox,
+  .fc-form-checkbox {
+    @apply inline-flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded border-2 border-gray-600 bg-transparent text-white transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30;
+  }
+
+  .form-checkbox[data-checked="true"],
+  .fc-form-checkbox[data-checked="true"] {
+    @apply border-primary bg-primary;
+  }
+
+  .form-checkbox-input,
+  .fc-form-checkbox-input {
+    @apply sr-only;
+  }
+
+  .form-checkbox-row,
+  .fc-form-checkbox-row {
+    @apply flex items-center gap-3 rounded-xl border border-gray-700/40 bg-gray-800/30 px-3 py-2.5;
+  }
+
+  .form-checkbox-label,
+  .fc-form-checkbox-label {
+    @apply cursor-pointer text-sm font-medium text-gray-300;
   }
 }

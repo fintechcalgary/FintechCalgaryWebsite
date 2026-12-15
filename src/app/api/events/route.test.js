@@ -112,6 +112,33 @@ describe("POST /api/events", () => {
     expect(data.error).toMatch(/Missing required fields/);
   });
 
+  it("returns 400 when custom questions exceed the limit", async () => {
+    getServerSession.mockResolvedValue({
+      user: { id: "user-1", role: USER_ROLES.EVENTS },
+    });
+
+    const res = await POST(
+      createJsonRequest({
+        title: "FinTech Summit",
+        description: "Annual summit",
+        date: "2025-06-01",
+        time: "10:00",
+        isPartner: false,
+        customQuestions: Array.from({ length: 6 }, (_, i) => ({
+          id: `${i}`,
+          label: `Q${i}`,
+          type: "text",
+          required: false,
+        })),
+      }),
+    );
+    const data = await res.json();
+
+    expect(res.status).toBe(400);
+    expect(data.error).toMatch(/up to 5/);
+    expect(createEvent).not.toHaveBeenCalled();
+  });
+
   it("creates event when authorized with valid payload", async () => {
     getServerSession.mockResolvedValue({
       user: { id: "user-1", role: USER_ROLES.EVENTS },

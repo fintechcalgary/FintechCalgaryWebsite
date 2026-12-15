@@ -8,6 +8,10 @@ import sgMail from "@sendgrid/mail";
 import { ObjectId } from "mongodb";
 import { apiResponse, requireAdmin, withErrorHandler } from "@/lib/api-helpers";
 import logger from "@/lib/logger";
+import {
+  normalizeCustomAnswers,
+  validateCustomAnswers,
+} from "@/lib/eventCustomQuestions";
 
 sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
@@ -38,6 +42,19 @@ export const POST = withErrorHandler(async (req, { params }) => {
   if (!isRegistrationOpen(event)) {
     return apiResponse.badRequest(REGISTRATION_CLOSED_MESSAGE);
   }
+
+  const customAnswersError = validateCustomAnswers(
+    event.customQuestions,
+    registrationData.customAnswers,
+  );
+  if (customAnswersError) {
+    return apiResponse.badRequest(customAnswersError);
+  }
+
+  registrationData.customAnswers = normalizeCustomAnswers(
+    event.customQuestions,
+    registrationData.customAnswers,
+  );
 
   const alreadyRegistered = await isUserRegistered(
     db,

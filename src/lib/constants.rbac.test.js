@@ -42,6 +42,7 @@ describe("RBAC constants", () => {
     expect(PARTNER_APPLICATION_STATUS.ACCEPTED).toBe("accepted");
     expect(PARTNER_APPLICATION_STATUS.PENDING).toBe("pending");
     expect(EVENT_TYPE.WEBINAR).toBe("webinar");
+    expect(EVENT_TYPE.COMPETITION).toBe("competition");
     expect(API_ENDPOINTS.CHAT).toBe("/api/chat");
     expect(API_ENDPOINTS.PARTNERS_ORDER).toBe("/api/partners/order");
   });

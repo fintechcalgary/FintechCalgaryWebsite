@@ -10,6 +10,7 @@ export async function createEvent(db, event) {
     createdAt: new Date(),
     time: event.time, // Time represented by a string
     registrationOpen: event.registrationOpen !== false,
+    customQuestions: event.customQuestions || [],
     registrations: [],
   });
 }

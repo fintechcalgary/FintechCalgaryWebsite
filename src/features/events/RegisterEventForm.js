@@ -12,6 +12,9 @@ import {
   REGISTRATION_CLOSED_MESSAGE,
 } from "@/lib/eventRegistration";
 import { EVENT_TYPE } from "@/lib/constants";
+import { getRegisterButtonLabel, getRegisterTitle } from "@/lib/eventHelpers";
+import { validateCustomAnswers } from "@/lib/eventCustomQuestions";
+import CustomQuestionFields from "@/features/events/CustomQuestionFields";
 
 export default function RegisterEventForm({ eventId }) {
   const router = useRouter();
@@ -27,7 +30,10 @@ export default function RegisterEventForm({ eventId }) {
     companyName: "",
     companyRole: "",
   });
+  const [customAnswers, setCustomAnswers] = useState({});
+  const [customFieldErrors, setCustomFieldErrors] = useState({});
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -55,14 +61,33 @@ export default function RegisterEventForm({ eventId }) {
     });
   };
 
+  const handleCustomAnswerChange = (questionId, value) => {
+    setCustomAnswers((prev) => ({ ...prev, [questionId]: value }));
+    setCustomFieldErrors((prev) => ({ ...prev, [questionId]: "" }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+    setCustomFieldErrors({});
+
+    const validationError = validateCustomAnswers(
+      event?.customQuestions,
+      customAnswers,
+    );
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+
+    setSubmitting(true);
     try {
       const payload = {
         ...formData,
         isUofCStudent: formData.isUofCStudent === "yes",
         ucid: formData.isUofCStudent === "yes" ? formData.ucid : "",
         school: formData.isUofCStudent === "no" ? formData.school : "",
+        customAnswers,
       };
 
       const response = await fetch(`/api/events/${eventId}/register`, {
@@ -78,21 +103,21 @@ export default function RegisterEventForm({ eventId }) {
         throw new Error(data.error || "Failed to register");
       }
 
-      // Redirect to success page or back to event
       router.push(`/events/register/${eventId}/success`);
     } catch (err) {
       setError(err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   if (loading) {
-    return <LoadingState fullScreen />;
+    return <LoadingState className="py-20" />;
   }
 
   if (event && !isRegistrationOpen(event)) {
     return (
-      <div className="min-h-screen flex items-center justify-center py-8 px-4">
-        <div className="w-full max-w-2xl">
+      <div className="mx-auto w-full max-w-2xl">
           <BackLink
             href={`/events/${eventId}`}
             label="Back to Event"
@@ -106,14 +131,12 @@ export default function RegisterEventForm({ eventId }) {
             <p className="text-muted mt-3">{event.title}</p>
           </div>
         </div>
-      </div>
     );
   }
 
-  if (error) {
+  if (error && !event) {
     return (
-      <div className="min-h-screen flex items-center justify-center py-8 px-4">
-        <div className="w-full max-w-2xl">
+      <div className="mx-auto w-full max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -152,28 +175,24 @@ export default function RegisterEventForm({ eventId }) {
               </div>
             </div>
           </motion.div>
-        </div>
       </div>
     );
   }
 
+  const customQuestionCount = event?.customQuestions?.length || 0;
+
   return (
-    <div className="min-h-screen flex items-center justify-center py-8 px-4">
-      <div className="w-full max-w-4xl">
-        <BackLink href="/" label="Back to Home" />
+    <div className="mx-auto w-full max-w-4xl">
+        <BackLink href={`/events/${eventId}`} label="Back to Event" />
 
         <div className={`${GLASS_CARD_CLASS} p-6 shadow-xl md:p-8`.trim()}>
           <PageTitle sizeClass="mb-4 text-2xl md:text-3xl">
-            {event && event.eventType === EVENT_TYPE.WEBINAR
-              ? "Register for Webinar"
-              : "Register for Event"}
+            {getRegisterTitle(event?.eventType)}
           </PageTitle>
 
           {event && (
             <div className="mb-6 p-3 bg-gray-900/50 rounded-lg border border-gray-700/50">
-              <h2 className="mb-1 text-lg">
-                {event.title}
-              </h2>
+              <h2 className="mb-1 text-lg">{event.title}</h2>
               <p className="text-muted">
                 {new Date(event.date + "T00:00:00").toLocaleDateString(
                   "en-US",
@@ -182,180 +201,216 @@ export default function RegisterEventForm({ eventId }) {
                     year: "numeric",
                     month: "long",
                     day: "numeric",
-                  }
+                  },
                 )}
               </p>
+              {customQuestionCount > 0 && (
+                <p className="text-muted mt-2 text-sm">
+                  This registration includes {customQuestionCount} additional
+                  question{customQuestionCount === 1 ? "" : "s"}.
+                </p>
+              )}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="input-group">
-                <label>Name</label>
-                <input
-                  type="text"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  required
-                  placeholder="Your full name"
-                />
+          {error ? (
+            <div className={`${ALERT_ERROR_CLASS} mb-6`} role="alert">
+              <p className="text-gray-200 text-sm">{error}</p>
+            </div>
+          ) : null}
+
+          <form onSubmit={handleSubmit} className="space-y-8">
+            <section className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold text-white">
+                  Your information
+                </h3>
+                <p className="text-muted text-sm">
+                  Basic details we collect for every registration.
+                </p>
               </div>
 
-              <div className="input-group">
-                <label>Email</label>
-                <input
-                  type="email"
-                  value={formData.email}
-                  onChange={(e) =>
-                    setFormData({ ...formData, email: e.target.value })
-                  }
-                  required
-                  placeholder="Your email address"
-                />
-              </div>
-
-              {event && event.eventType === EVENT_TYPE.WEBINAR && (
-                <>
-                  <div className="input-group">
-                    <label>Company Name (if applicable)</label>
-                    <input
-                      type="text"
-                      value={formData.companyName}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          companyName: e.target.value,
-                        })
-                      }
-                      placeholder="Your company name"
-                    />
-                  </div>
-
-                  <div className="input-group">
-                    <label>Company Role/Position (if applicable)</label>
-                    <input
-                      type="text"
-                      value={formData.companyRole}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          companyRole: e.target.value,
-                        })
-                      }
-                      placeholder="Your role or position at the company"
-                    />
-                  </div>
-                </>
-              )}
-
-              <div className="input-group">
-                <label>
-                  Are you a University of Calgary student?{" "}
-                  <span className="text-red-400">*</span>
-                </label>
-                <select
-                  value={formData.isUofCStudent}
-                  onChange={(e) => handleStudentStatusChange(e.target.value)}
-                  required
-                >
-                  <option value="" disabled>
-                    Select an option
-                  </option>
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
-                </select>
-              </div>
-
-              <div className="input-group">
-                <label>
-                  Major <span className="text-red-400">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={formData.major}
-                  onChange={(e) =>
-                    setFormData({ ...formData, major: e.target.value })
-                  }
-                  required
-                  placeholder="Your major"
-                />
-              </div>
-
-              {formData.isUofCStudent === "yes" && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="input-group">
-                  <label>
-                    UCID{" "}
-                    {event?.eventType === EVENT_TYPE.WEBINAR ? (
-                      "(if applicable)"
-                    ) : (
-                      <span className="text-gray-500 font-normal">
-                        (Optional)
-                      </span>
-                    )}
-                  </label>
+                  <label>Name</label>
                   <input
                     type="text"
-                    value={formData.ucid}
+                    value={formData.name}
                     onChange={(e) =>
-                      setFormData({ ...formData, ucid: e.target.value })
-                    }
-                    placeholder="Your UCID (e.g., 12345678)"
-                  />
-                </div>
-              )}
-
-              {formData.isUofCStudent === "no" && (
-                <div className="input-group">
-                  <label>
-                    School <span className="text-red-400">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.school}
-                    onChange={(e) =>
-                      setFormData({ ...formData, school: e.target.value })
+                      setFormData({ ...formData, name: e.target.value })
                     }
                     required
-                    placeholder="Your school or university"
+                    placeholder="Your full name"
                   />
                 </div>
-              )}
-            </div>
 
-            <div className="input-group">
-              <label>Comments (Optional)</label>
-              <textarea
-                value={formData.comments}
-                onChange={(e) =>
-                  setFormData({ ...formData, comments: e.target.value })
-                }
-                placeholder="Any questions or comments?"
-                rows={3}
-                className="resize-none"
-              />
-            </div>
+                <div className="input-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    value={formData.email}
+                    onChange={(e) =>
+                      setFormData({ ...formData, email: e.target.value })
+                    }
+                    required
+                    placeholder="Your email address"
+                  />
+                </div>
+
+                {event && event.eventType === EVENT_TYPE.WEBINAR && (
+                  <>
+                    <div className="input-group">
+                      <label>Company Name (if applicable)</label>
+                      <input
+                        type="text"
+                        value={formData.companyName}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            companyName: e.target.value,
+                          })
+                        }
+                        placeholder="Your company name"
+                      />
+                    </div>
+
+                    <div className="input-group">
+                      <label>Company Role/Position (if applicable)</label>
+                      <input
+                        type="text"
+                        value={formData.companyRole}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            companyRole: e.target.value,
+                          })
+                        }
+                        placeholder="Your role or position at the company"
+                      />
+                    </div>
+                  </>
+                )}
+
+                <div className="input-group">
+                  <label>
+                    Are you a University of Calgary student?{" "}
+                    <span className="text-red-400">*</span>
+                  </label>
+                  <select
+                    value={formData.isUofCStudent}
+                    onChange={(e) => handleStudentStatusChange(e.target.value)}
+                    required
+                  >
+                    <option value="" disabled>
+                      Select an option
+                    </option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                  </select>
+                </div>
+
+                <div className="input-group">
+                  <label>
+                    Major <span className="text-red-400">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.major}
+                    onChange={(e) =>
+                      setFormData({ ...formData, major: e.target.value })
+                    }
+                    required
+                    placeholder="Your major"
+                  />
+                </div>
+
+                {formData.isUofCStudent === "yes" && (
+                  <div className="input-group">
+                    <label>
+                      UCID{" "}
+                      {event?.eventType === EVENT_TYPE.WEBINAR ? (
+                        "(if applicable)"
+                      ) : (
+                        <span className="text-gray-500 font-normal">
+                          (Optional)
+                        </span>
+                      )}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.ucid}
+                      onChange={(e) =>
+                        setFormData({ ...formData, ucid: e.target.value })
+                      }
+                      placeholder="Your UCID (e.g., 12345678)"
+                    />
+                  </div>
+                )}
+
+                {formData.isUofCStudent === "no" && (
+                  <div className="input-group">
+                    <label>
+                      School <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.school}
+                      onChange={(e) =>
+                        setFormData({ ...formData, school: e.target.value })
+                      }
+                      required
+                      placeholder="Your school or university"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className="input-group">
+                <label>Comments (Optional)</label>
+                <textarea
+                  value={formData.comments}
+                  onChange={(e) =>
+                    setFormData({ ...formData, comments: e.target.value })
+                  }
+                  placeholder="Any questions or comments?"
+                  rows={3}
+                  className="resize-none"
+                />
+              </div>
+            </section>
+
+            <CustomQuestionFields
+              questions={event?.customQuestions}
+              answers={customAnswers}
+              onChange={handleCustomAnswerChange}
+              fieldErrors={customFieldErrors}
+              onFieldError={(questionId, message) =>
+                setCustomFieldErrors((prev) => ({
+                  ...prev,
+                  [questionId]: message,
+                }))
+              }
+            />
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
               <Link
-                href="/"
+                href={`/events/${eventId}`}
                 className={`${BTN_DASHBOARD_CANCEL_CLASS} flex-1 !py-3 text-center`.trim()}
               >
                 Cancel
               </Link>
               <button
                 type="submit"
-                className={`${BTN_GRADIENT_PRIMARY_CLASS} flex-1 !px-4 !py-3`.trim()}
+                disabled={submitting}
+                className={`${BTN_GRADIENT_PRIMARY_CLASS} flex-1 !px-4 !py-3 disabled:opacity-60`.trim()}
               >
-                {event && event.eventType === EVENT_TYPE.WEBINAR
-                  ? "Register for Webinar"
-                  : "Register for Event"}
+                {submitting
+                  ? "Submitting..."
+                  : getRegisterButtonLabel(event?.eventType)}
               </button>
             </div>
           </form>
         </div>
-      </div>
     </div>
   );
 }

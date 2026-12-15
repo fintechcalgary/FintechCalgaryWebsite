@@ -64,6 +64,7 @@ export const UPLOAD_FOLDERS = {
   PARTNER_LOGOS: "partnerLogos", // partner application org logos
   PARTNER_DISPLAY_LOGOS: "partner-logos", // display partners on public page
   EVENT_IMAGES: "eventImages",
+  EVENT_REGISTRATION_ATTACHMENTS: "eventRegistrationAttachments",
   COMMUNITY_BANNERS: "communityBanners",
   EXECUTIVE_IMAGES: "executiveImages",
   ROLE_IMAGES: "roleImages",
@@ -110,6 +111,19 @@ export const FILE_TYPES = {
     ],
     EXTENSIONS: ["pdf", "jpg", "jpeg", "png", "docx", "doc", "eml"],
     MAX_SIZE: 15 * 1024 * 1024, // 15MB
+  },
+  REGISTRATION_ATTACHMENT: {
+    MIME_TYPES: [
+      "application/pdf",
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
+      "image/webp",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/msword",
+    ],
+    EXTENSIONS: ["pdf", "jpg", "jpeg", "png", "webp", "docx", "doc"],
+    MAX_SIZE: 10 * 1024 * 1024, // 10MB
   },
 };
 
@@ -277,15 +291,17 @@ export const PARTNER_APPLICATION_FIELD = {
   APPROVAL_STATUS: "approvalStatus",
 };
 
-/** Stored event.type values for events and webinars. */
+/** Stored event.type values for events, webinars, and competitions. */
 export const EVENT_TYPE = {
   EVENT: "event",
   WEBINAR: "webinar",
+  COMPETITION: "competition",
 };
 
 export const EVENT_TYPE_OPTIONS = [
   { value: EVENT_TYPE.EVENT, label: "Event" },
   { value: EVENT_TYPE.WEBINAR, label: "Webinar" },
+  { value: EVENT_TYPE.COMPETITION, label: "Competition" },
 ];
 
 // Contract Pipeline Stages (in order, from the contract approvals process flow)

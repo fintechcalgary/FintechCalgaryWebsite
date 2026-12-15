@@ -1,6 +1,14 @@
 "use client";
 import { linkAccent } from "@/lib/uiClassNames";
-import { ADMIN_PANEL_CLASS, BTN_GRADIENT_PRIMARY_CLASS, ICON_GLYPH_CLASS, MODAL_BODY_CLASS, MODAL_FILE_BTN_CLASS } from "@/lib/uiTokens";
+import {
+  ADMIN_PANEL_CLASS,
+  BTN_GRADIENT_PRIMARY_CLASS,
+  ICON_GLYPH_CLASS,
+  MODAL_BODY_CLASS,
+  MODAL_CALLOUT_CLASS,
+  MODAL_FILE_BTN_CLASS,
+  MODAL_SECTION_LABEL_CLASS,
+} from "@/lib/uiTokens";
 import { useState, useEffect, useCallback } from "react";
 import { getSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
@@ -35,6 +43,8 @@ import {
 } from "@/lib/eventRegistration";
 import EmptyState from "@/components/ui/EmptyState";
 import StatusBadge from "@/components/ui/StatusBadge";
+import CustomQuestionsEditor from "@/features/events/CustomQuestionsEditor";
+import { sanitizeCustomQuestions } from "@/lib/eventCustomQuestions";
 
 const initialFormData = (mode) => ({
   title: "",
@@ -45,6 +55,7 @@ const initialFormData = (mode) => ({
   images: [],
   eventType: EVENT_TYPE.EVENT,
   recordingUrl: "",
+  customQuestions: [],
   isPartner: mode === "partner",
 });
 
@@ -100,10 +111,15 @@ export default function Events({ mode }) {
       ? `${API_ENDPOINTS.EVENTS}/${editingEvent._id}`
       : API_ENDPOINTS.EVENTS;
 
+    const payload = {
+      ...formData,
+      customQuestions: sanitizeCustomQuestions(formData.customQuestions),
+    };
+
     // Include existing registrations when editing
     const body = editingEvent
-      ? { ...formData, registrations: editingEvent.registrations }
-      : formData;
+      ? { ...payload, registrations: editingEvent.registrations }
+      : payload;
 
     try {
       const response = await fetch(url, {
@@ -190,6 +206,7 @@ export default function Events({ mode }) {
       registrations: event.registrations?.length || 0,
       eventType: event.eventType || EVENT_TYPE.EVENT,
       recordingUrl: event.recordingUrl || "",
+      customQuestions: event.customQuestions || [],
       isPartner: event.isPartner || false,
     });
     setShowForm(true);
@@ -252,7 +269,9 @@ export default function Events({ mode }) {
         isOpen={showForm}
         onClose={resetForm}
         title={editingEvent ? "Edit Event" : "Create Event"}
-        size="lg"
+        maxWidth="max-w-3xl"
+        panelClassName="max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]"
+        bodyClassName="scrollbar-thin overscroll-y-contain"
         footer={
           <>
             <Button
@@ -260,7 +279,7 @@ export default function Events({ mode }) {
               variant="cancel"
               onClick={resetForm}
               disabled={uploading || submitting}
-              className="!flex-none"
+              className="w-full !flex-none sm:w-auto"
             >
               Cancel
             </Button>
@@ -269,7 +288,7 @@ export default function Events({ mode }) {
               form="eventForm"
               variant="primary"
               disabled={uploading || submitting}
-              className="!flex-none"
+              className="w-full !flex-none sm:w-auto"
             >
               {editingEvent ? <FiEdit2 className="h-4 w-4" /> : <FiPlus className="h-4 w-4" />}
               {uploading || submitting
@@ -281,84 +300,73 @@ export default function Events({ mode }) {
           </>
         }
       >
-        <form id="eventForm" onSubmit={handleSubmit} className={MODAL_BODY_CLASS}>
+        <form
+          id="eventForm"
+          onSubmit={handleSubmit}
+          className={`${MODAL_BODY_CLASS} space-y-8`.trim()}
+        >
           {submitError ? (
-            <div className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-3 text-sm text-red-200" role="alert">
+            <div
+              className="rounded-lg border border-red-500/50 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+              role="alert"
+            >
               {submitError}
             </div>
           ) : null}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-5 lg:gap-8">
-            {/* Primary fields — left on desktop */}
-            <div className="space-y-4 lg:col-span-3">
-              <div
-                className={`grid gap-4 ${
-                  formData.eventType === EVENT_TYPE.WEBINAR
-                    ? "sm:grid-cols-5"
-                    : "sm:grid-cols-2"
-                }`}
-              >
-                <div
-                  className={
-                    formData.eventType === EVENT_TYPE.WEBINAR ? "sm:col-span-2" : ""
+
+          <section className="space-y-4">
+            <h3 className={MODAL_SECTION_LABEL_CLASS}>Event details</h3>
+            <div className="space-y-4">
+              <div>
+                <label htmlFor="eventType" className="text-label">
+                  Event type
+                </label>
+                <select
+                  id="eventType"
+                  value={formData.eventType}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      eventType: e.target.value,
+                    })
                   }
+                  className="form-input"
+                  required
                 >
-                  <label
-                    htmlFor="eventType"
-                    
-                  >
-                    Event Type
+                  {EVENT_TYPE_OPTIONS.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {formData.eventType === EVENT_TYPE.WEBINAR ? (
+                <div>
+                  <label htmlFor="recordingUrl" className="text-label">
+                    Webinar link <span className="text-muted">(optional)</span>
                   </label>
-                  <select
-                    id="eventType"
-                    value={formData.eventType}
+                  <input
+                    id="recordingUrl"
+                    type="text"
+                    placeholder="https://… (can be added later)"
+                    value={formData.recordingUrl}
                     onChange={(e) =>
                       setFormData({
                         ...formData,
-                        eventType: e.target.value,
+                        recordingUrl: e.target.value,
                       })
                     }
                     className="form-input"
-                    required
-                  >
-                    {EVENT_TYPE_OPTIONS.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
-                {formData.eventType === EVENT_TYPE.WEBINAR ? (
-                  <div className="sm:col-span-3">
-                    <label
-                      htmlFor="recordingUrl"
-                      
-                    >
-                      Webinar Link (Optional)
-                    </label>
-                    <input
-                      id="recordingUrl"
-                      type="text"
-                      placeholder="Webinar link (can be added later)"
-                      value={formData.recordingUrl}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          recordingUrl: e.target.value,
-                        })
-                      }
-                      className="form-input"
-                    />
-                  </div>
-                ) : null}
-              </div>
+              ) : null}
 
               <div>
-                <label className="text-label">
-                  Title
-                </label>
+                <label className="text-label">Title</label>
                 <input
                   type="text"
-                  placeholder="Event Title"
+                  placeholder="Event title"
                   value={formData.title}
                   onChange={(e) =>
                     setFormData({ ...formData, title: e.target.value })
@@ -369,11 +377,9 @@ export default function Events({ mode }) {
               </div>
 
               <div>
-                <label className="text-label">
-                  Description
-                </label>
+                <label className="text-label">Description</label>
                 <textarea
-                  placeholder="Event Description"
+                  placeholder="What is this event about?"
                   value={formData.description}
                   onChange={(e) =>
                     setFormData({
@@ -381,131 +387,114 @@ export default function Events({ mode }) {
                       description: e.target.value,
                     })
                   }
-                  className="form-input min-h-[120px] lg:min-h-[160px]"
+                  className="form-input min-h-[112px] sm:min-h-[128px]"
                   required
                 />
               </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="text-label">
-                    Date
-                  </label>
-                  <input
-                    type="date"
-                    value={formData.date}
-                    onChange={(e) =>
-                      setFormData({ ...formData, date: e.target.value })
-                    }
-                    className="form-input"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="text-label">
-                    Time
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. 5:30PM-7:30PM"
-                    value={formData.time}
-                    onChange={(e) =>
-                      setFormData({ ...formData, time: e.target.value })
-                    }
-                    className="form-input"
-                    required
-                  />
-                </div>
-              </div>
             </div>
+          </section>
 
-            {/* Media / tip — right rail on desktop */}
-            <div className="flex flex-col gap-4 lg:col-span-2">
-              <div className="flex items-start gap-3 rounded-xl border border-primary/20 bg-primary/10 p-3">
-                <span className={`${ICON_GLYPH_CLASS} flex-shrink-0 pt-0.5`.trim()}>
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path
-                      fillRule="evenodd"
-                      d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z"
-                      clipRule="evenodd"
-                    />
-                  </svg>
-                </span>
-                <p className="text-muted text-xs leading-relaxed sm:text-sm">
-                  <span className="font-medium text-white">Tip:</span> Use
-                  high-resolution images. Include{" "}
-                  <span className="font-medium text-white">AM / PM</span> in the
-                  time.
-                </p>
-              </div>
-
-              <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-gray-700/50 bg-gray-900/40 p-4">
-                <label className="text-label">
-                  Images
-                </label>
+          <section className="space-y-4">
+            <h3 className={MODAL_SECTION_LABEL_CLASS}>Schedule</h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label className="text-label">Date</label>
                 <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handleImageUpload}
-                  className="hidden"
-                  id="eventImageUpload"
-                  multiple
-                  required={formData.images.length === 0}
+                  type="date"
+                  value={formData.date}
+                  onChange={(e) =>
+                    setFormData({ ...formData, date: e.target.value })
+                  }
+                  className="form-input"
+                  required
                 />
-                <label
-                  htmlFor="eventImageUpload"
-                  className={`${MODAL_FILE_BTN_CLASS} w-full justify-center ${uploading ? "pointer-events-none opacity-60" : ""}`.trim()}
-                >
-                  <FiImage className="h-5 w-5" />
-                  {uploading ? "Uploading..." : "Choose Images"}
-                </label>
-
-                {formData.images.length > 0 ? (
-                  <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-2">
-                    {formData.images.map((imageUrl, index) => (
-                      <div
-                        key={index}
-                        className="relative aspect-square w-full"
-                      >
-                        <Image
-                          src={imageUrl}
-                          alt={`Preview ${index + 1}`}
-                          className="rounded-lg border border-gray-700 object-cover"
-                          fill
-                          sizes="(max-width: 1024px) 33vw, 160px"
-                        />
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setFormData((prev) => ({
-                              ...prev,
-                              images: prev.images.filter((_, i) => i !== index),
-                              imageUrl:
-                                index === 0
-                                  ? prev.images[1] || ""
-                                  : prev.imageUrl,
-                            }))
-                          }
-                          className="absolute -right-2 -top-2 rounded-full bg-red-500 hover:bg-red-600 p-1.5 text-white"
-                        >
-                          <FiX size={12} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-muted mt-4 text-center text-xs">
-                    Add at least one image for the event banner.
-                  </p>
-                )}
+              </div>
+              <div>
+                <label className="text-label">Time</label>
+                <input
+                  type="text"
+                  placeholder="e.g. 5:30 PM – 7:30 PM"
+                  value={formData.time}
+                  onChange={(e) =>
+                    setFormData({ ...formData, time: e.target.value })
+                  }
+                  className="form-input"
+                  required
+                />
               </div>
             </div>
-          </div>
+            <p className={`${MODAL_CALLOUT_CLASS} text-muted text-xs sm:text-sm`}>
+              Include <span className="font-medium text-white">AM / PM</span> so
+              attendees know the exact time.
+            </p>
+          </section>
+
+          <section className="space-y-4">
+            <h3 className={MODAL_SECTION_LABEL_CLASS}>Banner images</h3>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageUpload}
+              className="hidden"
+              id="eventImageUpload"
+              multiple
+              required={formData.images.length === 0}
+            />
+            <label
+              htmlFor="eventImageUpload"
+              className={`${MODAL_FILE_BTN_CLASS} w-full justify-center sm:w-auto ${uploading ? "pointer-events-none opacity-60" : ""}`.trim()}
+            >
+              <FiImage className="h-5 w-5" />
+              {uploading ? "Uploading..." : "Choose images"}
+            </label>
+
+            {formData.images.length > 0 ? (
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {formData.images.map((imageUrl, index) => (
+                  <div key={index} className="relative aspect-square w-full">
+                    <Image
+                      src={imageUrl}
+                      alt={`Preview ${index + 1}`}
+                      className="rounded-lg border border-gray-700 object-cover"
+                      fill
+                      sizes="(max-width: 640px) 50vw, 140px"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setFormData((prev) => ({
+                          ...prev,
+                          images: prev.images.filter((_, i) => i !== index),
+                          imageUrl:
+                            index === 0
+                              ? prev.images[1] || ""
+                              : prev.imageUrl,
+                        }))
+                      }
+                      className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1.5 text-white hover:bg-red-600"
+                      aria-label={`Remove image ${index + 1}`}
+                    >
+                      <FiX size={12} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-muted text-center text-xs sm:text-left">
+                Add at least one high-resolution image for the event banner.
+              </p>
+            )}
+          </section>
+
+          <section className="space-y-4">
+            <h3 className={MODAL_SECTION_LABEL_CLASS}>Registration questions</h3>
+            <CustomQuestionsEditor
+              questions={formData.customQuestions}
+              onChange={(customQuestions) =>
+                setFormData({ ...formData, customQuestions })
+              }
+            />
+          </section>
         </form>
       </PortalModal>
 

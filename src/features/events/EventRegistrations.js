@@ -21,6 +21,11 @@ import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { downloadCsv } from "@/lib/csv";
 import { formatDateShort, formatDateTime, formatEventDate } from "@/lib/dates";
 import { LoadingState, InlineSpinner } from "@/components/ui/Spinner";
+import {
+  CUSTOM_QUESTION_TYPE,
+  formatCustomAnswerForCsv,
+  formatCustomAnswerForDisplay,
+} from "@/lib/eventCustomQuestions";
 
 export default function EventRegistrations({ eventId }) {
   const [event, setEvent] = useState(null);
@@ -92,8 +97,12 @@ export default function EventRegistrations({ eventId }) {
     }
   };
 
+  const customQuestions = event?.customQuestions || [];
+
   const exportToCSV = () => {
     if (!event?.registrations) return;
+
+    const customHeaders = customQuestions.map((question) => question.label);
 
     downloadCsv({
       headers: [
@@ -105,6 +114,7 @@ export default function EventRegistrations({ eventId }) {
         "Major",
         "Registration Date",
         "Comments",
+        ...customHeaders,
       ],
       rows: event.registrations.map((reg) => [
         reg.name,
@@ -119,6 +129,9 @@ export default function EventRegistrations({ eventId }) {
         reg.major || "",
         formatDateTime(reg.registeredAt),
         reg.comments || "",
+        ...customQuestions.map((question) =>
+          formatCustomAnswerForCsv(reg.customAnswers?.[question.id]),
+        ),
       ]),
       filename: `${event.title}-registrations.csv`,
     });
@@ -248,6 +261,48 @@ export default function EventRegistrations({ eventId }) {
                         <p>
                           {reg.comments}
                         </p>
+                      </div>
+                    )}
+
+                    {customQuestions.length > 0 && reg.customAnswers && (
+                      <div className="mt-6 space-y-3">
+                        {customQuestions.map((question) => {
+                          const answer = reg.customAnswers[question.id];
+                          if (answer == null) return null;
+
+                          const displayValue =
+                            formatCustomAnswerForDisplay(answer);
+                          const isFile =
+                            question.type === CUSTOM_QUESTION_TYPE.FILE &&
+                            answer?.url;
+
+                          if (!displayValue && !isFile) return null;
+
+                          return (
+                            <div
+                              key={question.id}
+                              className="rounded-xl border border-gray-700/50 bg-gray-800/30 p-4"
+                            >
+                              <p className="text-muted mb-2 text-sm">
+                                {question.label}
+                              </p>
+                              {isFile ? (
+                                <a
+                                  href={answer.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-primary hover:underline"
+                                >
+                                  {answer.filename}
+                                </a>
+                              ) : (
+                                <p className="whitespace-pre-wrap">
+                                  {displayValue}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

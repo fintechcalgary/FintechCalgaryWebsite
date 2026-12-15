@@ -3,6 +3,10 @@ import { createEvent } from "@/lib/models/event";
 import { apiResponse, requirePermission, validators, withErrorHandler } from "@/lib/api-helpers";
 import logger from "@/lib/logger";
 import { PERMISSIONS } from "@/lib/permissions";
+import {
+  sanitizeCustomQuestions,
+  validateCustomQuestions,
+} from "@/lib/eventCustomQuestions";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -24,6 +28,14 @@ export const POST = withErrorHandler(async (req) => {
   const validationError = validators.requiredFields(event, requiredFields);
   if (validationError) {
     return apiResponse.badRequest(validationError);
+  }
+
+  if (event.customQuestions != null) {
+    const customQuestionError = validateCustomQuestions(event.customQuestions);
+    if (customQuestionError) {
+      return apiResponse.badRequest(customQuestionError);
+    }
+    event.customQuestions = sanitizeCustomQuestions(event.customQuestions);
   }
 
   logger.logUserAction("create_event", { eventTitle: event.title });

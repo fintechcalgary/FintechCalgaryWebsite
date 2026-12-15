@@ -17,6 +17,7 @@ import {
   REGISTRATION_CLOSED_MESSAGE,
 } from "@/lib/eventRegistration";
 import StatusBadge from "@/components/ui/StatusBadge";
+import { getRegisterButtonLabel } from "@/lib/eventHelpers";
 
 // Generate metadata for the event
 export async function generateMetadata({ params }) {
@@ -248,9 +249,7 @@ export default async function EventPage({ params }) {
                       href={`/events/register/${event._id}`}
                       className={`${BTN_GRADIENT_PRIMARY_CLASS} !px-6 !py-3`.trim()}
                     >
-                      {event.eventType === "webinar"
-                        ? "Register for Webinar"
-                        : "Register Now"}
+                      {getRegisterButtonLabel(event.eventType)}
                     </Link>
                   ) : isUpcoming ? (
                     <div className="w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-6 py-4 text-center">
