@@ -91,6 +91,44 @@ function isValidFileAnswer(value) {
   );
 }
 
+export function isFileCustomAnswer(answer) {
+  return isValidFileAnswer(answer);
+}
+
+/** Validate and sanitize custom questions before persisting an event. */
+export function processCustomQuestionsForSave(questions) {
+  if (questions == null) {
+    return { error: null, questions: undefined };
+  }
+
+  const error = validateCustomQuestions(questions);
+  if (error) {
+    return { error, questions: null };
+  }
+
+  return { error: null, questions: sanitizeCustomQuestions(questions) };
+}
+
+/** Validate and normalize registrant custom answers; mutates registrationData. */
+export function applyCustomAnswersToRegistration(event, registrationData) {
+  const error = validateCustomAnswers(
+    event.customQuestions,
+    registrationData.customAnswers,
+  );
+  if (error) {
+    return error;
+  }
+
+  registrationData.customAnswers = normalizeCustomAnswers(
+    event.customQuestions,
+    registrationData.customAnswers,
+  );
+  return null;
+}
+
+export const REGISTRATION_ATTACHMENT_HINT =
+  "PDF, DOCX, or image (max 10MB)";
+
 /**
  * Validate registrant answers against an event's custom questions.
  * @returns {string|null} Error message or null when valid.

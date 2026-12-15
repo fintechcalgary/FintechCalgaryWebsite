@@ -4,10 +4,7 @@ import { apiResponse, requirePermission, withErrorHandler } from "@/lib/api-help
 import { PERMISSIONS } from "@/lib/permissions";
 import logger from "@/lib/logger";
 import { ObjectId } from "mongodb";
-import {
-  sanitizeCustomQuestions,
-  validateCustomQuestions,
-} from "@/lib/eventCustomQuestions";
+import { processCustomQuestionsForSave } from "@/lib/eventCustomQuestions";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -35,12 +32,13 @@ export const PUT = withErrorHandler(async (req, context) => {
   const db = await connectToDatabase();
   const updates = await req.json();
 
-  if (updates.customQuestions != null) {
-    const customQuestionError = validateCustomQuestions(updates.customQuestions);
-    if (customQuestionError) {
-      return apiResponse.badRequest(customQuestionError);
-    }
-    updates.customQuestions = sanitizeCustomQuestions(updates.customQuestions);
+  const { error: customQuestionError, questions: customQuestions } =
+    processCustomQuestionsForSave(updates.customQuestions);
+  if (customQuestionError) {
+    return apiResponse.badRequest(customQuestionError);
+  }
+  if (customQuestions !== undefined) {
+    updates.customQuestions = customQuestions;
   }
 
   logger.logUserAction("update_event", { eventId });

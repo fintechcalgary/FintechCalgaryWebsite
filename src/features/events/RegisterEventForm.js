@@ -12,7 +12,7 @@ import {
   REGISTRATION_CLOSED_MESSAGE,
 } from "@/lib/eventRegistration";
 import { EVENT_TYPE } from "@/lib/constants";
-import { getRegisterButtonLabel, getRegisterTitle } from "@/lib/eventHelpers";
+import { getRegisterTitle } from "@/lib/eventHelpers";
 import { validateCustomAnswers } from "@/lib/eventCustomQuestions";
 import CustomQuestionFields from "@/features/events/CustomQuestionFields";
 
@@ -31,7 +31,6 @@ export default function RegisterEventForm({ eventId }) {
     companyRole: "",
   });
   const [customAnswers, setCustomAnswers] = useState({});
-  const [customFieldErrors, setCustomFieldErrors] = useState({});
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -63,13 +62,11 @@ export default function RegisterEventForm({ eventId }) {
 
   const handleCustomAnswerChange = (questionId, value) => {
     setCustomAnswers((prev) => ({ ...prev, [questionId]: value }));
-    setCustomFieldErrors((prev) => ({ ...prev, [questionId]: "" }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    setCustomFieldErrors({});
 
     const validationError = validateCustomAnswers(
       event?.customQuestions,
@@ -383,13 +380,6 @@ export default function RegisterEventForm({ eventId }) {
               questions={event?.customQuestions}
               answers={customAnswers}
               onChange={handleCustomAnswerChange}
-              fieldErrors={customFieldErrors}
-              onFieldError={(questionId, message) =>
-                setCustomFieldErrors((prev) => ({
-                  ...prev,
-                  [questionId]: message,
-                }))
-              }
             />
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -406,7 +396,7 @@ export default function RegisterEventForm({ eventId }) {
               >
                 {submitting
                   ? "Submitting..."
-                  : getRegisterButtonLabel(event?.eventType)}
+                  : getRegisterTitle(event?.eventType)}
               </button>
             </div>
           </form>

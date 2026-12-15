@@ -9,6 +9,9 @@ import {
   getRegistrationAttachmentAccept,
   formatCustomAnswerForCsv,
   formatCustomAnswerForDisplay,
+  processCustomQuestionsForSave,
+  applyCustomAnswersToRegistration,
+  isFileCustomAnswer,
 } from "./eventCustomQuestions";
 
 describe("sanitizeCustomQuestions", () => {
@@ -133,6 +136,52 @@ describe("formatCustomAnswer helpers", () => {
         filename: "a.pdf",
       }),
     ).toBe("https://cdn.example/a.pdf");
+  });
+});
+
+describe("processCustomQuestionsForSave", () => {
+  it("returns undefined when custom questions are omitted", () => {
+    expect(processCustomQuestionsForSave(undefined)).toEqual({
+      error: null,
+      questions: undefined,
+    });
+  });
+
+  it("sanitizes valid questions", () => {
+    const result = processCustomQuestionsForSave([
+      { id: "1", label: " Resume ", type: CUSTOM_QUESTION_TYPE.FILE, required: true },
+    ]);
+
+    expect(result.error).toBeNull();
+    expect(result.questions).toEqual([
+      expect.objectContaining({ label: "Resume", type: CUSTOM_QUESTION_TYPE.FILE }),
+    ]);
+  });
+});
+
+describe("applyCustomAnswersToRegistration", () => {
+  it("normalizes answers on the registration payload", () => {
+    const event = {
+      customQuestions: [
+        { id: "q1", label: "Why?", type: CUSTOM_QUESTION_TYPE.TEXT, required: true },
+      ],
+    };
+    const registrationData = { customAnswers: { q1: "  hello  " } };
+
+    expect(applyCustomAnswersToRegistration(event, registrationData)).toBeNull();
+    expect(registrationData.customAnswers).toEqual({ q1: "hello" });
+  });
+});
+
+describe("isFileCustomAnswer", () => {
+  it("detects file answer objects", () => {
+    expect(
+      isFileCustomAnswer({
+        url: "https://cdn.example/file.pdf",
+        filename: "file.pdf",
+      }),
+    ).toBe(true);
+    expect(isFileCustomAnswer("text")).toBe(false);
   });
 });
 

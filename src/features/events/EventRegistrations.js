@@ -22,9 +22,9 @@ import { downloadCsv } from "@/lib/csv";
 import { formatDateShort, formatDateTime, formatEventDate } from "@/lib/dates";
 import { LoadingState, InlineSpinner } from "@/components/ui/Spinner";
 import {
-  CUSTOM_QUESTION_TYPE,
   formatCustomAnswerForCsv,
   formatCustomAnswerForDisplay,
+  isFileCustomAnswer,
 } from "@/lib/eventCustomQuestions";
 
 export default function EventRegistrations({ eventId }) {
@@ -270,11 +270,9 @@ export default function EventRegistrations({ eventId }) {
                           const answer = reg.customAnswers[question.id];
                           if (answer == null) return null;
 
+                          const isFile = isFileCustomAnswer(answer);
                           const displayValue =
                             formatCustomAnswerForDisplay(answer);
-                          const isFile =
-                            question.type === CUSTOM_QUESTION_TYPE.FILE &&
-                            answer?.url;
 
                           if (!displayValue && !isFile) return null;
 
