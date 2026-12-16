@@ -8,7 +8,6 @@ import { createDragHandlers } from "@/lib/frontend-helpers";
 export default function FileUploadDropzone({
   id = "file-upload",
   accept,
-  required = false,
   isDragOver,
   setIsDragOver,
   onFileSelect,
@@ -17,17 +16,18 @@ export default function FileUploadDropzone({
   emptyLabel = "Click to upload or drag and drop",
   hint,
   error,
+  shakeKey = 0,
   className = "",
 }) {
   const dragHandlers = createDragHandlers(onFileSelect, setIsDragOver);
+  const hasError = Boolean(error);
 
   return (
-    <div className={className}>
+    <div className={className} data-error="file-upload">
       <input
         id={id}
         type="file"
         accept={accept}
-        required={required && !previewUrl}
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) onFileSelect(file);
@@ -35,10 +35,11 @@ export default function FileUploadDropzone({
         className="hidden"
       />
       <label
+        key={shakeKey ? `file-shake-${shakeKey}` : "file-dropzone"}
         htmlFor={id}
         className={`flex flex-col items-center justify-center w-full h-48 border-2 border-dashed border-gray-600 rounded-lg cursor-pointer hover:border-primary/60 transition-all duration-200 ${
           isDragOver ? "border-primary/60" : ""
-        }`}
+        } ${hasError ? "field-error-highlight animate-shake" : ""}`}
         onDragOver={dragHandlers.onDragOver}
         onDragEnter={dragHandlers.onDragEnter}
         onDragLeave={dragHandlers.onDragLeave}
@@ -80,7 +81,7 @@ export default function FileUploadDropzone({
           </div>
         )}
       </label>
-      {error ? <p className="mt-2 text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="field-error-message" role="alert">{error}</p> : null}
     </div>
   );
 }

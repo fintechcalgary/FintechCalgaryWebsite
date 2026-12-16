@@ -27,7 +27,11 @@ import Button from "@/components/ui/Button";
 import IconButton from "@/components/ui/IconButton";
 import Link from "next/link";
 import Image from "next/image";
-import { uploadFile } from "@/lib/frontend-helpers";
+import {
+  uploadFile,
+  triggerFieldShake,
+  withFieldErrorClass,
+} from "@/lib/frontend-helpers";
 import {
   API_ENDPOINTS,
   CONTENT_TYPES,
@@ -72,6 +76,8 @@ export default function Events({ mode }) {
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [imageShakeKey, setImageShakeKey] = useState(0);
   const [formData, setFormData] = useState(() => initialFormData(mode));
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
@@ -106,6 +112,20 @@ export default function Events({ mode }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError("");
+    setFieldErrors({});
+
+    if (formData.images.length === 0) {
+      const imageError =
+        "Add at least one banner image — events need a cover image to publish.";
+      setFieldErrors({ images: imageError });
+      setSubmitError(imageError);
+      triggerFieldShake(setImageShakeKey);
+      document
+        .querySelector('[data-error="images"]')
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
     setSubmitting(true);
     const url = editingEvent
       ? `${API_ENDPOINTS.EVENTS}/${editingEvent._id}`
@@ -195,6 +215,8 @@ export default function Events({ mode }) {
 
   const handleEdit = (event) => {
     setSubmitError("");
+    setFieldErrors({});
+    setImageShakeKey(0);
     setEditingEvent(event);
     setFormData({
       title: event.title,
@@ -227,6 +249,13 @@ export default function Events({ mode }) {
         imageUrl: uploadedUrls[0], // Set first image as main image for backward compatibility
         images: [...prev.images, ...uploadedUrls],
       }));
+      setFieldErrors((prev) => {
+        if (!prev.images) return prev;
+        const next = { ...prev };
+        delete next.images;
+        return next;
+      });
+      setSubmitError((prev) => (prev && prev.includes("banner image") ? "" : prev));
     } catch (error) {
       console.error("Upload error:", error);
       alert("Failed to upload images");
@@ -238,6 +267,8 @@ export default function Events({ mode }) {
   const resetForm = () => {
     setFormData(initialFormData(mode));
     setSubmitError("");
+    setFieldErrors({});
+    setImageShakeKey(0);
     setEditingEvent(null);
     setShowForm(false);
   };
@@ -429,8 +460,15 @@ export default function Events({ mode }) {
             </p>
           </section>
 
-          <section className="space-y-4">
-            <h3 className={MODAL_SECTION_LABEL_CLASS}>Banner images</h3>
+          <section className="space-y-4" data-error="images">
+            <h3
+              className={`${MODAL_SECTION_LABEL_CLASS} ${
+                fieldErrors.images ? "text-red-400" : ""
+              }`.trim()}
+            >
+              Banner images
+              <span className="text-red-400"> *</span>
+            </h3>
             <input
               type="file"
               accept="image/*"
@@ -438,15 +476,25 @@ export default function Events({ mode }) {
               className="hidden"
               id="eventImageUpload"
               multiple
-              required={formData.images.length === 0}
             />
             <label
+              key={imageShakeKey ? `event-image-shake-${imageShakeKey}` : "event-image-upload"}
               htmlFor="eventImageUpload"
-              className={`${MODAL_FILE_BTN_CLASS} w-full justify-center sm:w-auto ${uploading ? "pointer-events-none opacity-60" : ""}`.trim()}
+              className={withFieldErrorClass(
+                `${MODAL_FILE_BTN_CLASS} w-full justify-center sm:w-auto ${uploading ? "pointer-events-none opacity-60" : ""}`.trim(),
+                Boolean(fieldErrors.images),
+                { shake: imageShakeKey > 0 },
+              )}
             >
               <FiImage className="h-5 w-5" />
               {uploading ? "Uploading..." : "Choose images"}
             </label>
+
+            {fieldErrors.images ? (
+              <p className="field-error-message" role="alert">
+                {fieldErrors.images}
+              </p>
+            ) : null}
 
             {formData.images.length > 0 ? (
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
@@ -461,16 +509,17 @@ export default function Events({ mode }) {
                     />
                     <button
                       type="button"
-                      onClick={() =>
-                        setFormData((prev) => ({
-                          ...prev,
-                          images: prev.images.filter((_, i) => i !== index),
-                          imageUrl:
-                            index === 0
-                              ? prev.images[1] || ""
-                              : prev.imageUrl,
-                        }))
-                      }
+                      onClick={() => {
+                        setFormData((prev) => {
+                          const images = prev.images.filter((_, i) => i !== index);
+                          return {
+                            ...prev,
+                            images,
+                            imageUrl:
+                              index === 0 ? images[0] || "" : prev.imageUrl,
+                          };
+                        });
+                      }}
                       className="absolute -right-2 -top-2 rounded-full bg-red-500 p-1.5 text-white hover:bg-red-600"
                       aria-label={`Remove image ${index + 1}`}
                     >

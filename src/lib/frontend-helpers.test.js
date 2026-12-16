@@ -6,6 +6,7 @@ import {
   validateMinLength,
   validatePassword,
   validateUsername,
+  withFieldErrorClass,
 } from "@/lib/frontend-helpers";
 import { VALIDATION, ERROR_MESSAGES } from "@/lib/constants";
 
@@ -141,6 +142,18 @@ describe("validateUsername", () => {
   it("returns error when username is too short", () => {
     expect(validateUsername("ab")).toBe(
       `Username must be at least ${VALIDATION.USERNAME_MIN_LENGTH} characters long`,
+    );
+  });
+});
+
+describe("withFieldErrorClass", () => {
+  it("returns base class when there is no error", () => {
+    expect(withFieldErrorClass("btn", false)).toBe("btn");
+  });
+
+  it("adds error and shake classes when requested", () => {
+    expect(withFieldErrorClass("btn", true, { shake: true })).toBe(
+      "btn field-error-highlight animate-shake",
     );
   });
 });

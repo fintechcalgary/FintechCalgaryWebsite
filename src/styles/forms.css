@@ -141,4 +141,25 @@
   .fc-form-checkbox-label {
     @apply cursor-pointer text-sm font-medium text-gray-300;
   }
+
+  .field-error-highlight {
+    @apply !border-red-500 !bg-red-500/15 !text-red-100;
+    box-shadow:
+      0 0 0 2px rgb(239 68 68 / 0.45),
+      0 0 28px rgb(239 68 68 / 0.25);
+  }
+
+  .field-error-message {
+    @apply mt-2 text-sm font-semibold text-red-400;
+  }
+
+  .form-input.field-error-highlight,
+  .fc-form-input.field-error-highlight,
+  textarea.field-error-highlight,
+  select.field-error-highlight {
+    @apply !border-red-500 focus:!border-red-500 focus:!ring-red-500/30;
+    box-shadow:
+      0 0 0 2px rgb(239 68 68 / 0.35),
+      0 0 20px rgb(239 68 68 / 0.15);
+  }
 }

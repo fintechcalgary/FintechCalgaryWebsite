@@ -81,6 +81,7 @@ export default function PartnerForm({
   setIsDragOver,
   onLogoSelect,
   fileError,
+  logoShakeKey = 0,
   className = "",
   beforeActions = null,
 }) {
@@ -105,12 +106,12 @@ export default function PartnerForm({
           {mode === SIGNUP ? (
             <label className="text-label">
               Upload your Logo
+              {logoRequired ? <span className="text-red-400"> *</span> : null}
             </label>
           ) : null}
           <FileUploadDropzone
             id="partner-logo-upload"
             accept=".jpg,.jpeg,.png,.svg,image/jpeg,image/png,image/svg+xml"
-            required={logoRequired}
             isDragOver={isDragOver}
             setIsDragOver={setIsDragOver}
             onFileSelect={onLogoSelect}
@@ -119,6 +120,7 @@ export default function PartnerForm({
             emptyLabel="Click to upload your logo or drag and drop"
             hint="JPG, PNG, or SVG only"
             error={fileError}
+            shakeKey={logoShakeKey}
           />
         </div>
       ) : null}

@@ -143,6 +143,28 @@ export function downloadRemoteFile(url, filename) {
 }
 
 /**
+ * Bump a counter so keyed elements remount and CSS shake animations replay.
+ * @param {Function} setShakeKey - State setter for shake key
+ */
+export function triggerFieldShake(setShakeKey) {
+  setShakeKey((key) => key + 1);
+}
+
+/**
+ * Append dramatic error styling (and optional shake) to a control's class list.
+ * @param {string} baseClass
+ * @param {boolean} hasError
+ * @param {{ shake?: boolean }} [options]
+ */
+export function withFieldErrorClass(baseClass, hasError, { shake = false } = {}) {
+  if (!hasError) return baseClass;
+
+  const errorClasses = ["field-error-highlight"];
+  if (shake) errorClasses.push("animate-shake");
+  return `${baseClass} ${errorClasses.join(" ")}`.trim();
+}
+
+/**
  * Scrolls to the first error field in a form
  * @param {Object} errors - Object with error fields
  * @param {number} delay - Delay in milliseconds before scrolling

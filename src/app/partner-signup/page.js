@@ -11,6 +11,7 @@ import {
   scrollToFirstError,
   validatePassword,
   validateUsername,
+  triggerFieldShake,
 } from "@/lib/frontend-helpers";
 import { API_ENDPOINTS, UPLOAD_FOLDERS, FILE_TYPES, ERROR_MESSAGES, SITE_CONTACT } from "@/lib/constants";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
@@ -29,10 +30,16 @@ export default function PartnerSignupPage() {
   const [isDragOver, setIsDragOver] = useState(false);
   const [errors, setErrors] = useState({});
   const [fileError, setFileError] = useState(null);
+  const [logoShakeKey, setLogoShakeKey] = useState(0);
   const [generalError, setGeneralError] = useState(null);
 
   const validateForm = () => {
     const newErrors = {};
+    let nextFileError = null;
+
+    if (!formData.logo) {
+      nextFileError = ERROR_MESSAGES.FILE_REQUIRED("Logo");
+    }
 
     // Password validation
     const passwordError = validatePassword(formData.password);
@@ -47,13 +54,25 @@ export default function PartnerSignupPage() {
     }
 
     setErrors(newErrors);
+    setFileError(nextFileError);
+
+    const hasBlockingErrors =
+      Boolean(nextFileError) || Object.keys(newErrors).length > 0;
+
+    if (nextFileError) {
+      triggerFieldShake(setLogoShakeKey);
+    }
 
     // Scroll to first error if any exist
     if (Object.keys(newErrors).length > 0) {
       scrollToFirstError(newErrors);
+    } else if (nextFileError) {
+      document
+        .querySelector('[data-error="file-upload"]')
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
-    return Object.keys(newErrors).length === 0;
+    return !hasBlockingErrors;
   };
 
   const handleSubmit = async (e) => {
@@ -251,6 +270,7 @@ export default function PartnerSignupPage() {
                     setIsDragOver={setIsDragOver}
                     onLogoSelect={handleFile}
                     fileError={fileError}
+                    logoShakeKey={logoShakeKey}
                   />
 
                   {submitStatus === "error" && (
