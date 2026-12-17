@@ -1,6 +1,6 @@
 import { FILE_TYPES } from "@/lib/constants";
 
-export const MAX_CUSTOM_QUESTIONS = 5;
+export const MAX_CUSTOM_QUESTIONS = 10;
 
 export const CUSTOM_QUESTION_TYPE = {
   TEXT: "text",

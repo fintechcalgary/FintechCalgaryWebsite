@@ -113,7 +113,7 @@ describe("custom question editor list helpers", () => {
 
 describe("sanitizeCustomQuestions", () => {
   it("drops empty labels and caps at max questions", () => {
-    const questions = Array.from({ length: 7 }, (_, index) => ({
+    const questions = Array.from({ length: MAX_CUSTOM_QUESTIONS + 2 }, (_, index) => ({
       id: `q-${index}`,
       label: index === 2 ? "   " : `Question ${index + 1}`,
       type: CUSTOM_QUESTION_TYPE.TEXT,
@@ -146,7 +146,7 @@ describe("validateCustomQuestions", () => {
       required: false,
     }));
 
-    expect(validateCustomQuestions(questions)).toMatch(/up to 5/);
+    expect(validateCustomQuestions(questions)).toMatch(/up to 10/);
   });
 
   it("rejects blank labels", () => {
