@@ -124,7 +124,7 @@ describe("POST /api/events", () => {
         date: "2025-06-01",
         time: "10:00",
         isPartner: false,
-        customQuestions: Array.from({ length: 6 }, (_, i) => ({
+        customQuestions: Array.from({ length: 11 }, (_, i) => ({
           id: `${i}`,
           label: `Q${i}`,
           type: "text",
@@ -135,7 +135,7 @@ describe("POST /api/events", () => {
     const data = await res.json();
 
     expect(res.status).toBe(400);
-    expect(data.error).toMatch(/up to 5/);
+    expect(data.error).toMatch(/up to 10/);
     expect(createEvent).not.toHaveBeenCalled();
   });
 
