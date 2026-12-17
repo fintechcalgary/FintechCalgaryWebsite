@@ -12,7 +12,11 @@ import {
 const READY_CLASS = "hazeglow-ready";
 const BOOT_CLASS = "hazeglow-boot";
 const READY_TIMEOUT_MS = 2000;
-const MAX_DPR = 2;
+// Soft gradient: 1x is visually identical and 4x cheaper on retina than 2x.
+const MAX_DPR = 1;
+// Slow drift doesn't need 60/120fps; halves GPU work and the re-blur of every backdrop-blur element above the canvas.
+const FRAME_MS = 1000 / 30;
+const SCROLL_IDLE_MS = 150;
 const MAX_DT = 0.1;
 const MOBILE_LAYOUT_MQ = "(max-width: 767px)";
 
@@ -95,6 +99,8 @@ export default function HazeGlowBackground() {
     let raf = 0;
     let last = performance.now();
     let revealed = false;
+    let scrolling = false;
+    let scrollTimer = 0;
 
     const reduceMotionMq = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
@@ -127,6 +133,11 @@ export default function HazeGlowBackground() {
     const paint = (now) => {
       if (disposed) return;
 
+      if (now - last < FRAME_MS - 1) {
+        raf = requestAnimationFrame(paint);
+        return;
+      }
+
       const config = getConfig();
       const dt = Math.min((now - last) / 1000, MAX_DT);
       last = now;
@@ -154,7 +165,7 @@ export default function HazeGlowBackground() {
     };
 
     const kick = () => {
-      if (disposed || animating || document.hidden) return;
+      if (disposed || animating || scrolling || document.hidden) return;
       animating = true;
       last = performance.now();
       raf = requestAnimationFrame(paint);
@@ -174,6 +185,21 @@ export default function HazeGlowBackground() {
       if (!target.inside) return;
       target = { ...target, inside: false };
       kick();
+    };
+
+    // Freeze the shader while scrolling so the compositor only has to move pixels.
+    const onScroll = () => {
+      if (!scrolling) {
+        scrolling = true;
+        cancelAnimationFrame(raf);
+        animating = false;
+        raf = 0;
+      }
+      window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        scrolling = false;
+        kick();
+      }, SCROLL_IDLE_MS);
     };
 
     const onVisibility = () => {
@@ -207,6 +233,7 @@ export default function HazeGlowBackground() {
     window.addEventListener("pointerup", onPointerUp, { passive: true });
     window.addEventListener("pointercancel", clearTarget, { passive: true });
     window.addEventListener("resize", sync, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("orientationchange", sync, { passive: true });
     mobileLayoutMq.addEventListener("change", sync);
     window.visualViewport?.addEventListener("resize", sync, { passive: true });
@@ -219,12 +246,14 @@ export default function HazeGlowBackground() {
       disposed = true;
       window.clearTimeout(failOpen);
       window.clearTimeout(lateSync);
+      window.clearTimeout(scrollTimer);
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("pointerup", onPointerUp);
       window.removeEventListener("pointercancel", clearTarget);
       window.removeEventListener("resize", sync);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("orientationchange", sync);
       mobileLayoutMq.removeEventListener("change", sync);
       window.visualViewport?.removeEventListener("resize", sync);

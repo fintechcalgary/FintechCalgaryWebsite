@@ -53,27 +53,6 @@ const nextConfig = {
   compress: true,
   // Enable static optimization
   trailingSlash: false,
-  // Memory optimizations
-  onDemandEntries: {
-    maxInactiveAge: 25 * 1000,
-    pagesBufferLength: 2,
-  },
-  // Reduce memory usage
-  webpack: (config, { dev, isServer }) => {
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: "all",
-        cacheGroups: {
-          vendor: {
-            test: /[\\/]node_modules[\\/]/,
-            name: "vendors",
-            chunks: "all",
-          },
-        },
-      };
-    }
-    return config;
-  },
   // Turbopack configuration (empty to silence the warning)
   turbopack: {},
 };
