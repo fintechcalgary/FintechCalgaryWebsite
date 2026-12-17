@@ -16,14 +16,70 @@ export const CUSTOM_QUESTION_TYPE_OPTIONS = [
 
 const VALID_TYPES = new Set(Object.values(CUSTOM_QUESTION_TYPE));
 
+function newCustomQuestionId() {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `q-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
+}
+
+function shapeCustomQuestion(question, { trimLabel = false } = {}) {
+  const label =
+    typeof question?.label === "string"
+      ? trimLabel
+        ? question.label.trim()
+        : question.label
+      : "";
+
+  return {
+    id:
+      typeof question?.id === "string" && question.id.trim()
+        ? question.id.trim()
+        : newCustomQuestionId(),
+    label,
+    type: VALID_TYPES.has(question?.type)
+      ? question.type
+      : CUSTOM_QUESTION_TYPE.TEXT,
+    required: Boolean(question?.required),
+  };
+}
+
 /** Stable id for new questions in the dashboard editor. */
 export function createEmptyCustomQuestion() {
   return {
-    id: crypto.randomUUID(),
+    id: newCustomQuestionId(),
     label: "",
     type: CUSTOM_QUESTION_TYPE.TEXT,
     required: false,
   };
+}
+
+export function coerceCustomQuestions(questions) {
+  return Array.isArray(questions) ? questions : [];
+}
+
+/** Ensure each saved question has a stable id for controlled editor state. */
+export function normalizeCustomQuestionIds(questions) {
+  return coerceCustomQuestions(questions).map((question) => ({
+    ...question,
+    ...shapeCustomQuestion(question),
+  }));
+}
+
+export function patchCustomQuestion(questions, index, patch) {
+  return coerceCustomQuestions(questions).map((question, i) =>
+    i === index ? { ...question, ...patch } : question,
+  );
+}
+
+export function appendCustomQuestion(questions) {
+  const items = coerceCustomQuestions(questions);
+  if (items.length >= MAX_CUSTOM_QUESTIONS) return items;
+  return [...items, createEmptyCustomQuestion()];
+}
+
+export function removeCustomQuestion(questions, index) {
+  return coerceCustomQuestions(questions).filter((_, i) => i !== index);
 }
 
 /** Accept attribute for registration file inputs. */
@@ -41,17 +97,7 @@ export function sanitizeCustomQuestions(questions) {
   if (!Array.isArray(questions)) return [];
 
   return questions
-    .map((question) => ({
-      id:
-        typeof question?.id === "string" && question.id.trim()
-          ? question.id.trim()
-          : crypto.randomUUID(),
-      label: typeof question?.label === "string" ? question.label.trim() : "",
-      type: VALID_TYPES.has(question?.type)
-        ? question.type
-        : CUSTOM_QUESTION_TYPE.TEXT,
-      required: Boolean(question?.required),
-    }))
+    .map((question) => shapeCustomQuestion(question, { trimLabel: true }))
     .filter((question) => question.label.length > 0)
     .slice(0, MAX_CUSTOM_QUESTIONS);
 }

@@ -48,7 +48,10 @@ import {
 import EmptyState from "@/components/ui/EmptyState";
 import StatusBadge from "@/components/ui/StatusBadge";
 import CustomQuestionsEditor from "@/features/events/CustomQuestionsEditor";
-import { sanitizeCustomQuestions } from "@/lib/eventCustomQuestions";
+import {
+  normalizeCustomQuestionIds,
+  sanitizeCustomQuestions,
+} from "@/lib/eventCustomQuestions";
 
 const initialFormData = (mode) => ({
   title: "",
@@ -228,7 +231,7 @@ export default function Events({ mode }) {
       registrations: event.registrations?.length || 0,
       eventType: event.eventType || EVENT_TYPE.EVENT,
       recordingUrl: event.recordingUrl || "",
-      customQuestions: event.customQuestions || [],
+      customQuestions: normalizeCustomQuestionIds(event.customQuestions),
       isPartner: event.isPartner || false,
     });
     setShowForm(true);
@@ -264,13 +267,22 @@ export default function Events({ mode }) {
     }
   };
 
-  const resetForm = () => {
+  const clearFormDraft = () => {
     setFormData(initialFormData(mode));
     setSubmitError("");
     setFieldErrors({});
     setImageShakeKey(0);
     setEditingEvent(null);
+  };
+
+  const resetForm = () => {
+    clearFormDraft();
     setShowForm(false);
+  };
+
+  const openCreateForm = () => {
+    clearFormDraft();
+    setShowForm(true);
   };
 
   return (
@@ -287,7 +299,7 @@ export default function Events({ mode }) {
           variant={showForm ? "cancel" : "primary"}
           onClick={(e) => {
             e.stopPropagation();
-            showForm ? resetForm() : setShowForm(true);
+            showForm ? resetForm() : openCreateForm();
           }}
           className="!flex-none !px-4 !py-2"
         >
@@ -301,8 +313,7 @@ export default function Events({ mode }) {
         onClose={resetForm}
         title={editingEvent ? "Edit Event" : "Create Event"}
         maxWidth="max-w-3xl"
-        panelClassName="max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh]"
-        bodyClassName="scrollbar-thin overscroll-y-contain"
+        bodyClassName="scrollbar-thin"
         footer={
           <>
             <Button
@@ -540,7 +551,7 @@ export default function Events({ mode }) {
             <CustomQuestionsEditor
               questions={formData.customQuestions}
               onChange={(customQuestions) =>
-                setFormData({ ...formData, customQuestions })
+                setFormData((prev) => ({ ...prev, customQuestions }))
               }
             />
           </section>

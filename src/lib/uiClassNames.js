@@ -35,6 +35,16 @@ export const modalBody = "p-4 sm:p-6";
 export const modalFooter =
   "sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-gray-800/50 bg-gray-900/95 px-4 py-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-end sm:px-6 sm:py-5";
 
+/** Scrollable body for header/footer split modals (ContentModal). */
+export const modalScrollBody =
+  "min-h-0 flex-1 overflow-y-auto overscroll-y-contain [overflow-anchor:none]";
+
+/** Header/footer outside the scroll region — overrides sticky chrome positioning. */
+export const modalChromeStatic = "shrink-0 !static";
+
+export const modalPanelMaxHeight =
+  "max-h-[min(90vh,calc(100dvh-1.5rem))]";
+
 export const modalIconClose =
   "rounded-xl p-2 text-gray-400 transition-all duration-200 hover:bg-gray-800/50 hover:text-white hover:scale-105";
 

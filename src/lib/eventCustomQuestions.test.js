@@ -2,6 +2,11 @@ import { describe, it, expect } from "vitest";
 import {
   MAX_CUSTOM_QUESTIONS,
   CUSTOM_QUESTION_TYPE,
+  appendCustomQuestion,
+  coerceCustomQuestions,
+  normalizeCustomQuestionIds,
+  patchCustomQuestion,
+  removeCustomQuestion,
   sanitizeCustomQuestions,
   validateCustomQuestions,
   validateCustomAnswers,
@@ -13,6 +18,98 @@ import {
   applyCustomAnswersToRegistration,
   isFileCustomAnswer,
 } from "./eventCustomQuestions";
+
+describe("coerceCustomQuestions", () => {
+  it("returns an empty array for invalid input", () => {
+    expect(coerceCustomQuestions(null)).toEqual([]);
+    expect(coerceCustomQuestions(undefined)).toEqual([]);
+  });
+});
+
+describe("normalizeCustomQuestionIds", () => {
+  it("returns an empty array for non-array input", () => {
+    expect(normalizeCustomQuestionIds(null)).toEqual([]);
+  });
+
+  it("assigns ids to questions missing them", () => {
+    const result = normalizeCustomQuestionIds([
+      { label: "Why join?", type: CUSTOM_QUESTION_TYPE.TEXT, required: true },
+    ]);
+
+    expect(result).toHaveLength(1);
+    expect(result[0].id).toEqual(expect.any(String));
+    expect(result[0].label).toBe("Why join?");
+    expect(result[0].required).toBe(true);
+  });
+
+  it("keeps existing ids", () => {
+    const result = normalizeCustomQuestionIds([
+      { id: "stable-id", label: "LinkedIn", type: CUSTOM_QUESTION_TYPE.TEXT },
+    ]);
+
+    expect(result[0].id).toBe("stable-id");
+  });
+});
+
+describe("custom question editor list helpers", () => {
+  const base = [
+    {
+      id: "q1",
+      label: "LinkedIn",
+      type: CUSTOM_QUESTION_TYPE.TEXT,
+      required: false,
+    },
+    {
+      id: "q2",
+      label: "Portfolio",
+      type: CUSTOM_QUESTION_TYPE.FILE,
+      required: false,
+    },
+  ];
+
+  it("toggles required on one question without mutating others", () => {
+    const result = patchCustomQuestion(base, 0, { required: true });
+
+    expect(result[0].required).toBe(true);
+    expect(result[1]).toEqual(base[1]);
+  });
+
+  it("does not drop sibling fields when patching", () => {
+    const result = patchCustomQuestion(base, 0, { required: true });
+
+    expect(result[0]).toEqual({ ...base[0], required: true });
+  });
+
+  it("appends up to the max question count", () => {
+    let list = [];
+    for (let i = 0; i < MAX_CUSTOM_QUESTIONS + 2; i += 1) {
+      list = appendCustomQuestion(list);
+    }
+    expect(list).toHaveLength(MAX_CUSTOM_QUESTIONS);
+  });
+
+  it("removes a question by index", () => {
+    expect(removeCustomQuestion(base, 0)).toEqual([base[1]]);
+  });
+
+  it("functional form merge keeps unrelated draft fields", () => {
+    const prevForm = {
+      title: "FinTech mixer",
+      description: "Networking night",
+      customQuestions: base,
+    };
+    const nextForm = {
+      ...prevForm,
+      customQuestions: patchCustomQuestion(prevForm.customQuestions, 0, {
+        required: true,
+      }),
+    };
+
+    expect(nextForm.title).toBe("FinTech mixer");
+    expect(nextForm.description).toBe("Networking night");
+    expect(nextForm.customQuestions[0].required).toBe(true);
+  });
+});
 
 describe("sanitizeCustomQuestions", () => {
   it("drops empty labels and caps at max questions", () => {

@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useModalBodyEffects } from "@/hooks/useModalBodyEffects";
 import { useModalMotion } from "@/hooks/useModalMotion";
+import { handleBackdropMouseDown } from "@/lib/modalInteraction";
 import { modalBackdrop, modalContainer } from "@/lib/uiClassNames";
 
 /**
@@ -42,7 +43,7 @@ export default function ModalRoot({
             exit={backdrop.exit}
             transition={backdrop.transition}
             className={`${modalBackdrop} ${backdropClassName}`.trim()}
-            onClick={onClose}
+            onMouseDown={(event) => handleBackdropMouseDown(event, onClose)}
           />
           {layout === "center" ? (
             <motion.div

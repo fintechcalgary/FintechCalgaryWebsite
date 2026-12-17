@@ -14,24 +14,22 @@ export default function FormCheckbox({
 }) {
   return (
     <label
-      htmlFor={id}
       className={`form-checkbox-row cursor-pointer ${className}`.trim()}
     >
-      <input
-        id={id}
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        className="form-checkbox-input"
-      />
       <span
         className="form-checkbox"
         data-checked={checked ? "true" : "false"}
-        aria-hidden="true"
       >
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          className="form-checkbox-input"
+        />
         {checked ? (
           <svg
-            className="h-3 w-3 text-white"
+            className="pointer-events-none h-3 w-3 text-white"
             fill="currentColor"
             viewBox="0 0 20 20"
             aria-hidden="true"
