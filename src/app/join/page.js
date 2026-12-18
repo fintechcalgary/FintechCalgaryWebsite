@@ -15,7 +15,7 @@ import BackLink from "@/components/ui/BackLink";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PageTitle } from "@/components/ui/SectionHeading";
 import { GlowCard } from "@/components/ui/spotlight-card";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import FintechModel from "@/components/ui/FintechModel";
 import {
   uploadFile,
   validateFile,
@@ -148,12 +148,7 @@ export default function JoinPage() {
               >
                 <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 mb-8">
                   <div className="w-full md:w-1/2">
-                    <DotLottieReact
-                      src="/lottie/blockchain3.lottie"
-                      autoplay
-                      loop
-                      className="w-full mx-auto"
-                    />
+                    <FintechModel model="wallet" />
                   </div>
                   <div className="w-full md:w-1/2">
                     <PageTitle sizeClass="text-3xl sm:text-4xl mb-4">

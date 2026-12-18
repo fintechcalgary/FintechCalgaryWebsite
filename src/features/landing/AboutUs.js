@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import FintechModel from "@/components/ui/FintechModel";
 import {
   LandingContainer,
   LandingSection,
@@ -75,14 +75,8 @@ export default function AboutUs() {
                 <FiArrowRight className="transform transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
-            <div className="relative z-10 mx-auto mt-6 flex w-full max-w-[20rem] flex-1 items-center justify-center overflow-hidden sm:max-w-[24rem] lg:max-w-[28rem]">
-              <DotLottieReact
-                src="/lottie/crypto.lottie"
-                autoplay
-                loop
-                className="mx-auto h-full max-h-80 w-full object-contain sm:max-h-96 lg:max-h-[26rem]"
-                renderer="svg"
-              />
+            <div className="relative z-10 mt-6">
+              <FintechModel model="vault" />
             </div>
           </GlowCard>
 

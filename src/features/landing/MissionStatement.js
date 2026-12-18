@@ -7,6 +7,7 @@ import {
   LandingSectionHeader,
 } from "@/components/layout/LandingSection";
 import { GlowCard } from "@/components/ui/spotlight-card";
+import FintechModel from "@/components/ui/FintechModel";
 
 const FeatureCard = ({ feature, glowColor }) => {
   return (
@@ -15,6 +16,7 @@ const FeatureCard = ({ feature, glowColor }) => {
       glowColor={glowColor}
       className="group relative flex h-full min-h-0 w-full flex-col !gap-0 !p-6"
     >
+      <FintechModel model={feature.model} compact />
       <h3 className="mb-2 text-xl transition-transform duration-300 group-hover:-translate-y-0.5">
         {feature.title}
       </h3>
@@ -27,17 +29,20 @@ export default function MissionStatement() {
   const features = [
     {
       title: "To Educate",
+      model: "book",
       description:
         "Learn about the evolving world of Fintech and its transformative impact",
       glowColor: "purple",
     },
     {
       title: "To Inspire",
+      model: "bulb",
       description: "Foster creativity and innovation in discovering new ideas",
       glowColor: "pink",
     },
     {
       title: "To Shape",
+      model: "blocks",
       description: "Be part of shaping the future of financial technology",
       glowColor: "purple",
     },

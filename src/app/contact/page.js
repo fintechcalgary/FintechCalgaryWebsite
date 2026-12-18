@@ -15,7 +15,7 @@ import {
 } from "@/components/layout/PublicPageFrame";
 import { GlowCard } from "@/components/ui/spotlight-card";
 import SocialLinks from "@/components/ui/SocialLinks";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import FintechModel from "@/components/ui/FintechModel";
 import { createFormChangeHandler } from "@/lib/frontend-helpers";
 import {
   API_ENDPOINTS,
@@ -260,14 +260,8 @@ export default function ContactPage() {
             </GlowCard>
           </div>
 
-          <div className="order-1 lg:order-2 flex items-center justify-center animate-slideInDown">
-            <DotLottieReact
-              src="/lottie/contact.lottie"
-              autoplay
-              loop
-              className="h-full w-full object-contain"
-              renderer="svg"
-            />
+          <div className="order-1 lg:order-2 flex items-center justify-center">
+            <FintechModel model="mail" />
           </div>
         </div>
       </PublicPageFrame>

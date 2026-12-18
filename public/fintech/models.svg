@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <defs>
+    <linearGradient id="violet" x2=".65" y2="1">
+      <stop stop-color="#e8d9ff"/>
+      <stop offset=".28" stop-color="#ad87ff"/>
+      <stop offset=".62" stop-color="#8146f2"/>
+      <stop offset="1" stop-color="#492199"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".3" y2="1">
+      <stop stop-color="#8b5cf6"/>
+      <stop offset=".45" stop-color="#5129a3"/>
+      <stop offset="1" stop-color="#231144"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".6">
+      <stop stop-color="#47308d"/>
+      <stop offset=".65" stop-color="#261357"/>
+      <stop offset="1" stop-color="#6d3dae"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".65" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".22" stop-color="#bea7ff"/>
+      <stop offset=".43" stop-color="#fff"/>
+      <stop offset=".7" stop-color="#9173cf"/>
+      <stop offset="1" stop-color="#eee4ff"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2=".35" y2="1">
+      <stop stop-color="white"/>
+      <stop offset=".55" stop-color="#eaddff"/>
+      <stop offset="1" stop-color="#a680ff"/>
+    </linearGradient>
+    <radialGradient id="gem" cx=".34" cy=".22" r=".8">
+      <stop stop-color="#fff"/>
+      <stop offset=".28" stop-color="#cdacff"/>
+      <stop offset=".65" stop-color="#9352ff"/>
+      <stop offset="1" stop-color="#472392"/>
+    </radialGradient>
+    <g id="coin" stroke="#e7d6ff">
+      <circle cy="5" r="34" fill="url(#edge)"/>
+      <circle r="34" fill="url(#metal)"/>
+      <circle r="28" fill="url(#violet)"/>
+      <circle r="24" fill="none" stroke-dasharray="1 3"/>
+      <path d="M9-9C2-18-11-12-9-5S9-1 9 6 0 17-10 10M0-17V17" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="spark" fill="#f8f1ff">
+      <path d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15"/>
+    </g>
+
+    <!-- Safe body and independent combination dial, centred at (142,120). -->
+    <g id="vault" stroke="#cbb3ff" stroke-linejoin="round">
+      <path d="M72 48l38-21h129q17 0 17 17v121q0 13-12 19l-36 16z" fill="url(#violet)"/>
+      <path d="M216 58l38-22 2 9v120q0 13-12 19l-36 16z" fill="url(#edge)"/>
+      <rect x="60" y="44" width="164" height="159" rx="22" fill="url(#violet)"/>
+      <rect x="71" y="55" width="142" height="136" rx="15" fill="url(#glass)"/>
+      <path d="M80 76v91q0 14 16 14h96" stroke="#8d66ee" stroke-width="2" fill="none"/>
+      <rect x="59" y="73" width="21" height="28" rx="5" fill="url(#metal)"/>
+      <rect x="59" y="143" width="21" height="28" rx="5" fill="url(#metal)"/>
+      <circle cx="142" cy="124" r="48" fill="url(#edge)"/>
+      <circle cx="142" cy="120" r="47" fill="url(#metal)"/>
+      <circle cx="142" cy="120" r="42" fill="url(#glass)"/>
+      <circle cx="142" cy="120" r="38" stroke-dasharray="1 5" stroke-width="4" fill="none"/>
+      <use href="#coin" transform="translate(234 181) rotate(18) scale(.87)"/>
+      <use href="#spark" transform="translate(53 43)"/>
+    </g>
+    <g id="vault-detail" transform="translate(142 120)" stroke-linecap="round">
+      <path d="M0 0v-25M0 0l22 13M0 0l-22 13" stroke="#200d4b" stroke-width="16"/>
+      <path d="M0 0v-25M0 0l22 13M0 0l-22 13" stroke="url(#metal)" stroke-width="12"/>
+      <circle r="13" fill="url(#violet)" stroke="#fff"/>
+      <circle r="6" fill="url(#pearl)"/>
+    </g>
+
+    <!-- Open ledger with a floating trend line. -->
+    <g id="book" stroke-linejoin="round" stroke="#d5baff" stroke-width="2">
+      <path d="M34 83l126 46 126-46v90l-126 48-126-48z" fill="url(#edge)"/>
+      <path d="M34 83l126 46 126-46v80l-126 48-126-48z" fill="url(#violet)"/>
+      <path d="M45 73q63 5 115 44 52-39 115-44v82q-57 7-115 46-58-39-115-46z" fill="url(#pearl)"/>
+      <path d="M160 117q52-39 115-44v82q-57 7-115 46z" fill="url(#metal)"/>
+      <path d="M160 117v84M64 106q28 6 68 31M64 128q28 6 67 30M190 135q27-19 67-31M190 157q27-19 67-31" stroke="#8653dd" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="book-detail" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path id="trend" d="M80 88l49-31 37 26 67-43m-34 1 34-1-10 30" stroke-width="14"/>
+      <use href="#trend" stroke="#421583" y="6"/>
+      <use href="#trend" stroke="url(#violet)"/>
+      <use href="#spark" transform="translate(62 57)"/>
+    </g>
+
+    <!-- Idea bulb with a switchable filament. -->
+    <g id="bulb" stroke="#ede3ff" stroke-width="2">
+      <path d="M131 172c0-29-41-33-41-81a70 70 0 1 1 140 0c0 48-41 52-41 81z" fill="url(#gem)"/>
+      <path d="M106 82q5-33 40-44" fill="none" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+      <path d="M130 166h60v30l-18 19h-24l-18-19z" fill="url(#edge)"/>
+      <path d="M130 172l59-6m-59 21 59-6m-54 21 50-6" stroke="url(#metal)" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <g id="bulb-detail" stroke="white" stroke-linecap="round">
+      <path d="M174 47l-48 59h28l-10 43 49-65h-29z" fill="url(#pearl)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M69 46 48 32M61 91H35m35 45-22 15m203-105 21-14m-13 59h26m-35 45 22 15" stroke-width="7"/>
+    </g>
+
+    <!-- Stacked glass transaction layers. -->
+    <g id="layer" stroke="#d6beff" stroke-width="2" stroke-linejoin="round">
+      <path d="M48 70h224v24l-112 49L48 94z" fill="url(#violet)"/>
+      <path d="M160 119l112-49v24l-112 49z" fill="url(#edge)"/>
+      <path d="M48 70l112-49 112 49-112 49z" fill="url(#pearl)"/>
+      <path d="M102 70l58-25 58 25-58 25z" fill="url(#violet)"/>
+      <path d="M134 70l26-11 26 11-26 11z" fill="#f5edff"/>
+    </g>
+    <g id="blocks">
+      <use href="#layer" y="82"/>
+      <use href="#layer" y="47"/>
+    </g>
+    <g id="blocks-detail">
+      <use href="#layer" y="12"/>
+      <use href="#spark" transform="translate(238 40)"/>
+    </g>
+
+    <!-- Treasury building. -->
+    <g id="column" stroke="#d5c4ff">
+      <rect width="22" height="93" x="3" fill="url(#metal)"/>
+      <rect width="28" height="9" rx="3" fill="url(#edge)"/>
+      <rect width="28" height="10" y="83" rx="3" fill="url(#violet)"/>
+    </g>
+    <g id="bank" stroke="#ccb6ff" stroke-linejoin="round">
+      <path d="M73 81h175v109H73z" fill="url(#glass)"/>
+      <use href="#column" x="73" y="91"/>
+      <use href="#column" x="122" y="91"/>
+      <use href="#column" x="171" y="91"/>
+      <use href="#column" x="220" y="91"/>
+      <rect x="60" y="183" width="200" height="13" rx="4" fill="url(#metal)"/>
+      <rect x="47" y="196" width="226" height="16" rx="4" fill="url(#violet)"/>
+      <path d="M49 77l111-55 111 55v15H49z" fill="url(#edge)"/>
+      <path d="M49 77l111-55 111 55z" fill="url(#violet)"/>
+      <path d="M86 69l74-36 74 36z" fill="url(#glass)"/>
+      <circle cx="160" cy="54" r="10" fill="url(#metal)"/>
+      <use href="#spark" transform="translate(83 41)"/>
+    </g>
+    <g id="bank-detail">
+      <use href="#coin" transform="translate(240 168) rotate(-12) scale(1.2)"/>
+    </g>
+
+    <!-- Settlement network and movable satellite nodes. -->
+    <g id="network">
+      <circle cx="160" cy="120" r="53" fill="url(#glass)" stroke="#b896ff" stroke-width="3"/>
+      <use href="#coin" transform="translate(160 117) scale(1.23)"/>
+    </g>
+    <g id="network-detail" transform="translate(160 120)" stroke="#eaddff">
+      <circle r="88" fill="none" stroke-dasharray="2 5" stroke-width="2"/>
+      <path d="M0-88 84-27 52 71H-52L-84-27z" fill="none" stroke="#a88aff" stroke-width="2"/>
+      <circle cy="-88" r="22" fill="url(#gem)"/>
+      <circle cx="84" cy="-27" r="15" fill="url(#metal)"/>
+      <circle cx="52" cy="71" r="24" fill="url(#gem)"/>
+      <circle cx="-52" cy="71" r="16" fill="url(#metal)"/>
+      <circle cx="-84" cy="-27" r="21" fill="url(#gem)"/>
+    </g>
+
+    <!-- A membership pass slides up behind the wallet. -->
+    <g id="wallet" stroke="#dfcbff" stroke-linejoin="round">
+      <path d="M54 83l29 10 170 10v97l-22 13-153-19q-24-2-24-20z" fill="url(#edge)"/>
+      <path d="M54 83q0 12 21 14l162 16v100L74 196q-20-2-20-22z" fill="url(#violet)"/>
+      <path d="M64 114v56q0 13 14 15l147 16v-75z" fill="none" stroke-dasharray="3 4"/>
+      <path d="M259 139l-49-5a19 19 0 0 0-4 38l53 4z" fill="url(#glass)"/>
+      <circle cx="210" cy="153" r="10" fill="url(#metal)"/>
+      <use href="#spark" transform="translate(82 121)"/>
+    </g>
+    <g id="wallet-detail" transform="rotate(-10 160 115)">
+      <rect x="74" y="64" width="169" height="104" rx="13" fill="url(#metal)" stroke="white"/>
+      <rect x="86" y="77" width="24" height="17" rx="4" fill="url(#violet)"/>
+      <path d="M90 116h72" stroke="#6d3ac9" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 12"/>
+      <circle cx="210" cy="83" r="10" fill="#8b5cf6"/>
+      <circle cx="222" cy="83" r="10" fill="#55219f" opacity=".6"/>
+    </g>
+
+    <!-- Open envelope and verified message. -->
+    <g id="mail" stroke="#e1d3ff" stroke-linejoin="round">
+      <path d="M56 99l104 59 104-59v96q0 15-15 15H71q-15 0-15-15z" fill="url(#edge)"/>
+      <path d="M56 95l104 59 104-59v94q0 15-15 15H71q-15 0-15-15z" fill="url(#violet)"/>
+      <path d="M59 198l86-58q15-10 30 0l86 58q-5 6-12 6H71q-8 0-12-6z" fill="url(#pearl)"/>
+      <use href="#spark" transform="translate(263 81)"/>
+    </g>
+    <g id="mail-detail">
+      <rect x="85" y="65" width="150" height="112" rx="12" fill="url(#metal)" stroke="white"/>
+      <rect x="85" y="61" width="150" height="112" rx="12" fill="url(#pearl)" stroke="white"/>
+      <circle cx="160" cy="98" r="24" fill="url(#violet)"/>
+      <path d="M148 98l8 8 16-17" fill="none" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M112 133h96m-80 13h64" stroke="#7942da" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>

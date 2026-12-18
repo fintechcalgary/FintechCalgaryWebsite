@@ -1,123 +1,101 @@
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 import Link from "next/link";
 import Image from "next/image";
-import { FiMail, FiMapPin, FiUsers } from "react-icons/fi";
+import { FiArrowUpRight, FiMail, FiMapPin } from "react-icons/fi";
+import SocialLinks from "@/components/ui/SocialLinks";
+import { SITE_CONTACT } from "@/lib/constants";
+import styles from "./Footer.module.css";
+
+const navigation = [
+  {
+    title: "Explore",
+    links: [
+      ["/about", "About Us"],
+      ["/events", "Events"],
+      ["/community", "Community"],
+      ["/insights", "Insights"],
+    ],
+  },
+  {
+    title: "Get involved",
+    links: [
+      ["/join", "Join Us"],
+      ["/partners", "Partners"],
+      ["/executives", "Executives"],
+      ["/dashboard", "Dashboard"],
+    ],
+  },
+];
 
 export default function Footer() {
   return (
-    <footer className="relative z-50 overflow-hidden border-t border-gray-800/50 bg-gradient-to-b from-gray-900/80 to-gray-900/50">
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute bottom-0 left-1/4 h-96 w-96 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute right-1/4 top-0 h-96 w-96 rounded-full bg-purple-500/5 blur-3xl" />
+    <footer className={styles.footer}>
+      <div className={styles.panorama}>
+        <div className={styles.brand}>
+          <Link href="/" className="inline-flex items-center gap-3">
+            <Image src="/logo.svg" alt="" width={64} height={45} className="w-14 sm:w-16" />
+            <span className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              FinTech <span className="text-violet-300">Calgary</span>
+            </span>
+          </Link>
+          <p className="mt-4 max-w-sm text-base text-white/70">
+            Connecting students and industry leaders through fintech at the University of Calgary.
+          </p>
+        </div>
+
+        <div className={styles.skyline}>
+          <Image
+            src="/calgary-night.webp"
+            alt=""
+            fill
+            unoptimized
+            className="object-cover"
+          />
+        </div>
+
+        <nav aria-label="Footer" className={styles.navigation}>
+          {navigation.map(({ title, links }) => (
+            <div key={title}>
+              <h2 className={styles.heading}>{title}</h2>
+              <ul>
+                {links.map(([href, label]) => (
+                  <li key={href}>
+                    <Link href={href} className={styles.link}>{label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+
+        <div className={styles.contact}>
+          <Link href="/contact" className={`${styles.heading} gap-2 hover:text-white`}>
+            Contact <FiArrowUpRight aria-hidden className="size-4" />
+          </Link>
+          <div className="flex items-start gap-3">
+            <FiMapPin aria-hidden className="mt-1 size-4 shrink-0 text-violet-300" />
+            <address className="not-italic leading-relaxed">
+              {SITE_CONTACT.addressName}
+              <span className="block text-balance text-sm text-violet-100/85 lg:max-w-[16rem]">
+                {SITE_CONTACT.addressLine}
+              </span>
+            </address>
+          </div>
+          <a href={SITE_CONTACT.mailto} className={`${styles.link} mt-1 gap-3`}>
+            <FiMail aria-hidden className="size-4 shrink-0 text-violet-300" />
+            {SITE_CONTACT.email}
+          </a>
+        </div>
       </div>
 
-      <div className="container relative mx-auto px-6 py-16 md:py-12">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-4 md:gap-8">
-          <div className="space-y-6 md:col-span-2">
-            <div className="flex items-center gap-3">
-              <Image
-                src="/logo.svg"
-                alt="FinTech Calgary"
-                width={48}
-                height={48}
-                className="h-12 w-12"
-              />
-              <h3 className="font-brand text-2xl font-bold tracking-tight text-white">
-                FinTech Calgary
-              </h3>
-            </div>
-            <p className="max-w-md">
-              Innovating the future of finance in Calgary. Join us in shaping
-              tomorrow&apos;s financial landscape.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="mb-6 flex items-center gap-2">
-              <span className={ICON_GLYPH_CLASS}>
-                <FiUsers className="h-5 w-5" />
-              </span>
-              Quick Links
-            </h4>
-            <ul className="space-y-3">
-              {[
-                { href: "/about", label: "About Us" },
-                { href: "/events", label: "Events" },
-                { href: "/community", label: "Community" },
-                { href: "/executives", label: "Executives" },
-                { href: "/partners", label: "Partners" },
-                { href: "/contact", label: "Contact" },
-                { href: "/dashboard", label: "Dashboard" },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="group inline-flex items-center tracking-wide text-white/55 transition-all duration-300 hover:text-primary"
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1">
-                      {link.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="mb-6 flex items-center gap-2">
-              <span className={ICON_GLYPH_CLASS}>
-                <FiMapPin className="h-5 w-5" />
-              </span>
-              Contact
-            </h4>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-white/65">
-                <span className={`${ICON_GLYPH_CLASS} mt-0.5`.trim()}>
-                  <FiMapPin className="h-4 w-4" />
-                </span>
-                <div>
-                  <p className="tracking-wide text-white/70">University of Calgary</p>
-                  <p className="text-muted">2500 University Dr NW</p>
-                  <p className="text-muted">Calgary, AB T2N 1N4</p>
-                </div>
-              </li>
-              <li className="pt-2">
-                <a
-                  href="mailto:fintech.calgary@gmail.com"
-                  className="link-underline group inline-flex items-center gap-2"
-                >
-                  <span className={ICON_GLYPH_CLASS}>
-                    <FiMail className="h-4 w-4" />
-                  </span>
-                  fintech.calgary@gmail.com
-                </a>
-              </li>
-            </ul>
-          </div>
+      <div className={styles.base}>
+        <p className="text-sm text-white/60">
+          &copy; {new Date().getFullYear()} FinTech Calgary. All rights reserved.
+        </p>
+        <div className="flex flex-wrap justify-center gap-x-6 text-sm">
+          <Link href="/privacy" className={styles.link}>Privacy Policy</Link>
+          <Link href="/terms" className={styles.link}>Terms of Service</Link>
         </div>
-
-        <div className="mt-12 border-t border-gray-800/50 pt-8 md:mt-8">
-          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-            <p className="text-muted">
-              &copy; {new Date().getFullYear()} FinTech Calgary. All rights
-              reserved.
-            </p>
-            <div className="flex items-center gap-6 text-sm">
-              <Link
-                href="/privacy"
-                className="tracking-wide text-white/45 transition-colors duration-300 hover:text-primary"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/terms"
-                className="tracking-wide text-white/45 transition-colors duration-300 hover:text-primary"
-              >
-                Terms of Service
-              </Link>
-            </div>
-          </div>
-        </div>
+        <SocialLinks compact className="order-first min-[880px]:order-last" />
       </div>
     </footer>
   );

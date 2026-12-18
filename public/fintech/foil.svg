@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 264" fill="none">
+  <defs>
+    <linearGradient id="body" x2=".86" y2="1">
+      <stop stop-color="#a98aff"/>
+      <stop offset=".22" stop-color="#7142d9"/>
+      <stop offset=".52" stop-color="#412091"/>
+      <stop offset=".84" stop-color="#1b103f"/>
+      <stop offset="1" stop-color="#44237a"/>
+    </linearGradient>
+    <radialGradient id="light" cx="1" cy=".28" r=".75">
+      <stop stop-color="#e3c9ff"/>
+      <stop offset=".24" stop-color="#b17aff"/>
+      <stop offset=".6" stop-color="#813aff" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#5e24df" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="threads" x1="48" y1="135" x2="420" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#cabaff" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#bea4ff" stop-opacity=".22"/>
+      <stop offset=".63" stop-color="#faf5ff"/>
+      <stop offset=".8" stop-color="#e5cbff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".85" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".28" stop-color="#c3bddd"/>
+      <stop offset=".5" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#aaa2c4"/>
+      <stop offset="1" stop-color="#ece6ff"/>
+    </linearGradient>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".5" fill="#fff" opacity=".22"/>
+    </pattern>
+    <path id="line" d="M-30 96C92 19 175 175 256 125S342 -68 502 -8"/>
+    <g id="fan">
+      <use href="#line"/>
+      <use href="#line" transform="rotate(1.3 256 125)"/>
+      <use href="#line" transform="rotate(2.6 256 125)"/>
+      <use href="#line" transform="rotate(3.9 256 125)"/>
+      <use href="#line" transform="rotate(5.2 256 125)"/>
+      <use href="#line" transform="rotate(6.5 256 125)"/>
+    </g>
+  </defs>
+
+  <path fill="url(#body)" d="M0 0h420v264H0z"/>
+  <path fill="url(#light)" d="M0 0h420v264H0z"/>
+  <path fill="url(#dots)" d="M0 0h420v264H0z"/>
+  <g stroke="url(#threads)" stroke-width=".8">
+    <use href="#fan" transform="rotate(-19 256 125)"/>
+    <use href="#fan" transform="rotate(-11.2 256 125)"/>
+    <use href="#fan" transform="rotate(-3.4 256 125)"/>
+    <use href="#fan" transform="rotate(4.4 256 125)"/>
+    <use href="#fan" transform="rotate(12.2 256 125)"/>
+    <use href="#fan" transform="rotate(20 256 125)"/>
+    <use href="#fan" transform="rotate(27.8 256 125)"/>
+    <use href="#fan" transform="rotate(35.6 256 125)"/>
+  </g>
+
+  <!-- Brushed metal chip and antenna -->
+  <g transform="translate(30 88)">
+    <rect width="52" height="40" rx="8" fill="url(#silver)" stroke="white"/>
+    <path stroke="#615777" stroke-width="1.2" d="M17 10h18v20H17zM17 10l-7-10m25 10 7-10M17 30l-7 10m25-10 7 10M0 13h17M0 26h17m18-13h17M35 26h17"/>
+    <path stroke="white" stroke-linecap="round" stroke-width="2.6" d="M65 14q4 6 0 12m5-15q6 9 0 18m5-21q8 12 0 24m5-27q10 15 0 30"/>
+  </g>
+  <g stroke="#fff" stroke-opacity=".65">
+    <circle cx="345" cy="217" r="21" fill="url(#silver)" fill-opacity=".93"/>
+    <circle cx="369" cy="217" r="21" fill="url(#silver)" fill-opacity=".58"/>
+  </g>
+</svg>

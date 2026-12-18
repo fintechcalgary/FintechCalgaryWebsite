@@ -12,7 +12,7 @@ import MissionStatement from "@/features/landing/MissionStatement";
 import Partners from "@/features/partners/LandingPartners";
 import ExecutiveApplications from "@/features/landing/ExecutiveApplications";
 import ExecutiveApplicationBanner from "@/features/executives/ExecutiveApplicationBanner";
-import Image from "next/image";
+import FintechCardScene from "@/features/landing/FintechCardScene";
 import { useSettings } from "@/contexts/SettingsContext";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { normalizeDate, startOfToday } from "@/lib/dates";
@@ -60,88 +60,66 @@ export default function Home() {
       mainClassName="flex flex-col min-h-screen overflow-hidden relative"
     >
       <div className="relative flex-grow">
-        <section className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden pt-24 pb-20 md:pt-28 md:pb-24">
-          <div className="pointer-events-none absolute inset-0 z-[1] overflow-visible">
-            {/* CSS mask (Safari-safe); filters stay on the wrapper so -webkit-mask works. */}
-            <div className="absolute left-1/2 top-[42%] -translate-x-1/2 -translate-y-1/2 saturate-[1.05] contrast-[1.02] drop-shadow-[0_0_50px_rgba(139,92,246,0.2)] md:top-[44%] lg:top-[51%] xl:top-[57%] 2xl:top-[60%]">
-              <Image
-                src="/globe.svg"
-                alt=""
-                width={900}
-                height={900}
-                priority
-                className="min-h-[115vmin] min-w-[115vmin] opacity-[0.72] sm:opacity-[0.82] md:min-h-[132vmin] md:min-w-[132vmin] md:opacity-[0.92] lg:min-h-[135vmin] lg:min-w-[135vmin] xl:min-h-[138vmin] xl:min-w-[138vmin] 2xl:min-h-[141vmin] 2xl:min-w-[141vmin]"
-                style={{
-                  WebkitMaskImage:
-                    "linear-gradient(180deg, #000 42%, transparent 92%)",
-                  maskImage:
-                    "linear-gradient(180deg, #000 42%, transparent 92%)",
-                  WebkitMaskSize: "100% 100%",
-                  maskSize: "100% 100%",
-                  WebkitMaskRepeat: "no-repeat",
-                  maskRepeat: "no-repeat",
-                }}
-              />
-            </div>
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
+        <section className="relative mx-auto grid min-h-[100svh] w-full max-w-[1320px] content-center items-center gap-y-7 px-4 pb-10 pt-24 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-y-12 lg:px-12 lg:pb-16 lg:pt-32">
+          <div className="relative z-10 text-center lg:text-left">
             <PageHeading
-              sizeClass=""
-              className="animate-fade-in-down font-sans pb-2 text-[clamp(3.125rem,calc(2.25rem+5vw),3.75rem)] font-extrabold leading-[0.98] tracking-[-0.03em] drop-shadow-[0_3px_28px_rgba(0,0,0,0.55)] max-[380px]:text-[clamp(3rem,calc(1.85rem+7.5vw),3.5rem)] sm:pb-3 sm:text-6xl sm:tracking-tight sm:leading-[1.05] md:text-7xl xl:text-8xl xl:leading-[1.02]"
+              sizeClass="!text-[min(11.5vw,5rem)] lg:!text-[min(8vw,7.5rem)]"
+              className="motion-safe:animate-fade-in-down pb-3 font-sans font-extrabold !leading-[1.03] tracking-[-0.04em]"
             >
               FinTech{" "}
-              <span className="bg-gradient-to-r from-violet-300 via-primary to-purple-400 bg-clip-text text-transparent drop-shadow-[0_2px_20px_rgba(0,0,0,0.35)]">
+              <span className="bg-gradient-to-r from-violet-300 via-primary to-purple-400 bg-clip-text text-transparent lg:block lg:w-fit lg:pb-3">
                 Calgary
               </span>
             </PageHeading>
 
-            <p className="text-lede animation-delay-300 animate-fade-in-down mx-auto mt-4 max-w-2xl max-[380px]:mt-3 sm:mt-5">
+            <p className="text-lede motion-safe:animate-fade-in-down mx-auto mt-2 max-w-xl text-balance text-white/70 lg:mx-0 lg:max-w-lg lg:text-pretty">
               Innovating the future of finance through events, partnerships, and
               hands-on collaboration between builders and decision-makers.
             </p>
 
-            <div className="animation-delay-600 animate-fade-in-up mx-auto mt-10 flex max-w-[320px] flex-col items-stretch gap-3 sm:mx-0 sm:mt-12 sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
+            <div className="motion-safe:animate-fade-in-up mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:mt-9 lg:justify-start">
               <Link
                 href="/join"
-                className={`${BTN_MARKETING_PRIMARY_CLASS} w-full !px-8 !py-3.5 !text-base sm:w-auto sm:!py-4 sm:!text-lg`.trim()}
+                className={`${BTN_MARKETING_PRIMARY_CLASS} !px-4 !text-base max-[370px]:!px-3 max-[370px]:!text-sm sm:!px-8 sm:!text-lg`}
               >
                 Join Us
               </Link>
               <Link
                 href="/partner-signup"
-                className={`${BTN_MARKETING_SECONDARY_CLASS} group w-full !px-8 !py-3.5 !text-base sm:w-auto sm:!py-4 sm:!text-lg`.trim()}
+                className={`${BTN_MARKETING_SECONDARY_CLASS} group !px-4 !text-base max-[370px]:!px-3 max-[370px]:!text-sm sm:!px-8 sm:!text-lg`}
               >
                 Become an Associate
-                <FiArrowRight className="ml-2 transition-transform duration-300 group-hover:translate-x-1" />
+                <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1 max-[370px]:hidden" />
               </Link>
             </div>
+          </div>
 
-            <div className="animation-delay-600 animate-fade-in-up mx-auto mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-white/10 pt-8 text-center motion-reduce:animate-none motion-reduce:opacity-100 sm:max-w-2xl sm:gap-8">
-              <div>
-                <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
-                  B2B
-                </p>
-                <p className="mt-1 font-mono text-[10px] font-medium tracking-[0.14em] text-white sm:text-[11px]">
-                  Focused programs
-                </p>
-              </div>
-              <div className="border-x border-white/10 px-2">
-                <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
-                  Events
-                </p>
-                <p className="mt-1 font-mono text-[10px] font-medium tracking-[0.14em] text-white sm:text-[11px]">
-                  & educational talks
-                </p>
-              </div>
-              <div>
-                <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
-                  Network
-                </p>
-                <p className="mt-1 font-mono text-[10px] font-medium tracking-[0.14em] text-white sm:text-[11px]">
-                  Industry partners
-                </p>
-              </div>
+          <FintechCardScene />
+
+          <div className="mx-auto grid w-full max-w-5xl grid-cols-3 gap-2 border-t border-white/10 pt-6 text-center sm:gap-8 sm:pt-8 lg:col-span-2 lg:max-w-none">
+            <div>
+              <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
+                B2B
+              </p>
+              <p className="mt-1 font-mono text-[10px] font-medium tracking-wider text-white sm:text-[11px]">
+                Focused programs
+              </p>
+            </div>
+            <div className="border-x border-white/10 sm:px-2">
+              <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
+                Events
+              </p>
+              <p className="mt-1 font-mono text-[10px] font-medium tracking-wider text-white sm:text-[11px]">
+                & educational talks
+              </p>
+            </div>
+            <div>
+              <p className="font-display text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">
+                Network
+              </p>
+              <p className="mt-1 font-mono text-[10px] font-medium tracking-wider text-white sm:text-[11px]">
+                Industry partners
+              </p>
             </div>
           </div>
         </section>

@@ -5,7 +5,7 @@ import { BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import FintechModel from "@/components/ui/FintechModel";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
 import { GlowCard } from "@/components/ui/spotlight-card";
 
@@ -41,17 +41,7 @@ export default function AboutPage() {
               </GlowCard>
             </div>
 
-            <div className="flex items-center justify-center animate-slideInRight">
-              <div className="w-full">
-                <DotLottieReact
-                  src="/lottie/blockchain4.lottie"
-                  autoplay
-                  loop
-                  className="h-full w-full object-contain"
-                  renderer="svg"
-                />
-              </div>
-            </div>
+            <FintechModel model="bank" />
 
             <div className="animate-slideInUp md:col-span-2">
               <GlowCard
@@ -71,17 +61,7 @@ export default function AboutPage() {
               </GlowCard>
             </div>
 
-            <div className="flex items-center justify-center animate-slideInLeft">
-              <div className="w-full">
-                <DotLottieReact
-                  src="/lottie/blockchain1.lottie"
-                  autoplay
-                  loop
-                  className="h-full w-full object-contain"
-                  renderer="svg"
-                />
-              </div>
-            </div>
+            <FintechModel model="network" />
 
             <div className="animate-slideInRight">
               <GlowCard
