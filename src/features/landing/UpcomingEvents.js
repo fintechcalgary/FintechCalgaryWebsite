@@ -1,6 +1,7 @@
-import { BTN_MARKETING_SECONDARY_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { BTN_MARKETING_SECONDARY_CLASS } from "@/lib/uiTokens";
 import EventCard from "@/features/events/EventCard";
-import { FiCalendar, FiArrowRight } from "react-icons/fi";
+import { FiArrowRight } from "react-icons/fi";
+import { CalendarGlyph } from "@/lib/chromaticIcons";
 import Link from "next/link";
 import {
   LandingContainer,
@@ -43,9 +44,7 @@ export default function UpcomingEvents({ events }) {
             className="mx-auto max-w-3xl !gap-0 !p-12 text-center"
           >
             <div className="relative z-10">
-              <div className={`${ICON_GLYPH_CLASS} mx-auto mb-6`.trim()}>
-                <FiCalendar className="h-8 w-8" />
-              </div>
+              <CalendarGlyph size="xl" className="mx-auto mb-6" />
               <h3 className="mb-3 text-2xl">
                 No events scheduled yet
               </h3>

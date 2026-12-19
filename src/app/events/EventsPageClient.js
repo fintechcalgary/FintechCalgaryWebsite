@@ -1,11 +1,10 @@
 "use client";
 import { body } from "@/lib/uiClassNames";
-
 import { useMemo, useState } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
 import { GlowCard } from "@/components/ui/spotlight-card";
-import { FiCalendar } from "react-icons/fi";
+import { CALENDAR_ICON, CalendarGlyph } from "@/lib/chromaticIcons";
 import Image from "next/image";
 import ImageCarousel from "@/features/events/ImageCarousel";
 import { useRouter } from "next/navigation";
@@ -123,7 +122,7 @@ export default function EventsPageClient({ initialEvents }) {
                     )}
 
                     <div className={`mt-auto flex items-center space-x-2 ${body}`.trim()}>
-                      <FiCalendar className="h-4 w-4 shrink-0 text-primary" />
+                      <CalendarGlyph size="sm" className="shrink-0" />
                       <p className="text-sm font-medium">
                         {new Date(event.date + "T00:00:00").toLocaleDateString(
                           "en-US",
@@ -151,7 +150,7 @@ export default function EventsPageClient({ initialEvents }) {
         {filteredEvents.length === 0 && (
           <EmptyState
             variant="public"
-            icon={FiCalendar}
+            icon={CALENDAR_ICON}
             minHeightClass="min-h-[400px]"
             className="mt-12 animate-fadeIn"
           >

@@ -3,7 +3,6 @@ import { linkAccent } from "@/lib/uiClassNames";
 import {
   ADMIN_PANEL_CLASS,
   BTN_GRADIENT_PRIMARY_CLASS,
-  ICON_GLYPH_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
   MODAL_FILE_BTN_CLASS,
@@ -13,7 +12,6 @@ import { useState, useEffect, useCallback } from "react";
 import { getSession } from "next-auth/react";
 import { usePathname } from "next/navigation";
 import {
-  FiCalendar,
   FiEdit2,
   FiTrash2,
   FiPlus,
@@ -22,6 +20,8 @@ import {
   FiUpload,
   FiUser,
 } from "react-icons/fi";
+import IconGlyph from "@/components/ui/IconGlyph";
+import { CALENDAR_ICON, CalendarGlyph } from "@/lib/chromaticIcons";
 import Modal from "@/components/ui/Modal/ConfirmModal";
 import PortalModal from "@/components/ui/Modal/ContentModal";
 import Button from "@/components/ui/Button";
@@ -330,9 +330,7 @@ export default function Events({ mode }) {
     <div className="min-h-[500px]">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-2xl flex items-center gap-2">
-          <span className={ICON_GLYPH_CLASS}>
-            <FiCalendar className="h-5 w-5" />
-          </span>
+          <CalendarGlyph size="md" />
           Your Events
         </h3>
         <Button
@@ -766,7 +764,7 @@ export default function Events({ mode }) {
                       onClick={(e) => e.stopPropagation()}
                       className={`${linkAccent} text-sm transition-all duration-200 inline-flex items-center gap-2 hover:scale-105 relative z-20`.trim()}
                     >
-                      <FiUser className="w-4 h-4" />
+                      <IconGlyph icon={FiUser} iconClassName="w-4 h-4" />
                       View {event.registrations.length} Registration
                       {event.registrations.length !== 1 ? "s" : ""}
                     </Link>
@@ -782,7 +780,7 @@ export default function Events({ mode }) {
       {events.length === 0 && !showForm && (
         <EmptyState
           variant="public"
-          icon={FiCalendar}
+          icon={CALENDAR_ICON}
           minHeightClass="min-h-[400px]"
         >
           No events yet. Create your first event!

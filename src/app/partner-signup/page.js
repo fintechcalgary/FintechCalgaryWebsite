@@ -1,5 +1,6 @@
 "use client";
-import { ALERT_ERROR_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { useState } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { FaEnvelope } from "react-icons/fa";
@@ -242,9 +243,7 @@ export default function PartnerSignupPage() {
             <div className="mx-auto w-full max-w-4xl pb-12">
               {submitStatus === "success" ? (
                 <div className="text-center py-8 animate-fadeIn">
-                  <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                    <FiCheck className="h-8 w-8" />
-                  </span>
+                  <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                   <h2 className="mb-2 text-2xl">
                     Thank you for your interest in becoming a Partner!
                   </h2>

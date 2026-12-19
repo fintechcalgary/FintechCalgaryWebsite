@@ -1,10 +1,12 @@
-import { bodyLg, muted, titleAccent } from "@/lib/uiClassNames";
+import { muted, titleAccent } from "@/lib/uiClassNames";
 import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import Link from "next/link";
-import { FiCalendar, FiClock, FiMapPin, FiUsers } from "react-icons/fi";
+import { FiClock, FiMapPin, FiUsers } from "react-icons/fi";
+import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import BackLink from "@/components/ui/BackLink";
+import DetailRow from "@/components/ui/DetailRow";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PUBLIC_PAGE_GUTTER } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
@@ -64,15 +66,6 @@ export async function generateMetadata({ params }) {
       description: "FinTech Calgary Event",
     };
   }
-}
-
-function DetailRow({ icon: Icon, children }) {
-  return (
-    <div className={`${bodyLg} flex items-center`.trim()}>
-      <Icon className="mr-4 h-6 w-6 flex-shrink-0 text-primary" />
-      <span className="text-lg">{children}</span>
-    </div>
-  );
 }
 
 function EventMedia({ event }) {
@@ -210,7 +203,7 @@ export default async function EventPage({ params }) {
                   </PageTitle>
 
                   <div className="mb-8 grid gap-4 sm:grid-cols-2">
-                    <DetailRow icon={FiCalendar}>
+                    <DetailRow icon={CALENDAR_ICON}>
                       {new Date(event.date + "T00:00:00").toLocaleDateString(
                         "en-US",
                         {

@@ -1,16 +1,17 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import {
   FiEye,
   FiMail,
   FiPhone,
   FiBookOpen,
-  FiCalendar,
   FiLink,
   FiFileText,
   FiHelpCircle,
 } from "react-icons/fi";
+import { HiCalendar } from "react-icons/hi";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { formatDateTimeShort } from "@/lib/dates";
 
@@ -18,9 +19,7 @@ function InfoCard({ icon: Icon, title, children }) {
   return (
     <section className={`${ADMIN_PANEL_CLASS} p-5 sm:p-6`.trim()}>
       <div className="mb-4 flex items-center gap-3">
-        <span className={ICON_GLYPH_CLASS}>
-          <Icon className="h-4 w-4" />
-        </span>
+        <IconGlyph icon={Icon} iconClassName="h-4 w-4" />
         <h2 className="text-lg font-semibold text-white">{title}</h2>
       </div>
       {children}
@@ -32,9 +31,7 @@ function FieldRow({ icon: Icon, label, children }) {
   return (
     <div className="flex items-start gap-3 rounded-lg bg-gray-900/50 p-3">
       {Icon ? (
-        <span className={`${ICON_GLYPH_CLASS} mt-0.5`.trim()}>
-          <Icon className="h-4 w-4" />
-        </span>
+        <IconGlyph icon={Icon} iconClassName="h-4 w-4" className="mt-0.5" />
       ) : null}
       <div className="min-w-0 flex-1">
         <p className="text-muted text-xs">{label}</p>
@@ -133,7 +130,7 @@ export default function ExecutiveApplicationDetail({
             <FieldRow icon={FiBookOpen} label="Program">
               {application.program}
             </FieldRow>
-            <FieldRow icon={FiCalendar} label="Year of Study">
+            <FieldRow icon={HiCalendar} label="Year of Study">
               Year {application.year}
             </FieldRow>
           </div>
@@ -176,9 +173,7 @@ export default function ExecutiveApplicationDetail({
 
       <div className="space-y-4">
         <h2 className="flex items-center gap-3 text-lg font-semibold text-white">
-          <span className={ICON_GLYPH_CLASS}>
-            <FiHelpCircle className="h-4 w-4" />
-          </span>
+          <IconGlyph icon={FiHelpCircle} iconClassName="h-4 w-4" />
           Application Questions
         </h2>
 

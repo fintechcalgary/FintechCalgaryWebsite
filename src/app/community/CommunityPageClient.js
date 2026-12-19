@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FiCalendar } from "react-icons/fi";
+import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
 import EmptyState from "@/components/ui/EmptyState";
@@ -31,7 +31,7 @@ function EventSection({ title, posts, emptyMessage }) {
       {posts.length === 0 ? (
         <EmptyState
           variant="public"
-          icon={FiCalendar}
+          icon={CALENDAR_ICON}
           minHeightClass="min-h-[220px]"
         >
           {emptyMessage}
@@ -95,7 +95,7 @@ export default function CommunityPageClient({
           allPosts.length === 0 ? (
             <EmptyState
               variant="public"
-              icon={FiCalendar}
+              icon={CALENDAR_ICON}
               minHeightClass="min-h-[400px]"
               className="mt-12 animate-fadeIn"
             >
@@ -107,7 +107,7 @@ export default function CommunityPageClient({
         ) : upcomingPosts.length === 0 && !showPastSection ? (
           <EmptyState
             variant="public"
-            icon={FiCalendar}
+            icon={CALENDAR_ICON}
             minHeightClass="min-h-[400px]"
             className="mt-12 animate-fadeIn"
           >

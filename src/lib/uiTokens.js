@@ -71,7 +71,9 @@ export const ALERT_ERROR_CLASS = alertError;
 export const ALERT_SUCCESS_CLASS = alertSuccess;
 export const ALERT_WARNING_CLASS = alertWarning;
 
+/** Prefer `<IconGlyph>` from `@/components/ui/IconGlyph` for chromatic icons. */
 export const ICON_GLYPH_CLASS = iconGlyph;
+/** Prefer `<IconGlyph tile>` for large contact-card style icons. */
 export const ICON_TILE_CLASS = iconTile;
 export const FILE_INPUT_CLASS = fileInput;
 

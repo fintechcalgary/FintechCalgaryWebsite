@@ -1,4 +1,5 @@
 import { titleAccent } from "@/lib/uiClassNames";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { connectToDatabase } from "@/lib/mongodb";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import ExecutiveApplicationBanner from "@/features/executives/ExecutiveApplicationBanner";
@@ -117,24 +118,26 @@ export default async function ExecutivesPage() {
                             {executive.major}
                           </p>
                           <div className="flex items-center justify-center gap-3">
-                            <a
+                            <IconGlyph
+                              as="a"
                               href={`mailto:${executive.username}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-sm text-gray-400 hover:text-primary transition-colors"
+                              icon={FiMail}
+                              iconClassName="w-5 h-5"
+                              className="text-sm transition-transform duration-300 hover:scale-110"
                               aria-label={`Email ${executive.name}`}
-                            >
-                              <FiMail className="w-5 h-5" />
-                            </a>
+                            />
                             {executive.linkedinUrl && (
-                              <a
+                              <IconGlyph
+                                as="a"
                                 href={executive.linkedinUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-gray-400 hover:text-[#0077b5] transition-colors"
-                              >
-                                <SiLinkedin className="w-5 h-5" />
-                              </a>
+                                icon={SiLinkedin}
+                                iconClassName="w-5 h-5"
+                                className="transition-transform duration-300 hover:scale-110"
+                              />
                             )}
                           </div>
                           {executive.description && (

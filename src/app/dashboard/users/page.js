@@ -1,5 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useState } from "react";
 import { FiPlus, FiUser } from "react-icons/fi";
@@ -124,9 +125,7 @@ export default function UsersPage() {
               className={`${ADMIN_PANEL_CLASS} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between`.trim()}
             >
               <div className="flex items-center gap-3">
-                <span className={ICON_GLYPH_CLASS}>
-                  <FiUser className="h-5 w-5" />
-                </span>
+                <IconGlyph icon={FiUser} iconClassName="h-5 w-5" />
                 <div>
                   <p className="font-medium text-white">{user.username}</p>
                   <p className="text-sm text-gray-400">

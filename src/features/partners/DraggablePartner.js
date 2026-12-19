@@ -1,4 +1,4 @@
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { useDrag, useDrop } from "react-dnd";
 import { motion } from "framer-motion";
 import { FiEdit2, FiTrash2, FiDownload, FiGlobe, FiImage } from "react-icons/fi";
@@ -59,9 +59,11 @@ function DraggablePartner({
                   />
                 </div>
               ) : (
-                <span className={`${ICON_GLYPH_CLASS} h-12 w-12 flex-shrink-0 sm:h-14 sm:w-14`.trim()}>
-                  <FiImage className="h-6 w-6 sm:h-7 sm:w-7" />
-                </span>
+                <IconGlyph
+                  icon={FiImage}
+                  iconClassName="h-6 w-6 sm:h-7 sm:w-7"
+                  className="h-12 w-12 flex-shrink-0 sm:h-14 sm:w-14"
+                />
               )}
               <div className="min-w-0 flex-1">
                 <h3 className="text-base sm:text-lg truncate">

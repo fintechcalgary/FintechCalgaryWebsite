@@ -1,7 +1,7 @@
 "use client";
+import IconGlyph from "@/components/ui/IconGlyph";
 import {
   BTN_GRADIENT_PRIMARY_CLASS,
-  ICON_GLYPH_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
   MODAL_FOOTER_CLASS,
@@ -92,9 +92,7 @@ export default function ArticleDetailModal({ isOpen, onClose, article }) {
           {article.summary ? (
             <div className="space-y-6">
               <div className="mb-6 flex items-center gap-3">
-                <span className={ICON_GLYPH_CLASS}>
-                  <FiZap className="h-6 w-6" />
-                </span>
+                <IconGlyph icon={FiZap} iconClassName="h-6 w-6" />
                 <div>
                   <h2 className="modal-title !text-xl">AI Summary</h2>
                   <p className="text-muted">Comprehensive insights and analysis</p>
@@ -145,9 +143,7 @@ export default function ArticleDetailModal({ isOpen, onClose, article }) {
                     key={label}
                     className={`${MODAL_CALLOUT_CLASS} flex items-center gap-3`.trim()}
                   >
-                    <span className={ICON_GLYPH_CLASS}>
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <IconGlyph icon={Icon} iconClassName="h-5 w-5" />
                     <div>
                       <p className="text-sm font-medium text-white">{label}</p>
                       <p className="text-muted text-xs">{sub}</p>
@@ -158,9 +154,7 @@ export default function ArticleDetailModal({ isOpen, onClose, article }) {
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <span className={`${ICON_GLYPH_CLASS} mb-4`.trim()}>
-                <FiZap className="h-8 w-8" />
-              </span>
+              <IconGlyph icon={FiZap} iconClassName="h-8 w-8" className="mb-4" />
               <p className="mb-2">No AI summary available yet</p>
               <p className="text-muted">
                 Summaries are generated during the weekly Friday refresh.

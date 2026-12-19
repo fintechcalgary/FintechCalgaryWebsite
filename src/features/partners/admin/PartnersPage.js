@@ -1,5 +1,5 @@
 "use client";
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { Suspense, useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -47,9 +47,7 @@ function PartnersPageContent() {
         <div className="container mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="min-h-[400px] sm:min-h-[500px] flex items-center justify-center">
             <div className="text-center px-4">
-              <span className={`${ICON_GLYPH_CLASS} mx-auto mb-3 sm:mb-4`.trim()}>
-                <FiUsers className="h-10 w-10" />
-              </span>
+              <IconGlyph icon={FiUsers} iconClassName="h-10 w-10" className="mx-auto mb-3 sm:mb-4" />
               <p>
                 You don&apos;t have permission to view this page.
               </p>

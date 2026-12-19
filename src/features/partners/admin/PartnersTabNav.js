@@ -1,5 +1,6 @@
 "use client";
-import { GLASS_CARD_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { GLASS_CARD_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 export default function PartnersTabNav({
   tabs,
@@ -37,9 +38,12 @@ export default function PartnersTabNav({
               }`}
             >
               <div className="flex items-center gap-3">
-                <span className={isActive ? ICON_GLYPH_CLASS : "text-gray-400"}>
-                  <Icon className="h-5 w-5" />
-                </span>
+                <IconGlyph
+                  icon={Icon}
+                  iconClassName="h-5 w-5"
+                  chromatic={isActive}
+                  className={!isActive ? "text-gray-400" : ""}
+                />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <span className="truncate text-sm font-semibold tracking-wide sm:text-base">

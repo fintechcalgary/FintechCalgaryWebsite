@@ -2,13 +2,13 @@
 import {
   BTN_GRADIENT_PRIMARY_CLASS,
   GLASS_CARD_CLASS,
-  ICON_GLYPH_CLASS,
   MODAL_ASIDE_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
   MODAL_ICON_CLOSE_CLASS,
   TOPIC_CHIP_CLASS,
 } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useRef, useMemo } from "react";
 import { motion } from "framer-motion";
@@ -171,9 +171,7 @@ export default function WeeklyDigestModal({
         <div className={`${MODAL_BODY_CLASS} min-w-0 flex-1 space-y-3 !py-4 sm:!py-5`.trim()}>
           {articles.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center">
-              <span className={`${ICON_GLYPH_CLASS} mb-4`.trim()}>
-                <FiZap className="h-6 w-6" />
-              </span>
+              <IconGlyph icon={FiZap} iconClassName="h-6 w-6" className="mb-4" />
               <p>No digest available yet.</p>
               <p className="text-muted mt-1">
                 Check back after the next Friday refresh.
@@ -257,7 +255,7 @@ export default function WeeklyDigestModal({
 
           <div className={MODAL_CALLOUT_CLASS}>
             <div className="mb-2 flex items-center gap-2">
-              <FiMessageCircle className="h-4 w-4 text-primary" />
+              <IconGlyph icon={FiMessageCircle} iconClassName="h-4 w-4" />
               <h4 className="text-sm">Ask the Digest</h4>
             </div>
             <p className="text-muted mb-3 text-xs leading-relaxed">

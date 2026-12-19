@@ -1,10 +1,10 @@
 "use client";
-import { BTN_GRADIENT_PRIMARY_CLASS, BTN_SOFT_CHIP_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { BTN_GRADIENT_PRIMARY_CLASS, BTN_SOFT_CHIP_CLASS } from "@/lib/uiTokens";
 
 import Link from "next/link";
+import { CalendarGlyph } from "@/lib/chromaticIcons";
 import Image from "next/image";
 import {
-  FiCalendar,
   FiEdit2,
   FiExternalLink,
   FiTrash2,
@@ -85,9 +85,7 @@ export default function CommunityPostCard({
 
           {dateLabel ? (
             <div className="mt-auto flex items-center space-x-2">
-              <span className={ICON_GLYPH_CLASS}>
-                <FiCalendar className="h-4 w-4" />
-              </span>
+              <CalendarGlyph size="sm" />
               <span className="text-sm font-medium">
                 {dateLabel}
                 {post.eventTime ? (

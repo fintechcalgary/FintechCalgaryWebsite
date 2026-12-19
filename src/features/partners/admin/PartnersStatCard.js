@@ -1,12 +1,12 @@
 "use client";
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 
 import { GlowCard } from "@/components/ui/spotlight-card";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 export default function PartnersStatCard({
   label,
   value,
-  icon: Icon,
+  icon,
   accent = "primary",
 }) {
   const accents = {
@@ -27,9 +27,7 @@ export default function PartnersStatCard({
           <p className="text-muted">{label}</p>
           <p className="text-2xl font-bold text-white sm:text-3xl">{value}</p>
         </div>
-        <span className={ICON_GLYPH_CLASS}>
-          <Icon className="text-xl sm:text-2xl" />
-        </span>
+        <IconGlyph icon={icon} iconClassName="text-xl sm:text-2xl" />
       </div>
     </GlowCard>
   );

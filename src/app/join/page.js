@@ -1,6 +1,7 @@
 "use client";
 import { body, linkUnderline, muted, titleAccent } from "@/lib/uiClassNames";
-import { ALERT_ERROR_CLASS, BTN_GRADIENT_PRIMARY_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useState } from "react";
 import {
@@ -165,9 +166,7 @@ export default function JoinPage() {
 
                 {submitStatus === "success" ? (
                   <div className="relative z-10 text-center py-8">
-                    <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                      <FiCheck className="h-8 w-8" />
-                    </span>
+                    <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                     <h2 className="mb-2 text-2xl">
                       Thank you for joining!
                     </h2>
@@ -226,15 +225,15 @@ export default function JoinPage() {
                           </p>
                           <ul className={`space-y-1 ${body}`.trim()}>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Email newsletters</span>
                             </li>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Event announcements</span>
                             </li>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Community updates</span>
                             </li>
                           </ul>
@@ -297,19 +296,19 @@ export default function JoinPage() {
                           </p>
                           <ul className={`space-y-1 ${body}`.trim()}>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>All free benefits</span>
                             </li>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Priority event access</span>
                             </li>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Exclusive networking opportunities</span>
                             </li>
                             <li className="flex items-start">
-                              <FiCheck className="w-4 h-4 text-primary mr-2 mt-0.5" />
+                              <IconGlyph icon={FiCheck} iconClassName="w-4 h-4" className="mr-2 mt-0.5" />
                               <span>Member-only resources</span>
                             </li>
                           </ul>
@@ -450,7 +449,7 @@ export default function JoinPage() {
                           {resumeFileName ? (
                             <div className="flex items-center justify-between p-3 bg-gray-900/50 border border-gray-700 rounded-lg">
                               <div className="flex items-center gap-2">
-                                <FiUpload className="text-primary" />
+                                <IconGlyph icon={FiUpload} iconClassName="w-4 h-4" />
                                 <span className="text-white text-sm">
                                   {resumeFileName}
                                 </span>

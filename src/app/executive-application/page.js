@@ -1,11 +1,12 @@
 "use client";
 import { muted, titleAccent } from "@/lib/uiClassNames";
-import { ALERT_ERROR_CLASS, BTN_MARKETING_PRIMARY_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { useState, useEffect, useRef, useCallback } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
 import { GlowCard } from "@/components/ui/spotlight-card";
-import { FiCheck, FiAlertCircle } from "react-icons/fi";
+import { FiCheck, FiAlertCircle, FiFileText } from "react-icons/fi";
 import Image from "next/image";
 import logger from "@/lib/logger";
 import {
@@ -344,9 +345,7 @@ export default function ExecutiveApplicationPage() {
                 </div>
               ) : status === "success" ? (
                 <div className="relative z-10 text-center py-8 animate-fadeIn">
-                  <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                    <FiCheck className="h-8 w-8" />
-                  </span>
+                  <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                   <h2 className="mb-2 text-2xl">
                     Thank you for your application!
                   </h2>
@@ -562,20 +561,7 @@ export default function ExecutiveApplicationPage() {
                         {resumeFileName ? (
                           <div className="relative w-full h-full p-4 flex items-center justify-center">
                             <div className="text-center">
-                              <svg
-                                className="w-8 h-8 mb-2 text-primary mx-auto"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth="2"
-                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                                ></path>
-                              </svg>
+                              <IconGlyph icon={FiFileText} iconClassName="w-8 h-8" className="mx-auto mb-2" />
                               <p className="text-sm font-medium text-white">
                                 {resumeFileName}
                               </p>

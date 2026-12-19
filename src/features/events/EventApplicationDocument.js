@@ -5,6 +5,7 @@ import {
 } from "@/lib/eventHelpers";
 import { linkAccent } from "@/lib/uiClassNames";
 import { BTN_DASHBOARD_CANCEL_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 const linkClass = `${linkAccent} inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-gray-900/60 px-4 py-2.5 text-sm font-medium transition hover:border-primary/50 hover:bg-gray-900`.trim();
 
@@ -26,8 +27,8 @@ export default function EventApplicationDocument({
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-            <FiFileText className="h-5 w-5" aria-hidden />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
+            <IconGlyph icon={FiFileText} iconClassName="h-5 w-5" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-semibold text-white">

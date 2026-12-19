@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FiArrowUpRight, FiMail, FiMapPin } from "react-icons/fi";
 import SocialLinks from "@/components/ui/SocialLinks";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { SITE_CONTACT } from "@/lib/constants";
 import styles from "./Footer.module.css";
 
@@ -72,7 +73,7 @@ export default function Footer() {
             Contact <FiArrowUpRight aria-hidden className="size-4" />
           </Link>
           <div className="flex items-start gap-3">
-            <FiMapPin aria-hidden className="mt-1 size-4 shrink-0 text-violet-300" />
+            <IconGlyph icon={FiMapPin} iconClassName="size-4" className="mt-1 shrink-0" />
             <address className="not-italic leading-relaxed">
               {SITE_CONTACT.addressName}
               <span className="block text-balance text-sm text-violet-100/85 lg:max-w-[16rem]">
@@ -81,7 +82,7 @@ export default function Footer() {
             </address>
           </div>
           <a href={SITE_CONTACT.mailto} className={`${styles.link} mt-1 gap-3`}>
-            <FiMail aria-hidden className="size-4 shrink-0 text-violet-300" />
+            <IconGlyph icon={FiMail} iconClassName="size-4" className="shrink-0" />
             {SITE_CONTACT.email}
           </a>
         </div>

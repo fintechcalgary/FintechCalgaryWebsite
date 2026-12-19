@@ -1,5 +1,5 @@
 import { linkUnderline } from "@/lib/uiClassNames";
-import { ICON_TILE_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { FiArrowRight, FiGithub, FiMail, FiMapPin } from "react-icons/fi";
 import {
   LandingContainer,
@@ -24,9 +24,7 @@ export default function Contact() {
               className="group relative w-full !gap-0 !p-6"
             >
               <div className="relative z-10 flex items-start gap-4">
-                <div className={ICON_TILE_CLASS}>
-                  <FiMail className="h-6 w-6" />
-                </div>
+                <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
                 <div className="min-w-0 flex-1">
                   <h3 className="mb-2 text-xl">
                     Send us an email
@@ -52,9 +50,7 @@ export default function Contact() {
               className="group relative w-full !gap-0 !p-6"
             >
               <div className="relative z-10 flex items-start gap-4">
-                <div className={ICON_TILE_CLASS}>
-                  <FiMapPin className="h-6 w-6" />
-                </div>
+                <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
                 <div className="flex-1">
                   <h3 className="mb-2 text-xl">
                     Find us
@@ -79,9 +75,7 @@ export default function Contact() {
           >
             <div className="relative z-10 flex h-full flex-col">
               <div className="mb-6 flex items-start gap-4">
-                <div className={ICON_TILE_CLASS}>
-                  <FiGithub className="h-6 w-6" />
-                </div>
+                <IconGlyph tile icon={FiGithub} iconClassName="h-6 w-6" />
                 <div>
                   <h3 className="mb-2 text-xl">
                     Connect with us

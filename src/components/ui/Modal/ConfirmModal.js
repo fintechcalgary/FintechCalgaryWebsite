@@ -4,25 +4,28 @@ import { FiAlertCircle, FiCheckCircle, FiInfo } from "react-icons/fi";
 import ModalRoot from "./ModalRoot";
 import ModalCloseButton from "./ModalCloseButton";
 import Button from "@/components/ui/Button";
-import { iconGlyph, modalHeader, modalPanel } from "@/lib/uiClassNames";
+import { modalHeader, modalPanel } from "@/lib/uiClassNames";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { ModalTitle } from "./ModalParts";
 
 const TYPE_STYLES = {
   danger: {
     buttonVariant: "danger",
-    icon: "text-red-400",
+    chromatic: false,
+    iconClassName: "text-red-400",
     border: "border-red-500/30",
     Icon: FiAlertCircle,
   },
   success: {
     buttonVariant: "success",
-    icon: "text-green-400",
+    chromatic: false,
+    iconClassName: "text-green-400",
     border: "border-green-500/30",
     Icon: FiCheckCircle,
   },
   info: {
     buttonVariant: "primary",
-    iconWrap: iconGlyph,
+    chromatic: true,
     border: "border-primary/30",
     Icon: FiInfo,
   },
@@ -54,11 +57,12 @@ export default function ConfirmModal({
       >
         <div className={`${modalHeader} !p-6`.trim()}>
           <div className="flex min-w-0 flex-1 items-center gap-4">
-            <span
-              className={`shrink-0 ${typeStyles.iconWrap ?? typeStyles.icon}`.trim()}
-            >
-              <Icon className="h-6 w-6" />
-            </span>
+            <IconGlyph
+              icon={Icon}
+              iconClassName="h-6 w-6"
+              chromatic={typeStyles.chromatic !== false}
+              className={`shrink-0 ${typeStyles.iconClassName ?? ""}`.trim()}
+            />
             <ModalTitle className="!text-xl">{title}</ModalTitle>
           </div>
           <ModalCloseButton onClick={onClose} />

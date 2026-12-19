@@ -3,7 +3,8 @@ import { body, muted } from "@/lib/uiClassNames";
 import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
 
 import { motion } from "framer-motion";
-import { FiMail, FiCalendar, FiDownload, FiTrash2 } from "react-icons/fi";
+import { FiMail, FiDownload, FiTrash2 } from "react-icons/fi";
+import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import Modal from "@/components/ui/Modal/ConfirmModal";
 import Button from "@/components/ui/Button";
 import { LoadingState } from "@/components/ui/Spinner";
@@ -148,7 +149,7 @@ export default function MembersPage() {
                     new Date().getFullYear(),
               ).length
             }
-            icon={FiCalendar}
+            icon={CALENDAR_ICON}
             accent="green"
           />
         </div>

@@ -1,8 +1,9 @@
 "use client";
-import { GLASS_CARD_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 
+import { GLASS_CARD_CLASS } from "@/lib/uiTokens";
 import Link from "next/link";
 import { FiArrowUpRight } from "react-icons/fi";
+import IconGlyph from "@/components/ui/IconGlyph";
 import WidgetVisual from "@/features/dashboard/WidgetVisual";
 
 /**
@@ -25,9 +26,9 @@ export default function AdminCard({
       className={`${GLASS_CARD_CLASS} group flex h-full flex-col p-5 outline-none transition-transform duration-300 hover:-translate-y-0.5 hover:bg-gray-900/60 focus-visible:ring-2 focus-visible:ring-primary/50`.trim()}
     >
       <div className="mb-6 flex items-center justify-between">
-        <span className={ICON_GLYPH_CLASS}>
-          {Icon ? <Icon className="h-5 w-5" aria-hidden /> : null}
-        </span>
+        {Icon ? (
+          <IconGlyph icon={Icon} iconClassName="h-5 w-5" aria-hidden />
+        ) : null}
         <FiArrowUpRight
           className="h-4 w-4 text-white/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
           aria-hidden

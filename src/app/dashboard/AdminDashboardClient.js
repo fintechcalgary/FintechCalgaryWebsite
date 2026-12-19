@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   FiBriefcase,
-  FiCalendar,
   FiCheckCircle,
   FiClipboard,
   FiFileText,
@@ -17,12 +16,13 @@ import {
   FiUserCheck,
   FiUsers,
 } from "react-icons/fi";
+import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import AdminCard from "@/features/dashboard/AdminCard";
 import { LoadingState } from "@/components/ui/Spinner";
 import { getAdminPanelCards, isStaffRole } from "@/lib/permissions";
 
 const ICONS = {
-  "/dashboard/events": FiCalendar,
+  "/dashboard/events": CALENDAR_ICON,
   "/dashboard/executives": FiUsers,
   "/dashboard/contracts": FiFileText,
   "/dashboard/community": FiGrid,

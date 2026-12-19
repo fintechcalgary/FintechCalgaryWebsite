@@ -1,5 +1,7 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ICON_GLYPH_CLASS, ICON_TILE_CLASS } from "@/lib/uiTokens";
+import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
+import { CalendarGlyph } from "@/lib/chromaticIcons";
 import { useState, useEffect } from "react";
 import Modal from "@/components/ui/Modal/ConfirmModal";
 import Button from "@/components/ui/Button";
@@ -8,7 +10,6 @@ import { AdminPageTitle } from "@/components/ui/SectionHeading";
 import IconButton from "@/components/ui/IconButton";
 import {
   FiMail,
-  FiCalendar,
   FiUser,
   FiMessageSquare,
   FiDownload,
@@ -165,9 +166,7 @@ export default function EventRegistrations({ eventId }) {
             {event?.title}
           </AdminPageTitle>
           <p className="flex items-center text-lg">
-            <span className={`${ICON_GLYPH_CLASS} mr-3`.trim()}>
-              <FiCalendar className="h-5 w-5" />
-            </span>
+            <CalendarGlyph size="md" className="mr-3" />
             <span className="text-lg">
               {formatEventDate(event?.date)}
             </span>
@@ -178,9 +177,7 @@ export default function EventRegistrations({ eventId }) {
         <div className={`${ADMIN_PANEL_CLASS} overflow-hidden shadow-xl`.trim()}>
           <div className="border-b border-gray-800/50 p-8">
             <h2 className="flex items-center gap-3 text-2xl">
-              <span className={ICON_TILE_CLASS}>
-                <FiUser className="h-5 w-5" />
-              </span>
+              <IconGlyph tile icon={FiUser} iconClassName="h-5 w-5" />
               Registrations ({event?.registrations?.length || 0})
             </h2>
           </div>
@@ -215,35 +212,27 @@ export default function EventRegistrations({ eventId }) {
                     {/* Contact Info */}
                     <div className="space-y-3">
                       <p className="flex items-center text-lg">
-                        <span className={`${ICON_GLYPH_CLASS} mr-3`.trim()}>
-                          <FiMail className="h-4 w-4" />
-                        </span>
+                        <IconGlyph icon={FiMail} iconClassName="h-4 w-4" className="mr-3" />
                         <span>{reg.userEmail}</span>
                       </p>
 
                       {reg.ucid && (
                         <p className="flex items-center text-lg">
-                          <span className={`${ICON_GLYPH_CLASS} mr-3`.trim()}>
-                            <FiHash className="h-4 w-4" />
-                          </span>
+                          <IconGlyph icon={FiHash} iconClassName="h-4 w-4" className="mr-3" />
                           <span>UCID: {reg.ucid}</span>
                         </p>
                       )}
 
                       {reg.school && (
                         <p className="flex items-center text-lg">
-                          <span className={`${ICON_GLYPH_CLASS} mr-3`.trim()}>
-                            <FiUser className="h-4 w-4" />
-                          </span>
+                          <IconGlyph icon={FiUser} iconClassName="h-4 w-4" className="mr-3" />
                           <span>School: {reg.school}</span>
                         </p>
                       )}
 
                       {reg.major && (
                         <p className="flex items-center text-lg">
-                          <span className={`${ICON_GLYPH_CLASS} mr-3`.trim()}>
-                            <FiBook className="h-4 w-4" />
-                          </span>
+                          <IconGlyph icon={FiBook} iconClassName="h-4 w-4" className="mr-3" />
                           <span>Major: {reg.major}</span>
                         </p>
                       )}
@@ -253,9 +242,7 @@ export default function EventRegistrations({ eventId }) {
                     {reg.comments && (
                       <div className="mt-6 p-4 bg-gray-800/30 rounded-xl border border-gray-700/50">
                         <p className="text-muted flex items-center gap-2 mb-2">
-                          <span className={ICON_GLYPH_CLASS}>
-                            <FiMessageSquare className="h-4 w-4" />
-                          </span>
+                          <IconGlyph icon={FiMessageSquare} iconClassName="h-4 w-4" />
                           Comments
                         </p>
                         <p>
@@ -324,9 +311,7 @@ export default function EventRegistrations({ eventId }) {
 
             {event?.registrations?.length === 0 && (
               <div className="p-16 text-center">
-                <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                  <FiUser className="h-8 w-8" />
-                </span>
+                <IconGlyph icon={FiUser} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                 <h3 className="text-xl mb-2 text-white/45">
                   No registrations yet
                 </h3>

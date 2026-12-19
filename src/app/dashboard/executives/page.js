@@ -1,6 +1,6 @@
 "use client";
 import { titleAccent } from "@/lib/uiClassNames";
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -55,9 +55,9 @@ export default function ExecutivesDashboardPage() {
               <h2 className={`${titleAccent} text-2xl`.trim()}>Team</h2>
               <p>Collaborate with others</p>
             </div>
-            <span className={ICON_GLYPH_CLASS}>
-              <FontAwesomeIcon icon={faUsers} className="h-6 w-6" />
-            </span>
+            <IconGlyph>
+              <FontAwesomeIcon icon={faUsers} className="h-6 w-6" aria-hidden />
+            </IconGlyph>
           </div>
           <Executives />
         </GlowCard>

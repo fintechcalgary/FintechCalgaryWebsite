@@ -1,5 +1,6 @@
 "use client";
-import { ALERT_ERROR_CLASS, ALERT_SUCCESS_CLASS, BTN_MARKETING_PRIMARY_CLASS, ICON_TILE_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, ALERT_SUCCESS_CLASS, BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { useState } from "react";
 import {
   FiArrowRight,
@@ -80,9 +81,7 @@ export default function ContactPage() {
                 className="h-full w-full !gap-0 !p-8"
               >
                 <div className="relative z-10 flex items-start gap-4">
-                  <div className={ICON_TILE_CLASS}>
-                    <FiMail className="h-6 w-6" />
-                  </div>
+                  <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
                   <div>
                     <h3 className="mb-2 text-xl">Email</h3>
                     <p className="mb-4">
@@ -107,9 +106,7 @@ export default function ContactPage() {
                 className="h-full w-full !gap-0 !p-8"
               >
                 <div className="relative z-10 flex items-start gap-4">
-                  <div className={ICON_TILE_CLASS}>
-                    <FiMapPin className="h-6 w-6" />
-                  </div>
+                  <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
                   <div>
                     <h3 className="mb-2 text-xl">Find us</h3>
                     <p className="mb-3">
@@ -134,9 +131,7 @@ export default function ContactPage() {
             >
               <div className="relative z-10">
                 <div className="mb-6 flex items-start gap-4">
-                  <div className={ICON_TILE_CLASS}>
-                    <FiMessageSquare className="h-6 w-6" />
-                  </div>
+                  <IconGlyph tile icon={FiMessageSquare} iconClassName="h-6 w-6" />
                   <div>
                     <h3 className="mb-2 text-xl">Social media</h3>
                     <p>

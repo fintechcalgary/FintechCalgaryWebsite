@@ -1,5 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, FILE_INPUT_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -287,9 +288,7 @@ export default function DocumentationPage() {
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <span className={ICON_GLYPH_CLASS}>
-                        <FiFolder className="w-5 h-5" />
-                      </span>
+                      <IconGlyph icon={FiFolder} iconClassName="w-5 h-5" />
                       <div>
                         <h2 className="text-xl font-semibold text-white">
                           {folder.name}
@@ -359,9 +358,7 @@ export default function DocumentationPage() {
               <LoadingState size="md" className="py-12" />
             ) : documents.length === 0 ? (
               <div className="text-center py-12 text-gray-400">
-                <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                  <FiFile className="h-10 w-10" />
-                </span>
+                <IconGlyph icon={FiFile} iconClassName="h-10 w-10" className="mx-auto mb-4" />
                 <p>No documents in this folder yet.</p>
               </div>
             ) : (

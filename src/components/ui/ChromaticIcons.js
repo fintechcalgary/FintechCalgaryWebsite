@@ -25,12 +25,12 @@ export default function ChromaticIcons() {
         </defs>
       </svg>
       <style>{`
-        .fc-icon svg,
-        .fc-icon-tile svg,
-        .fc-icon svg *,
-        .fc-icon-tile svg * {
+        /* Stroke glyphs (Feather, etc.): paint the root svg so rect/line children inherit. */
+        .fc-icon svg:not([fill="currentColor"]),
+        .fc-icon-tile svg:not([fill="currentColor"]) {
           stroke: url(#fc-icon-gradient);
         }
+        /* Filled glyphs (Heroicons, Simple Icons, etc.) */
         .fc-icon svg[fill="currentColor"],
         .fc-icon-tile svg[fill="currentColor"],
         .fc-icon svg[fill="currentColor"] *,

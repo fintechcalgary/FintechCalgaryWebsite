@@ -1,13 +1,14 @@
-import { bodyLg, titleAccent } from "@/lib/uiClassNames";
+import { titleAccent } from "@/lib/uiClassNames";
 import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
 import Image from "next/image";
 import {
-  FiCalendar,
   FiClock,
   FiExternalLink,
   FiMapPin,
 } from "react-icons/fi";
+import { CALENDAR_ICON, CalendarGlyph } from "@/lib/chromaticIcons";
 import BackLink from "@/components/ui/BackLink";
+import DetailRow from "@/components/ui/DetailRow";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
   getCommunityPostById,
@@ -82,15 +83,6 @@ function NotFoundState({ title, message }) {
   );
 }
 
-function DetailRow({ icon: Icon, children }) {
-  return (
-    <div className={`${bodyLg} flex items-center`.trim()}>
-      <Icon className="mr-4 h-6 w-6 flex-shrink-0 text-primary" />
-      <span className="text-lg">{children}</span>
-    </div>
-  );
-}
-
 export default async function CommunityPostPage({ params }) {
   let post = null;
   try {
@@ -161,7 +153,7 @@ export default async function CommunityPostPage({ params }) {
                   </>
                 ) : (
                   <div className="flex items-center justify-center py-16">
-                    <FiCalendar className="h-24 w-24 text-primary/40" />
+                    <CalendarGlyph size="hero" className="opacity-40" />
                   </div>
                 )}
                 <StatusBadge
@@ -187,7 +179,7 @@ export default async function CommunityPostPage({ params }) {
 
               <div className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {post.eventDate ? (
-                  <DetailRow icon={FiCalendar}>
+                  <DetailRow icon={CALENDAR_ICON}>
                     {formatEventDate(post.eventDate)}
                   </DetailRow>
                 ) : null}

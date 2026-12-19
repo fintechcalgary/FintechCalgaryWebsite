@@ -1,5 +1,5 @@
 "use client";
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import { PARTNER_APPLICATION_STATUS } from "@/lib/constants";
 
 import { motion } from "framer-motion";
@@ -63,9 +63,7 @@ export default function PartnerApplicationCard({
                 />
               </div>
             ) : (
-              <span className={`${ICON_GLYPH_CLASS} flex-shrink-0`.trim()}>
-                <FiHome className="text-xl" />
-              </span>
+              <IconGlyph icon={FiHome} iconClassName="text-xl" className="flex-shrink-0" />
             )}
             <div className="min-w-0 flex-1">
               <h3 className="text-lg truncate">

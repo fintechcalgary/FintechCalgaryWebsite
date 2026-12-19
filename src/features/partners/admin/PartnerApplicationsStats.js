@@ -1,6 +1,7 @@
 "use client";
 
-import { FiCalendar, FiHome, FiUsers } from "react-icons/fi";
+import { FiHome, FiUsers } from "react-icons/fi";
+import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import PartnersStatCard from "@/features/partners/admin/PartnersStatCard";
 import { PARTNER_APPLICATION_STATUS } from "@/lib/constants";
 
@@ -22,7 +23,7 @@ export default function PartnerApplicationsStats({ partners = [] }) {
       <PartnersStatCard
         label="Pending Approval"
         value={pending}
-        icon={FiCalendar}
+        icon={CALENDAR_ICON}
         accent="yellow"
       />
       <PartnersStatCard

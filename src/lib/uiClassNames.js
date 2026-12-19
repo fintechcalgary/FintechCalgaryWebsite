@@ -139,7 +139,7 @@ export const titleLg =
 export const titleAccent =
   "font-display font-semibold tracking-tight bg-gradient-to-br from-white via-violet-200 to-primary bg-clip-text text-transparent";
 
-/* ——— Icons & inputs ——— */
+/* ——— Icons & inputs (use IconGlyph component in app code) ——— */
 export const iconGlyph =
   "fc-icon inline-flex shrink-0 items-center justify-center leading-none text-violet-400 [&_svg]:block";
 

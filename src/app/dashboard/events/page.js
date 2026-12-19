@@ -1,6 +1,6 @@
 "use client";
 import { titleAccent } from "@/lib/uiClassNames";
-import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -51,16 +51,16 @@ export default function EventsDashboardPage() {
               <h2 className={`${titleAccent} text-2xl`.trim()}>Events and Webinars</h2>
               <p>Manage your schedule</p>
             </div>
-            <span className={ICON_GLYPH_CLASS}>
-              <FontAwesomeIcon icon={faChartBar} className="h-6 w-6" />
-            </span>
+            <IconGlyph>
+              <FontAwesomeIcon icon={faChartBar} className="h-6 w-6" aria-hidden />
+            </IconGlyph>
           </div>
 
           <div className="mb-6 max-w-md rounded-xl border border-gray-700/30 bg-gradient-to-br from-gray-800/60 via-purple-900/10 to-gray-800/40 p-4 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-primary/50 hover:shadow-purple-600/20 sm:max-w-full">
             <div className="flex items-center space-x-3">
-              <div className={`${ICON_GLYPH_CLASS} hidden md:inline-flex`.trim()}>
-                <FontAwesomeIcon icon={faClock} className="h-5 w-5" />
-              </div>
+              <IconGlyph className="hidden md:inline-flex">
+                <FontAwesomeIcon icon={faClock} className="h-5 w-5" aria-hidden />
+              </IconGlyph>
               <div className="space-y-0.5">
                 <h3 className="text-sm">Reminder</h3>
                 <p className="text-xs leading-relaxed">

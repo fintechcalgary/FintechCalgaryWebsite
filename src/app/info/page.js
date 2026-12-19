@@ -1,6 +1,7 @@
 "use client";
 import { body, titleAccent } from "@/lib/uiClassNames";
-import { BTN_SOFT_CHIP_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { BTN_SOFT_CHIP_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -122,9 +123,7 @@ export default function InfoPage() {
           >
             <div className="relative z-10 space-y-4">
               <div className="inline-flex items-center gap-2 text-sm font-medium text-white/80">
-                <span className={ICON_GLYPH_CLASS}>
-                  <FiBookOpen className="h-4 w-4" />
-                </span>
+                <IconGlyph icon={FiBookOpen} iconClassName="h-4 w-4" />
                 Repository &amp; Instructions
               </div>
               <div className="space-y-2">
@@ -152,9 +151,7 @@ export default function InfoPage() {
             >
               <div className="relative z-10">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className={ICON_GLYPH_CLASS}>
-                    <FiGithub className="h-5 w-5" />
-                  </span>
+                  <IconGlyph icon={FiGithub} iconClassName="h-5 w-5" />
                   <h2 className={`${titleAccent} text-xl sm:text-2xl`.trim()}>
                     Repository Link
                   </h2>
@@ -182,9 +179,7 @@ export default function InfoPage() {
             >
               <div className="relative z-10">
                 <div className="mb-5 flex items-center gap-3">
-                  <span className={ICON_GLYPH_CLASS}>
-                    <FiCheckCircle className="h-5 w-5" />
-                  </span>
+                  <IconGlyph icon={FiCheckCircle} iconClassName="h-5 w-5" />
                   <h2 className={`${titleAccent} text-xl sm:text-2xl`.trim()}>
                     Getting Started
                   </h2>
@@ -215,9 +210,7 @@ export default function InfoPage() {
             >
               <div className="relative z-10">
                 <div className="mb-6 flex items-center gap-3">
-                  <span className={ICON_GLYPH_CLASS}>
-                    <FiTerminal className="h-5 w-5" />
-                  </span>
+                  <IconGlyph icon={FiTerminal} iconClassName="h-5 w-5" />
                   <h2 className={`${titleAccent} text-xl sm:text-2xl`.trim()}>
                     Instructions
                   </h2>

@@ -1,5 +1,6 @@
 "use client";
-import { BTN_GRADIENT_PRIMARY_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -53,9 +54,7 @@ export default function ExecutiveApplicationBanner() {
 
         <div className="flex items-start gap-2 sm:gap-3 pr-6 sm:pr-8">
           <div className="flex-shrink-0">
-            <span className={ICON_GLYPH_CLASS}>
-              <FiUsers className="h-5 w-5" />
-            </span>
+            <IconGlyph icon={FiUsers} iconClassName="h-5 w-5" />
           </div>
 
           <div className="flex-1 min-w-0">

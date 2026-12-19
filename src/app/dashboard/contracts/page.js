@@ -1,5 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, BTN_SUCCESS_SOFT_CLASS, FILE_INPUT_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, BTN_SUCCESS_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -363,9 +364,7 @@ export default function ContractsPage() {
         <div className="container mx-auto px-6 py-8">
           <div className="min-h-[500px] flex items-center justify-center">
             <div className="text-center">
-              <span className={`${ICON_GLYPH_CLASS} mx-auto mb-4`.trim()}>
-                <FiFileText className="h-10 w-10" />
-              </span>
+              <IconGlyph icon={FiFileText} iconClassName="h-10 w-10" className="mx-auto mb-4" />
               <p className="text-gray-400">
                 You don&apos;t have permission to view contracts.
               </p>
@@ -415,9 +414,7 @@ export default function ContractsPage() {
                   {contracts.length}
                 </p>
               </div>
-              <span className={ICON_GLYPH_CLASS}>
-                <FiFileText className="text-xl" />
-              </span>
+              <IconGlyph icon={FiFileText} iconClassName="text-xl" />
             </div>
           </div>
           <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-purple-500/30 transition-all duration-300">
@@ -426,9 +423,7 @@ export default function ContractsPage() {
                 <p className="text-gray-400 text-sm font-medium">In Progress</p>
                 <p className="text-3xl font-bold text-white">{activeCount}</p>
               </div>
-              <span className={ICON_GLYPH_CLASS}>
-                <FiClock className="text-xl" />
-              </span>
+              <IconGlyph icon={FiClock} iconClassName="text-xl" />
             </div>
           </div>
           <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-green-500/30 transition-all duration-300">
@@ -439,9 +434,7 @@ export default function ContractsPage() {
                   {completedCount}
                 </p>
               </div>
-              <span className={ICON_GLYPH_CLASS}>
-                <FiCheckCircle className="text-xl" />
-              </span>
+              <IconGlyph icon={FiCheckCircle} iconClassName="text-xl" />
             </div>
           </div>
           <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-red-500/30 transition-all duration-300">
@@ -452,9 +445,7 @@ export default function ContractsPage() {
                 </p>
                 <p className="text-3xl font-bold text-white">{haltedCount}</p>
               </div>
-              <span className={ICON_GLYPH_CLASS}>
-                <FiXCircle className="text-xl" />
-              </span>
+              <IconGlyph icon={FiXCircle} iconClassName="text-xl" />
             </div>
           </div>
         </div>
@@ -502,9 +493,7 @@ export default function ContractsPage() {
                   {/* Card header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
                     <div className="flex items-start gap-3 min-w-0">
-                      <span className={`${ICON_GLYPH_CLASS} flex-shrink-0`.trim()}>
-                        <FiFileText className="text-xl" />
-                      </span>
+                      <IconGlyph icon={FiFileText} iconClassName="text-xl" className="flex-shrink-0" />
                       <div className="min-w-0">
                         <h3 className="text-lg font-semibold text-white">
                           {contract.title}

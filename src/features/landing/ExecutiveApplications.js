@@ -1,5 +1,6 @@
 import { linkAccent } from "@/lib/uiClassNames";
-import { BTN_MARKETING_SOFT_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
+import { BTN_MARKETING_SOFT_CLASS } from "@/lib/uiTokens";
+import IconGlyph from "@/components/ui/IconGlyph";
 import Link from "next/link";
 import { FiArrowRight, FiUsers, FiAward, FiTrendingUp } from "react-icons/fi";
 import {
@@ -25,9 +26,11 @@ export default function ExecutiveApplications() {
           >
             <div className="relative z-10 text-center">
               <div className="mb-8">
-                <div className={`${ICON_GLYPH_CLASS} mx-auto mb-6 transition-transform duration-300 hover:scale-110`.trim()}>
-                  <FiAward className="h-10 w-10" />
-                </div>
+                <IconGlyph
+                  icon={FiAward}
+                  iconClassName="h-10 w-10"
+                  className="mx-auto mb-6 transition-transform duration-300 hover:scale-110"
+                />
                 <h3 className="mb-4 text-2xl sm:text-3xl"><span className="heading-accent inline">
                   Join Our Executive Team
                 </span></h3>
@@ -61,9 +64,11 @@ export default function ExecutiveApplications() {
                   },
                 ].map((item) => (
                   <div key={item.title} className="group/item text-center">
-                    <div className={`${ICON_GLYPH_CLASS} mx-auto mb-4 transition-transform duration-300 group-hover/item:scale-110`.trim()}>
-                      <item.icon className="h-8 w-8" />
-                    </div>
+                    <IconGlyph
+                      icon={item.icon}
+                      iconClassName="h-8 w-8"
+                      className="mx-auto mb-4 transition-transform duration-300 group-hover/item:scale-110"
+                    />
                     <h4 className="mb-2 text-xl">
                       {item.title}
                     </h4>
