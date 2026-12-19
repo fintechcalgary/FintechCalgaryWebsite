@@ -44,7 +44,7 @@ export default function Footer() {
 
         <div className={styles.skyline}>
           <Image
-            src="/calgary-night.webp"
+            src="/calgary-outline.svg"
             alt=""
             fill
             unoptimized

@@ -138,8 +138,10 @@
   }
 
   .skyline::after {
+    /* Extend the shade behind the contact column on narrower desktops. */
+    --shade-end: clamp(30%, 1150px - 50vw, 58%);
     background:
-      linear-gradient(90deg, var(--night), #170e368c 24%, #170e3659 52%, transparent 68%),
+      linear-gradient(90deg, var(--night), #140d30bf var(--shade-end), transparent 68%),
       linear-gradient(transparent 72%, var(--night));
   }
 
