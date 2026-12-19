@@ -8,15 +8,6 @@
       <stop offset=".73" stop-color="#f5edff"/>
       <stop offset="1" stop-color="#8450ff" stop-opacity=".32"/>
     </linearGradient>
-    <radialGradient id="glow">
-      <stop stop-color="#f8edff"/>
-      <stop offset=".2" stop-color="#bf89ff" stop-opacity=".7"/>
-      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
-    </radialGradient>
-    <g id="star">
-      <circle r="22" fill="url(#glow)"/>
-      <path d="M0-16Q1-1 11 0Q1 1 0 16Q-1 1-11 0Q-1-1 0-16" fill="white"/>
-    </g>
   </defs>
   <g transform="rotate(-21 300 240)" stroke="url(#rim)">
     <ellipse cx="300" cy="240" rx="308" ry="173" stroke-width="9" opacity=".07"/>
@@ -24,10 +15,6 @@
     <ellipse cx="300" cy="240" rx="316" ry="181" opacity=".36"/>
     <ellipse cx="300" cy="240" rx="294" ry="160" stroke-dasharray="1 6" opacity=".7"/>
   </g>
-  <use href="#star" transform="translate(358 40)"/>
-  <use href="#star" transform="translate(28 263) scale(.7)"/>
-  <use href="#star" transform="translate(560 238) scale(.95)"/>
-  <use href="#star" transform="translate(244 441) scale(.55)"/>
   <g fill="#d4bbff">
     <circle cx="50" cy="149" r="2.4"/>
     <circle cx="215" cy="65" r="3"/>

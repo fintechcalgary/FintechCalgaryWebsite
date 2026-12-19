@@ -41,10 +41,6 @@
       <circle r="24" fill="none" stroke-dasharray="1 3"/>
       <path d="M9-9C2-18-11-12-9-5S9-1 9 6 0 17-10 10M0-17V17" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/>
     </g>
-    <g id="spark" fill="#f8f1ff">
-      <path d="M0-15Q1-1 12 0Q1 1 0 15Q-1 1-12 0Q-1-1 0-15"/>
-    </g>
-
     <!-- Safe body and independent combination dial, centred at (142,120). -->
     <g id="vault" stroke="#cbb3ff" stroke-linejoin="round">
       <path d="M72 48l38-21h129q17 0 17 17v121q0 13-12 19l-36 16z" fill="url(#violet)"/>
@@ -59,7 +55,6 @@
       <circle cx="142" cy="120" r="42" fill="url(#glass)"/>
       <circle cx="142" cy="120" r="38" stroke-dasharray="1 5" stroke-width="4" fill="none"/>
       <use href="#coin" transform="translate(234 181) rotate(18) scale(.87)"/>
-      <use href="#spark" transform="translate(53 43)"/>
     </g>
     <g id="vault-detail" transform="translate(142 120)" stroke-linecap="round">
       <path d="M0 0v-25M0 0l22 13M0 0l-22 13" stroke="#200d4b" stroke-width="16"/>
@@ -80,7 +75,6 @@
       <path id="trend" d="M80 88l49-31 37 26 67-43m-34 1 34-1-10 30" stroke-width="14"/>
       <use href="#trend" stroke="#421583" y="6"/>
       <use href="#trend" stroke="url(#violet)"/>
-      <use href="#spark" transform="translate(62 57)"/>
     </g>
 
     <!-- Idea bulb with a switchable filament. -->
@@ -109,7 +103,6 @@
     </g>
     <g id="blocks-detail">
       <use href="#layer" y="12"/>
-      <use href="#spark" transform="translate(238 40)"/>
     </g>
 
     <!-- Treasury building. -->
@@ -130,7 +123,6 @@
       <path d="M49 77l111-55 111 55z" fill="url(#violet)"/>
       <path d="M86 69l74-36 74 36z" fill="url(#glass)"/>
       <circle cx="160" cy="54" r="10" fill="url(#metal)"/>
-      <use href="#spark" transform="translate(83 41)"/>
     </g>
     <g id="bank-detail">
       <use href="#coin" transform="translate(240 168) rotate(-12) scale(1.2)"/>
@@ -158,7 +150,6 @@
       <path d="M64 114v56q0 13 14 15l147 16v-75z" fill="none" stroke-dasharray="3 4"/>
       <path d="M259 139l-49-5a19 19 0 0 0-4 38l53 4z" fill="url(#glass)"/>
       <circle cx="210" cy="153" r="10" fill="url(#metal)"/>
-      <use href="#spark" transform="translate(82 121)"/>
     </g>
     <g id="wallet-detail" transform="rotate(-10 160 115)">
       <rect x="74" y="64" width="169" height="104" rx="13" fill="url(#metal)" stroke="white"/>
@@ -173,7 +164,6 @@
       <path d="M56 99l104 59 104-59v96q0 15-15 15H71q-15 0-15-15z" fill="url(#edge)"/>
       <path d="M56 95l104 59 104-59v94q0 15-15 15H71q-15 0-15-15z" fill="url(#violet)"/>
       <path d="M59 198l86-58q15-10 30 0l86 58q-5 6-12 6H71q-8 0-12-6z" fill="url(#pearl)"/>
-      <use href="#spark" transform="translate(263 81)"/>
     </g>
     <g id="mail-detail">
       <rect x="85" y="65" width="150" height="112" rx="12" fill="url(#metal)" stroke="white"/>
