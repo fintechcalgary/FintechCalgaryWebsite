@@ -1,5 +1,5 @@
 "use client";
-import { linkAccent, linkUnderline } from "@/lib/uiClassNames";
+import { linkAccent } from "@/lib/uiClassNames";
 import { ALERT_ERROR_CLASS, TOPIC_CHIP_CLASS } from "@/lib/uiTokens";
 
 import { useState } from "react";

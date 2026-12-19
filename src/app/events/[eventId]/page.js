@@ -18,6 +18,7 @@ import {
 } from "@/lib/eventRegistration";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { getRegisterTitle } from "@/lib/eventHelpers";
+import EventApplicationDocument from "@/features/events/EventApplicationDocument";
 
 // Generate metadata for the event
 export async function generateMetadata({ params }) {
@@ -241,6 +242,11 @@ export default async function EventPage({ params }) {
                       {event.description}
                     </p>
                   </div>
+
+                  <EventApplicationDocument
+                    applicationDocument={event.applicationDocument}
+                    className="mb-8"
+                  />
                 </div>
 
                 <div className="flex flex-col gap-4 sm:flex-row">

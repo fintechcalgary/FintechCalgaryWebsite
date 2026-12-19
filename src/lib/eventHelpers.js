@@ -32,6 +32,63 @@ export function shouldShowEventTypeBadge(eventType) {
   return BADGED_EVENT_TYPES.has(eventType);
 }
 
+export function normalizeApplicationDocument(value) {
+  if (value == null) return null;
+  if (
+    typeof value === "object" &&
+    typeof value.url === "string" &&
+    value.url.trim() &&
+    typeof value.filename === "string" &&
+    value.filename.trim()
+  ) {
+    return {
+      url: value.url.trim(),
+      filename: value.filename.trim(),
+    };
+  }
+  return null;
+}
+
+const OFFICE_VIEWER_BASE =
+  "https://view.officeapps.live.com/op/view.aspx?src=";
+
+function fileExtension(filename) {
+  return filename?.toLowerCase().split(".").pop() || "";
+}
+
+function cloudinaryPdfUrl(url) {
+  return url.includes("res.cloudinary.com")
+    ? url.replace("/raw/upload/", "/image/upload/")
+    : url;
+}
+
+/** Open vs download URLs for optional application documents. */
+export function getApplicationDocumentUrls(url, filename) {
+  if (!url) {
+    return { openUrl: url, downloadUrl: url };
+  }
+
+  const ext = fileExtension(filename);
+  const openUrl =
+    ext === "doc" || ext === "docx"
+      ? `${OFFICE_VIEWER_BASE}${encodeURIComponent(url)}`
+      : ext === "pdf"
+        ? cloudinaryPdfUrl(url)
+        : url;
+
+  if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) {
+    return { openUrl, downloadUrl: url };
+  }
+
+  const base = ext === "pdf" ? cloudinaryPdfUrl(url) : url;
+  const downloadUrl = base.replace(
+    "/upload/",
+    `/upload/fl_attachment:${filename?.trim() || "document"}/`,
+  );
+
+  return { openUrl, downloadUrl };
+}
+
 export const EVENT_LIST_FILTER_OPTIONS = [
   { value: "all", label: "All Events, Webinars & Competitions" },
   { value: "upcoming", label: "Upcoming Events & Webinars" },

@@ -15,6 +15,7 @@ import { EVENT_TYPE } from "@/lib/constants";
 import { getRegisterTitle } from "@/lib/eventHelpers";
 import { validateCustomAnswers } from "@/lib/eventCustomQuestions";
 import CustomQuestionFields from "@/features/events/CustomQuestionFields";
+import EventApplicationDocument from "@/features/events/EventApplicationDocument";
 
 export default function RegisterEventForm({ eventId }) {
   const router = useRouter();
@@ -215,6 +216,11 @@ export default function RegisterEventForm({ eventId }) {
               <p className="text-gray-200 text-sm">{error}</p>
             </div>
           ) : null}
+
+          <EventApplicationDocument
+            applicationDocument={event?.applicationDocument}
+            className="mb-6"
+          />
 
           <form onSubmit={handleSubmit} className="space-y-8">
             <section className="space-y-6">

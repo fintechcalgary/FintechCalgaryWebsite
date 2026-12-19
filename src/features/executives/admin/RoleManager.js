@@ -1,5 +1,5 @@
 "use client";
-import { linkAccent, linkUnderline } from "@/lib/uiClassNames";
+import { linkAccent } from "@/lib/uiClassNames";
 import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
 
 import Image from "next/image";

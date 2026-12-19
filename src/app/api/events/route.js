@@ -4,6 +4,7 @@ import { apiResponse, requirePermission, validators, withErrorHandler } from "@/
 import logger from "@/lib/logger";
 import { PERMISSIONS } from "@/lib/permissions";
 import { processCustomQuestionsForSave } from "@/lib/eventCustomQuestions";
+import { normalizeApplicationDocument } from "@/lib/eventHelpers";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -34,6 +35,12 @@ export const POST = withErrorHandler(async (req) => {
   }
   if (customQuestions !== undefined) {
     event.customQuestions = customQuestions;
+  }
+
+  if ("applicationDocument" in event) {
+    event.applicationDocument = normalizeApplicationDocument(
+      event.applicationDocument,
+    );
   }
 
   logger.logUserAction("create_event", { eventTitle: event.title });

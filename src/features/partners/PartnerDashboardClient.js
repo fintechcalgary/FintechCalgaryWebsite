@@ -1,5 +1,4 @@
 "use client";
-import { linkAccent, linkUnderline } from "@/lib/uiClassNames";
 import { ADMIN_PANEL_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 
 import { useState, useEffect } from "react";

@@ -64,6 +64,7 @@ export const UPLOAD_FOLDERS = {
   PARTNER_LOGOS: "partnerLogos", // partner application org logos
   PARTNER_DISPLAY_LOGOS: "partner-logos", // display partners on public page
   EVENT_IMAGES: "eventImages",
+  EVENT_APPLICATION_DOCUMENTS: "eventApplicationDocuments",
   EVENT_REGISTRATION_ATTACHMENTS: "eventRegistrationAttachments",
   COMMUNITY_BANNERS: "communityBanners",
   EXECUTIVE_IMAGES: "executiveImages",
@@ -123,6 +124,15 @@ export const FILE_TYPES = {
       "application/msword",
     ],
     EXTENSIONS: ["pdf", "jpg", "jpeg", "png", "webp", "docx", "doc"],
+    MAX_SIZE: 10 * 1024 * 1024, // 10MB
+  },
+  EVENT_APPLICATION_DOCUMENT: {
+    MIME_TYPES: [
+      "application/pdf",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/msword",
+    ],
+    EXTENSIONS: ["pdf", "docx", "doc"],
     MAX_SIZE: 10 * 1024 * 1024, // 10MB
   },
 };

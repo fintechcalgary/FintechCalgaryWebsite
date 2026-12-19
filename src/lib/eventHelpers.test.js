@@ -8,6 +8,8 @@ import {
   getEventListFilterContent,
   matchesEventListFilter,
   shouldShowEventTypeBadge,
+  normalizeApplicationDocument,
+  getApplicationDocumentUrls,
 } from "./eventHelpers";
 
 describe("eventHelpers", () => {
@@ -58,6 +60,38 @@ describe("eventHelpers", () => {
   it("falls back to the default filter content", () => {
     expect(getEventListFilterContent("unknown").title).toBe(
       getEventListFilterContent("all").title,
+    );
+  });
+
+  it("normalizes application documents", () => {
+    expect(
+      normalizeApplicationDocument({
+        url: " https://example.com/rules.pdf ",
+        filename: " Rules.pdf ",
+      }),
+    ).toEqual({
+      url: "https://example.com/rules.pdf",
+      filename: "Rules.pdf",
+    });
+    expect(normalizeApplicationDocument(null)).toBeNull();
+    expect(normalizeApplicationDocument({ url: "", filename: "x.pdf" })).toBeNull();
+  });
+
+  it("builds open and download URLs for application documents", () => {
+    const cloudinaryPdf =
+      "https://res.cloudinary.com/demo/raw/upload/v123/eventApplicationDocuments/rules.pdf";
+
+    expect(getApplicationDocumentUrls(cloudinaryPdf, "rules.pdf")).toEqual({
+      openUrl:
+        "https://res.cloudinary.com/demo/image/upload/v123/eventApplicationDocuments/rules.pdf",
+      downloadUrl:
+        "https://res.cloudinary.com/demo/image/upload/fl_attachment:rules.pdf/v123/eventApplicationDocuments/rules.pdf",
+    });
+
+    const docxUrl = "https://res.cloudinary.com/demo/raw/upload/v123/guide.docx";
+    expect(getApplicationDocumentUrls(docxUrl, "guide.docx").openUrl).toBe(
+      "https://view.officeapps.live.com/op/view.aspx?src=" +
+        encodeURIComponent(docxUrl),
     );
   });
 });

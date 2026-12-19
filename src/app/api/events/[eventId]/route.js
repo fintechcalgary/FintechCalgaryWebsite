@@ -5,6 +5,7 @@ import { PERMISSIONS } from "@/lib/permissions";
 import logger from "@/lib/logger";
 import { ObjectId } from "mongodb";
 import { processCustomQuestionsForSave } from "@/lib/eventCustomQuestions";
+import { normalizeApplicationDocument } from "@/lib/eventHelpers";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -39,6 +40,12 @@ export const PUT = withErrorHandler(async (req, context) => {
   }
   if (customQuestions !== undefined) {
     updates.customQuestions = customQuestions;
+  }
+
+  if ("applicationDocument" in updates) {
+    updates.applicationDocument = normalizeApplicationDocument(
+      updates.applicationDocument,
+    );
   }
 
   logger.logUserAction("update_event", { eventId });

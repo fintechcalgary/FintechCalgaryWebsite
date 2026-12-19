@@ -1,4 +1,4 @@
-import { linkAccent, linkUnderline } from "@/lib/uiClassNames";
+import { linkAccent } from "@/lib/uiClassNames";
 import { BTN_MARKETING_SOFT_CLASS, ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 import Link from "next/link";
 import { FiArrowRight, FiUsers, FiAward, FiTrendingUp } from "react-icons/fi";

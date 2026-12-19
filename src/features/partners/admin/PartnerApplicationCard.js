@@ -1,5 +1,4 @@
 "use client";
-import { linkAccent, linkUnderline } from "@/lib/uiClassNames";
 import { ICON_GLYPH_CLASS } from "@/lib/uiTokens";
 import { PARTNER_APPLICATION_STATUS } from "@/lib/constants";
 

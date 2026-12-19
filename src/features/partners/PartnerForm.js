@@ -12,7 +12,7 @@ import {
 } from "@/features/partners/partnerFormFields";
 import { VALIDATION } from "@/lib/constants";
 
-const { SIGNUP, PARTNER_EDIT, ADMIN_EDIT } = PARTNER_FORM_MODE;
+const { SIGNUP, PARTNER_EDIT } = PARTNER_FORM_MODE;
 
 const signupPasswordRules = [
   {

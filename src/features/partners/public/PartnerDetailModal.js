@@ -1,6 +1,5 @@
 "use client";
 
-import { useRef } from "react";
 import Image from "next/image";
 import { FiExternalLink } from "react-icons/fi";
 import ContentModal from "@/components/ui/Modal/ContentModal";
@@ -9,20 +8,16 @@ import { BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
 const DEFAULT_COLOR = "#8B5CF6";
 
 export default function PartnerDetailModal({ partner, isOpen, onClose }) {
-  const partnerRef = useRef(partner);
-  if (partner) partnerRef.current = partner;
+  if (!partner) return null;
 
-  const display = partnerRef.current;
-  if (!display) return null;
-
-  const color = display.color || DEFAULT_COLOR;
-  const website = display.website?.trim();
+  const color = partner.color || DEFAULT_COLOR;
+  const website = partner.website?.trim();
 
   return (
     <ContentModal
       isOpen={isOpen}
       onClose={onClose}
-      title={display.name}
+      title={partner.name}
       size="md"
       footer={
         website ? (
@@ -40,9 +35,9 @@ export default function PartnerDetailModal({ partner, isOpen, onClose }) {
     >
       <div className="space-y-6 p-6 sm:p-8">
         <div className="flex h-32 items-center justify-center">
-          {display.logo ? (
+          {partner.logo ? (
             <Image
-              src={display.logo}
+              src={partner.logo}
               alt=""
               width={240}
               height={120}
@@ -53,13 +48,13 @@ export default function PartnerDetailModal({ partner, isOpen, onClose }) {
               className="font-display text-4xl font-bold text-white/80"
               style={{ color }}
             >
-              {(display.name || "?").charAt(0)}
+              {(partner.name || "?").charAt(0)}
             </span>
           )}
         </div>
 
         <p className="text-body-lg whitespace-pre-wrap">
-          {display.description || "No description available."}
+          {partner.description || "No description available."}
         </p>
       </div>
     </ContentModal>

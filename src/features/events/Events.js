@@ -19,6 +19,7 @@ import {
   FiPlus,
   FiX,
   FiImage,
+  FiUpload,
   FiUser,
 } from "react-icons/fi";
 import Modal from "@/components/ui/Modal/ConfirmModal";
@@ -27,9 +28,11 @@ import Button from "@/components/ui/Button";
 import IconButton from "@/components/ui/IconButton";
 import Link from "next/link";
 import Image from "next/image";
+import UploadedFileCard from "@/components/ui/UploadedFileCard";
 import {
   uploadFile,
   triggerFieldShake,
+  validateFile,
   withFieldErrorClass,
 } from "@/lib/frontend-helpers";
 import {
@@ -37,6 +40,7 @@ import {
   CONTENT_TYPES,
   EVENT_TYPE,
   EVENT_TYPE_OPTIONS,
+  FILE_TYPES,
   HTTP_METHODS,
   UPLOAD_FOLDERS,
 } from "@/lib/constants";
@@ -63,6 +67,7 @@ const initialFormData = (mode) => ({
   eventType: EVENT_TYPE.EVENT,
   recordingUrl: "",
   customQuestions: [],
+  applicationDocument: null,
   isPartner: mode === "partner",
 });
 
@@ -232,9 +237,45 @@ export default function Events({ mode }) {
       eventType: event.eventType || EVENT_TYPE.EVENT,
       recordingUrl: event.recordingUrl || "",
       customQuestions: normalizeCustomQuestionIds(event.customQuestions),
+      applicationDocument: event.applicationDocument || null,
       isPartner: event.isPartner || false,
     });
     setShowForm(true);
+  };
+
+  const handleDocumentUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const validation = validateFile(file, {
+      allowedTypes: FILE_TYPES.EVENT_APPLICATION_DOCUMENT.MIME_TYPES,
+      allowedExtensions: FILE_TYPES.EVENT_APPLICATION_DOCUMENT.EXTENSIONS,
+      maxSize: FILE_TYPES.EVENT_APPLICATION_DOCUMENT.MAX_SIZE,
+    });
+
+    if (!validation.valid) {
+      alert(validation.error);
+      e.target.value = "";
+      return;
+    }
+
+    try {
+      setUploading(true);
+      const url = await uploadFile(
+        file,
+        UPLOAD_FOLDERS.EVENT_APPLICATION_DOCUMENTS,
+      );
+      setFormData((prev) => ({
+        ...prev,
+        applicationDocument: { url, filename: file.name },
+      }));
+    } catch (error) {
+      console.error("Document upload error:", error);
+      alert("Failed to upload document");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
   };
 
   const handleImageUpload = async (e) => {
@@ -544,6 +585,46 @@ export default function Events({ mode }) {
                 Add at least one high-resolution image for the event banner.
               </p>
             )}
+          </section>
+
+          <section className="space-y-4">
+            <h3 className={MODAL_SECTION_LABEL_CLASS}>
+              Application document{" "}
+              <span className="text-muted font-normal">(optional)</span>
+            </h3>
+            <p className={`${MODAL_CALLOUT_CLASS} text-muted text-xs sm:text-sm`}>
+              Attach a PDF or Word file for applicants to review before they
+              register (for example, competition rules or an info package).
+            </p>
+            <input
+              type="file"
+              accept=".pdf,.doc,.docx"
+              onChange={handleDocumentUpload}
+              className="hidden"
+              id="eventApplicationDocumentUpload"
+            />
+            {formData.applicationDocument?.url ? (
+              <UploadedFileCard
+                filename={formData.applicationDocument.filename}
+                url={formData.applicationDocument.url}
+                replaceInputId="eventApplicationDocumentUpload"
+                onRemove={() =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    applicationDocument: null,
+                  }))
+                }
+              />
+            ) : (
+              <label
+                htmlFor="eventApplicationDocumentUpload"
+                className={`${MODAL_FILE_BTN_CLASS} w-full justify-center sm:w-auto ${uploading ? "pointer-events-none opacity-60" : ""}`.trim()}
+              >
+                <FiUpload className="h-5 w-5" />
+                {uploading ? "Uploading..." : "Choose document"}
+              </label>
+            )}
+            <p className="text-muted text-xs">PDF or Word document (max 10MB)</p>
           </section>
 
           <section className="space-y-4">

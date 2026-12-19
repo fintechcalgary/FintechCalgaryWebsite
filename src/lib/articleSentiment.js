@@ -6,7 +6,7 @@ export const ARTICLE_SENTIMENT = {
   NEUTRAL: "neutral",
 };
 
-const { POSITIVE, NEGATIVE, NEUTRAL } = ARTICLE_SENTIMENT;
+const { POSITIVE, NEGATIVE } = ARTICLE_SENTIMENT;
 
 export function summarizeSentimentCounts(articles) {
   const counts = { positive: 0, negative: 0, neutral: 0 };
