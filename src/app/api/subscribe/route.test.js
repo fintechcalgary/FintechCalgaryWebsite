@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const { mockSend } = vi.hoisted(() => ({
-  mockSend: vi.fn().mockResolvedValue({}),
+const { mockUpdateOne } = vi.hoisted(() => ({
+  mockUpdateOne: vi.fn().mockResolvedValue({}),
 }));
 
 vi.mock("next-auth/next", () => ({
@@ -16,16 +16,13 @@ vi.mock("@/lib/mongodb", () => ({
   connectToDatabase: vi.fn(),
 }));
 
-vi.mock("@sendgrid/mail", () => ({
-  default: { setApiKey: vi.fn(), send: mockSend },
-}));
-
 vi.mock("@/lib/logger", () => ({
   default: { log: vi.fn(), logUserAction: vi.fn(), logApiError: vi.fn() },
 }));
 
 import { POST } from "./route";
 import logger from "@/lib/logger";
+import { connectToDatabase } from "@/lib/mongodb";
 
 function createMockRequest(body, method = "POST", url = "http://localhost/api/subscribe") {
   return {
@@ -47,8 +44,10 @@ const validBody = {
 describe("POST /api/subscribe", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    process.env.SENDGRID_API_KEY = "test-key";
-    mockSend.mockResolvedValue({});
+    mockUpdateOne.mockResolvedValue({});
+    connectToDatabase.mockResolvedValue({
+      collection: vi.fn().mockReturnValue({ updateOne: mockUpdateOne }),
+    });
   });
 
   it("returns 400 when required fields are missing", async () => {
@@ -57,7 +56,7 @@ describe("POST /api/subscribe", () => {
 
     expect(response.status).toBe(400);
     expect(data.error).toMatch(/Missing required fields/);
-    expect(mockSend).not.toHaveBeenCalled();
+    expect(mockUpdateOne).not.toHaveBeenCalled();
   });
 
   it("returns 400 for invalid email", async () => {
@@ -68,7 +67,7 @@ describe("POST /api/subscribe", () => {
 
     expect(response.status).toBe(400);
     expect(data.error).toBe("Invalid email format");
-    expect(mockSend).not.toHaveBeenCalled();
+    expect(mockUpdateOne).not.toHaveBeenCalled();
   });
 
   it("returns 400 when resume is missing", async () => {
@@ -78,16 +77,16 @@ describe("POST /api/subscribe", () => {
 
     expect(response.status).toBe(400);
     expect(data.error).toBe("Resume is required");
-    expect(mockSend).not.toHaveBeenCalled();
+    expect(mockUpdateOne).not.toHaveBeenCalled();
   });
 
-  it("returns 200 on valid input and sends welcome email", async () => {
+  it("returns 200 on valid input and saves the member", async () => {
     const response = await POST(createMockRequest(validBody));
     const data = await response.json();
 
     expect(response.status).toBe(200);
     expect(data).toEqual({ success: true });
-    expect(mockSend).toHaveBeenCalledOnce();
+    expect(mockUpdateOne).toHaveBeenCalledOnce();
     expect(logger.logUserAction).toHaveBeenCalledWith("subscribe", {
       email: validBody.email,
       firstName: validBody.firstName,
@@ -95,21 +94,7 @@ describe("POST /api/subscribe", () => {
       ucid: validBody.ucid,
       membership_type: "free",
       has_paid: false,
+      txn_id: null,
     });
-  });
-
-  it("returns 200 even when email sending fails", async () => {
-    mockSend.mockRejectedValueOnce(new Error("SendGrid unavailable"));
-
-    const response = await POST(createMockRequest(validBody));
-    const data = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(data).toEqual({ success: true });
-    expect(logger.log).toHaveBeenCalledWith(
-      expect.any(Error),
-      expect.objectContaining({ type: "email_error", endpoint: "/api/subscribe" }),
-    );
-    expect(logger.logUserAction).toHaveBeenCalled();
   });
 });

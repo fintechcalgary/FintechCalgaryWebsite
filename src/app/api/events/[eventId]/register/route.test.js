@@ -16,16 +16,11 @@ vi.mock("@/lib/logger", () => ({
   default: { log: vi.fn(), logUserAction: vi.fn(), logApiError: vi.fn() },
 }));
 
-vi.mock("@sendgrid/mail", () => ({
-  default: { setApiKey: vi.fn(), send: vi.fn().mockResolvedValue({}) },
-}));
-
 vi.mock("@/lib/models/event", () => ({
   isUserRegistered: vi.fn(),
   registerForEvent: vi.fn(),
 }));
 
-import sgMail from "@sendgrid/mail";
 import { connectToDatabase } from "@/lib/mongodb";
 import { isUserRegistered, registerForEvent } from "@/lib/models/event";
 import { POST } from "./route";
@@ -127,7 +122,7 @@ describe("POST /api/events/[eventId]/register", () => {
     expect(registerForEvent).not.toHaveBeenCalled();
   });
 
-  it("registers user and sends confirmation email", async () => {
+  it("registers user", async () => {
     mockDbWithEvent({ title: "Summit", date: "2025-06-01", time: "10:00" });
     isUserRegistered.mockResolvedValue(false);
     const registrationResult = { success: true, registrationIndex: 0 };
@@ -150,6 +145,5 @@ describe("POST /api/events/[eventId]/register", () => {
         name: "Jane Doe",
       }),
     );
-    expect(sgMail.send).toHaveBeenCalledOnce();
   });
 });

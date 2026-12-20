@@ -225,11 +225,8 @@ export const SOCIAL_LINKS = [
 export const EMAIL = {
   CONTACT_FROM: (domain) => `FinTech Calgary <contact@${domain}>`,
   CONTACT_TO: ["rojnovyotam@gmail.com", "fintech.calgary@gmail.com"],
-  SENDGRID_FROM: "rojnovyotam@gmail.com",
   SUBJECTS: {
     CONTACT_FORM: (subject) => `New Contact Form Submission: ${subject}`,
-    WELCOME: "Welcome to FinTech Calgary!",
-    REGISTRATION_CONFIRMED: (eventTitle) => `Registration Confirmed: ${eventTitle}`,
   },
 };
 

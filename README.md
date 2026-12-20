@@ -52,7 +52,7 @@ Authenticated associate accounts can view application status, maintain organizat
 | Data | MongoDB |
 | Authentication | NextAuth.js (Google OAuth and credentials) |
 | Media | Cloudinary |
-| Email | SendGrid (subscriptions, event registration), Mailgun (contact form) |
+| Email | Mailgun (contact form) |
 | AI | Groq API (article summaries, insights chatbot) |
 | Analytics | Vercel Analytics |
 | Testing | Vitest |
@@ -111,7 +111,6 @@ Create `.env.local` in the project root. Do not commit secrets to version contro
 
 | Variable | Purpose |
 | --- | --- |
-| `SENDGRID_API_KEY` | Outbound mail for subscriptions and event registration |
 | `MAILGUN_API_KEY` | Contact form delivery |
 | `MAILGUN_DOMAIN` | Mailgun sending domain |
 
@@ -227,8 +226,6 @@ The application is designed for deployment on Vercel with:
 - MongoDB as the external database
 - Cloudinary for image assets
 - Cron-based article refresh
-
-Before a production release, verify that SendGrid sender authentication and domain alignment are complete for all from-addresses used in transactional email.
 
 ## Testing
 

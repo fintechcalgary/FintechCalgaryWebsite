@@ -21,7 +21,6 @@
     "@fortawesome/free-solid-svg-icons": "^7.1.0",
     "@fortawesome/react-fontawesome": "^3.1.1",
     "@lottiefiles/dotlottie-react": "^0.17.8",
-    "@sendgrid/mail": "^8.1.6",
     "@vercel/analytics": "^1.6.1",
     "autoprefixer": "^10.4.22",
     "bcryptjs": "^3.0.3",
