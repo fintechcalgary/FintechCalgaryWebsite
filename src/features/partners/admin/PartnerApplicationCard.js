@@ -20,7 +20,7 @@ import Image from "next/image";
 import { formatDateLocale } from "@/lib/dates";
 import { getApprovalStatusMeta } from "@/features/partners/approvalStatus";
 import StatusBadge from "@/components/ui/StatusBadge";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 function externalUrl(url) {
   if (!url) return "";
@@ -45,12 +45,8 @@ export default function PartnerApplicationCard({
       className="h-full"
       onClick={() => onEdit(member)}
     >
-      <GlowCard
-        customSize
-        glowColor="purple"
-        className="group flex h-full w-full cursor-pointer flex-col !gap-0 !p-6"
-      >
-        <div className="relative z-10 flex items-start justify-between mb-6">
+      <LiquidGlassCard className="group flex h-full w-full cursor-pointer flex-col !p-6">
+        <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             {member.logo ? (
               <div className="relative w-12 h-12 rounded-lg overflow-hidden bg-gray-800 flex-shrink-0">
@@ -80,7 +76,7 @@ export default function PartnerApplicationCard({
                   e.stopPropagation();
                   onDownloadLogo(member);
                 }}
-                className="text-gray-400 hover:text-blue-400 transition-all duration-200 p-2 rounded-lg hover:bg-blue-500/10 hover:scale-105 relative z-20 border border-transparent hover:border-blue-500/20"
+                className="text-gray-400 hover:text-blue-400 transition-all duration-200 p-2 rounded-lg hover:bg-blue-500/10 hover:scale-105 border border-transparent hover:border-blue-500/20"
                 title="Download Logo"
               >
                 <FiDownload className="w-4 h-4" />
@@ -91,7 +87,7 @@ export default function PartnerApplicationCard({
                 e.stopPropagation();
                 onEdit(member);
               }}
-              className="text-gray-400 hover:text-primary transition-all duration-200 p-2 rounded-xl hover:bg-primary/10 hover:scale-105 relative z-20 border border-transparent hover:border-primary/20"
+              className="text-gray-400 hover:text-primary transition-all duration-200 p-2 rounded-xl hover:bg-primary/10 hover:scale-105 border border-transparent hover:border-primary/20"
               title="Edit"
             >
               <FiEdit2 className="w-4 h-4" />
@@ -101,7 +97,7 @@ export default function PartnerApplicationCard({
                 e.stopPropagation();
                 onDelete(member);
               }}
-              className="text-gray-400 hover:text-red-400 transition-all duration-200 p-2 rounded-lg hover:bg-red-500/10 hover:scale-105 relative z-20 border border-transparent hover:border-red-500/20"
+              className="text-gray-400 hover:text-red-400 transition-all duration-200 p-2 rounded-lg hover:bg-red-500/10 hover:scale-105 border border-transparent hover:border-red-500/20"
               title="Delete"
             >
               <FiTrash2 className="w-4 h-4" />
@@ -131,7 +127,7 @@ export default function PartnerApplicationCard({
                     PARTNER_APPLICATION_STATUS.ACCEPTED
                   );
                 }}
-                className="text-xs bg-green-500/20 hover:bg-green-500/30 text-green-500 px-3 py-1 rounded transition-all duration-200 relative z-20 border border-green-500/20 hover:border-green-500/40 hover:scale-105"
+                className="text-xs bg-green-500/20 hover:bg-green-500/30 text-green-500 px-3 py-1 rounded transition-all duration-200 border border-green-500/20 hover:border-green-500/40 hover:scale-105"
               >
                 Accept
               </button>
@@ -143,7 +139,7 @@ export default function PartnerApplicationCard({
                     PARTNER_APPLICATION_STATUS.REJECTED
                   );
                 }}
-                className="text-xs bg-red-500/20 hover:bg-red-500/30 text-red-500 px-3 py-1 rounded transition-all duration-200 relative z-20 border border-red-500/20 hover:border-red-500/40 hover:scale-105"
+                className="text-xs bg-red-500/20 hover:bg-red-500/30 text-red-500 px-3 py-1 rounded transition-all duration-200 border border-red-500/20 hover:border-red-500/40 hover:scale-105"
               >
                 Reject
               </button>
@@ -289,7 +285,7 @@ export default function PartnerApplicationCard({
             <p className="line-clamp-3">{member.aboutUs}</p>
           </div>
         )}
-      </GlowCard>
+      </LiquidGlassCard>
     </motion.div>
   );
 }

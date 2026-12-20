@@ -1,8 +1,9 @@
 "use client";
-import { ALERT_ERROR_CLASS, BTN_DASHBOARD_CANCEL_CLASS, BTN_GRADIENT_PRIMARY_CLASS, GLASS_CARD_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import BackLink from "@/components/ui/BackLink";
 import { PageTitle } from "@/components/ui/SectionHeading";
@@ -122,12 +123,12 @@ export default function RegisterEventForm({ eventId }) {
             spacing="tight"
           />
 
-          <div className={`${GLASS_CARD_CLASS} border-amber-500/30 p-6 shadow-2xl md:p-8`.trim()}>
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className="py-8">
             <PageTitle sizeClass="text-2xl md:text-3xl">
               {REGISTRATION_CLOSED_MESSAGE}
             </PageTitle>
             <p className="text-muted mt-3">{event.title}</p>
-          </div>
+          </motion.div>
         </div>
     );
   }
@@ -142,8 +143,7 @@ export default function RegisterEventForm({ eventId }) {
           >
             <BackLink href="/" label="Back to Home" spacing="tight" />
 
-            <div className={`${GLASS_CARD_CLASS} animate-fade-in border-red-500/30 p-4 shadow-2xl md:p-6`.trim()}>
-              <div className="space-y-4">
+            <div className="animate-fade-in space-y-4 py-8">
                 <div className="flex items-center space-x-3">
                   <div className="flex-shrink-0">
                     <div className="w-10 h-10 bg-red-500/20 rounded-full flex items-center justify-center">
@@ -171,7 +171,6 @@ export default function RegisterEventForm({ eventId }) {
                   <p className="text-gray-200 text-sm">{error}</p>
                 </div>
               </div>
-            </div>
           </motion.div>
       </div>
     );
@@ -180,16 +179,16 @@ export default function RegisterEventForm({ eventId }) {
   const customQuestionCount = event?.customQuestions?.length || 0;
 
   return (
-    <div className="mx-auto w-full max-w-4xl">
+    <div className="mx-auto w-full max-w-4xl py-8">
         <BackLink href={`/events/${eventId}`} label="Back to Event" />
 
-        <div className={`${GLASS_CARD_CLASS} p-6 shadow-xl md:p-8`.trim()}>
+        <div className="mt-6">
           <PageTitle sizeClass="mb-4 text-2xl md:text-3xl">
             {getRegisterTitle(event?.eventType)}
           </PageTitle>
 
           {event && (
-            <div className="mb-6 p-3 bg-gray-900/50 rounded-lg border border-gray-700/50">
+            <div className="mb-6 border-b border-white/10 pb-6">
               <h2 className="mb-1 text-lg">{event.title}</h2>
               <p className="text-muted">
                 {new Date(event.date + "T00:00:00").toLocaleDateString(
@@ -388,22 +387,24 @@ export default function RegisterEventForm({ eventId }) {
               onChange={handleCustomAnswerChange}
             />
 
-            <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <Link
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <LiquidGlassCta
                 href={`/events/${eventId}`}
-                className={`${BTN_DASHBOARD_CANCEL_CLASS} flex-1 !py-3 text-center`.trim()}
+                material="regular"
+                className="flex-1 justify-center"
               >
                 Cancel
-              </Link>
-              <button
+              </LiquidGlassCta>
+              <LiquidGlassButton
                 type="submit"
+                size="lg"
+                className="flex-1"
                 disabled={submitting}
-                className={`${BTN_GRADIENT_PRIMARY_CLASS} flex-1 !px-4 !py-3 disabled:opacity-60`.trim()}
               >
                 {submitting
                   ? "Submitting..."
                   : getRegisterTitle(event?.eventType)}
-              </button>
+              </LiquidGlassButton>
             </div>
           </form>
         </div>

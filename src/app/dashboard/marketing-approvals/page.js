@@ -1,5 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, ALERT_WARNING_CLASS, BTN_CHIP_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, ALERT_WARNING_CLASS, BTN_CHIP_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useState } from "react";
 import {
@@ -125,10 +126,7 @@ export default function MarketingApprovalsPage() {
                 item.status === MARKETING_APPROVAL_STATUS.PENDING;
 
               return (
-                <div
-                  key={item._id}
-                  className={`${ADMIN_PANEL_CLASS} p-6`.trim()}
-                >
+                <LiquidGlassCard key={item._id} className="w-full !p-6">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div>
                       <h3 className="text-lg font-semibold text-white">
@@ -189,7 +187,7 @@ export default function MarketingApprovalsPage() {
                       </Button>
                     )}
                   </div>
-                </div>
+                </LiquidGlassCard>
               );
             })}
           </div>

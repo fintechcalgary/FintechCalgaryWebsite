@@ -3,7 +3,7 @@ import { body } from "@/lib/uiClassNames";
 import { useMemo, useState } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { CALENDAR_ICON, CalendarGlyph } from "@/lib/chromaticIcons";
 import Image from "next/image";
 import ImageCarousel from "@/features/events/ImageCarousel";
@@ -71,11 +71,7 @@ export default function EventsPageClient({ initialEvents }) {
                 className="h-full cursor-pointer"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <GlowCard
-                  customSize
-                  glowColor="purple"
-                  className="group relative flex h-full w-full flex-col !gap-0 !overflow-hidden !p-0"
-                >
+                <LiquidGlassCard className="group relative flex h-full w-full flex-col overflow-hidden p-0">
                   <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden">
                     {event.images?.length > 0 ? (
                       <ImageCarousel images={event.images} title={event.title} />
@@ -141,7 +137,7 @@ export default function EventsPageClient({ initialEvents }) {
                       </p>
                     </div>
                   </div>
-                </GlowCard>
+                </LiquidGlassCard>
               </div>
             );
           })}

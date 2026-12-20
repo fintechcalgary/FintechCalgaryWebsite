@@ -11,7 +11,7 @@ import {
   PublicPageHeader,
   PublicPageMetaDot,
   PublicPageMetaLine,
-  PublicGlowCard,
+  PublicLiquidGlassCard,
 } from "@/components/layout/PublicPageFrame";
 import FinTechChatBot from "@/features/insights/FinTechChatBot";
 import WeeklyDigestModal from "@/features/insights/WeeklyDigestModal";
@@ -201,7 +201,7 @@ function InsightsPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.15 }}
             >
-              <PublicGlowCard>
+              <PublicLiquidGlassCard>
                 <div className="relative z-10 mb-4 flex items-center justify-between gap-4 sm:mb-5">
                   <h2
                     className={`${titleAccent} relative z-10 mb-0 text-xl sm:text-2xl`.trim()}
@@ -249,7 +249,7 @@ function InsightsPageContent() {
                     </div>
                   )}
                 </div>
-              </PublicGlowCard>
+              </PublicLiquidGlassCard>
             </motion.section>
 
             <motion.section
@@ -257,7 +257,7 @@ function InsightsPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.25 }}
             >
-              <PublicGlowCard>
+              <PublicLiquidGlassCard>
                 <h2
                   className={`${titleAccent} relative z-10 mb-4 text-xl sm:mb-5 sm:text-2xl`.trim()}
                 >
@@ -284,7 +284,7 @@ function InsightsPageContent() {
                     <LoadingState size="sm" className="py-6" />
                   )}
                 </div>
-              </PublicGlowCard>
+              </PublicLiquidGlassCard>
             </motion.section>
           </div>
 
@@ -294,7 +294,7 @@ function InsightsPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
             >
-              <PublicGlowCard>
+              <PublicLiquidGlassCard>
                 <h3
                   className={`${titleAccent} relative z-10 mb-3 text-lg sm:mb-4`.trim()}
                 >
@@ -323,7 +323,7 @@ function InsightsPageContent() {
                     <p className="text-muted">No trending topics yet</p>
                   )}
                 </div>
-              </PublicGlowCard>
+              </PublicLiquidGlassCard>
             </motion.section>
 
             <motion.section
@@ -331,7 +331,7 @@ function InsightsPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.3 }}
             >
-              <PublicGlowCard>
+              <PublicLiquidGlassCard>
                 <h3
                   className={`${titleAccent} relative z-10 mb-3 text-lg sm:mb-4`.trim()}
                 >
@@ -362,7 +362,7 @@ function InsightsPageContent() {
                     color="red"
                   />
                 </div>
-              </PublicGlowCard>
+              </PublicLiquidGlassCard>
             </motion.section>
 
             <motion.section
@@ -370,7 +370,7 @@ function InsightsPageContent() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.35 }}
             >
-              <PublicGlowCard>
+              <PublicLiquidGlassCard>
                 <div className="relative z-10 text-center">
                   <h3
                     className={`${titleAccent} relative z-10 !mb-2 text-lg sm:mb-4`.trim()}
@@ -388,7 +388,7 @@ function InsightsPageContent() {
                     <FiArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
-              </PublicGlowCard>
+              </PublicLiquidGlassCard>
             </motion.section>
           </div>
         </div>

@@ -1,12 +1,10 @@
 "use client";
 import { linkAccent } from "@/lib/uiClassNames";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
-
 import Image from "next/image";
 import { FiPlus, FiEdit2, FiTrash2 } from "react-icons/fi";
 import Spinner from "@/components/ui/Spinner";
 import Button from "@/components/ui/Button";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 export default function RoleManager({
   roles,
@@ -52,7 +50,7 @@ export default function RoleManager({
               <Spinner size="md" />
             </div>
           ) : roles.length === 0 ? (
-            <div className={`${ADMIN_PANEL_CLASS} p-12 text-center`.trim()}>
+            <LiquidGlassCard className="p-12 text-center">
               <p className="text-body-lg mb-6">
                 No executive roles have been created yet.
               </p>
@@ -67,17 +65,11 @@ export default function RoleManager({
                   Create First Role
                 </Button>
               )}
-            </div>
+            </LiquidGlassCard>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {roles.map((role) => (
-                <GlowCard
-                  key={role._id}
-                  customSize
-                  glowColor="purple"
-                  className="w-full !gap-0 !p-6"
-                >
-                  <div className="relative z-10">
+                <LiquidGlassCard key={role._id} className="w-full !p-6">
                     <div className="flex items-start justify-between mb-6">
                       <h3 className="text-xl">
                         {role.title}
@@ -202,8 +194,7 @@ export default function RoleManager({
                         Created: {formatDate(role.createdAt)}
                       </p>
                     </div>
-                  </div>
-                </GlowCard>
+                </LiquidGlassCard>
               ))}
             </div>
           )}

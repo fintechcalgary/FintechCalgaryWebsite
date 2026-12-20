@@ -3,7 +3,6 @@ import { bodyLg } from "@/lib/uiClassNames";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
 import { SITE_CONTACT } from "@/lib/constants";
-import { GlowCard } from "@/components/ui/spotlight-card";
 
 export default function PrivacyPage() {
 
@@ -17,12 +16,7 @@ export default function PrivacyPage() {
               lede={`Last updated: ${new Date().toLocaleDateString()}`}
             />
 
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="w-full space-y-8 !gap-0 !p-8"
-            >
-              <div className="relative z-10 space-y-8">
+            <article className="prose prose-invert mx-auto max-w-none space-y-8">
               <section>
                 <h2 className="mb-4">
                   1. Information We Collect
@@ -217,8 +211,7 @@ export default function PrivacyPage() {
                   </p>
                 </div>
               </section>
-              </div>
-            </GlowCard>
+            </article>
           </div>
       </PublicPageFrame>
     </PublicPageShell>

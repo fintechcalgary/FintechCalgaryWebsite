@@ -2,6 +2,7 @@
 
 import FileUploadDropzone from "@/components/ui/FileUploadDropzone";
 import Button from "@/components/ui/Button";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import {
   PasswordStrength,
   defaultPasswordRules,
@@ -482,14 +483,25 @@ export default function PartnerForm({
             Cancel
           </Button>
         ) : null}
-        <Button
-          type="submit"
-          variant="primary"
-          disabled={submitting}
-          className="px-8 py-3"
-        >
-          {submitting ? "Saving..." : submitLabel || defaultSubmit}
-        </Button>
+        {mode === SIGNUP ? (
+          <LiquidGlassButton
+            type="submit"
+            size="lg"
+            className="w-full sm:w-auto sm:min-w-[12rem]"
+            disabled={submitting}
+          >
+            {submitting ? "Saving..." : submitLabel || defaultSubmit}
+          </LiquidGlassButton>
+        ) : (
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={submitting}
+            className="px-8 py-3"
+          >
+            {submitting ? "Saving..." : submitLabel || defaultSubmit}
+          </Button>
+        )}
       </div>
     </form>
   );

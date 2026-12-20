@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Modal from "@/components/ui/Modal/ConfirmModal";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import useConfirmLogout from "@/hooks/useConfirmLogout";
 
 export default function Navbar() {
@@ -70,17 +71,19 @@ export default function Navbar() {
               animate={{ scale: isScrolled ? 0.9 : 1 }}
               transition={{ duration: 0.3 }}
             >
-              <button
+              <LiquidGlassButton
+                type="button"
                 onClick={handleLogoutClick}
-                className="relative px-5 py-2.5 md:px-6 rounded-xl overflow-hidden bg-white/10 backdrop-blur-sm border border-white/10 text-white text-sm md:text-base font-medium transition-all hover:bg-white/15 hover:scale-[1.02] whitespace-nowrap cursor-pointer"
+                className="px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white md:px-6 md:text-base"
               >
-                <span className="relative z-10 flex items-center gap-2">
+                <span className="flex items-center gap-2">
                   <span>Log Out</span>
                   <svg
-                    className="w-4 h-4"
+                    className="h-4 w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
+                    aria-hidden
                   >
                     <path
                       strokeLinecap="round"
@@ -90,7 +93,7 @@ export default function Navbar() {
                     />
                   </svg>
                 </span>
-              </button>
+              </LiquidGlassButton>
             </motion.div>
           </div>
         </div>

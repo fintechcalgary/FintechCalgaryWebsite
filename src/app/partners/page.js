@@ -1,6 +1,6 @@
 "use client";
 import { linkAccent, titleAccent } from "@/lib/uiClassNames";
-import { BTN_MARKETING_PRIMARY_CLASS, BTN_MARKETING_SECONDARY_CLASS, BTN_MARKETING_SOFT_CLASS } from "@/lib/uiTokens";
+import { BTN_MARKETING_SOFT_CLASS } from "@/lib/uiTokens";
 
 import { useState, useEffect } from "react";
 import {
@@ -12,7 +12,9 @@ import {
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import Spinner from "@/components/ui/Spinner";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import Link from "next/link";
 import PublicPartnerCard from "@/features/partners/public/PublicPartnerCard";
 import PartnerDetailModal from "@/features/partners/public/PartnerDetailModal";
@@ -109,11 +111,7 @@ export default function PartnersPage() {
           )}
 
           <div className="mx-auto max-w-4xl animate-slideInUp">
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="relative w-full !gap-0 !p-12"
-            >
+            <LiquidGlassCard className="relative w-full p-12">
               <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-[80px]" />
               <div className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-purple-600/10 blur-[60px]" />
 
@@ -126,26 +124,25 @@ export default function PartnersPage() {
                   the package for tiers and benefits.
                 </p>
                 <div className="flex flex-col justify-center gap-4 sm:flex-row">
-                  <a
+                  <LiquidGlassButton
+                    as="a"
                     href="/FinTech Calgary Sponsorship Package 2025_2026.pdf"
                     download
-                    className={BTN_MARKETING_PRIMARY_CLASS}
                   >
                     Download Package
                     <FiDownload />
-                  </a>
-                  <a
+                  </LiquidGlassButton>
+                  <LiquidGlassCta
                     href="/FinTech Calgary Sponsorship Package 2025_2026.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={BTN_MARKETING_SECONDARY_CLASS}
+                    external
+                    material="regular"
                   >
                     View in New Tab
                     <FiExternalLink />
-                  </a>
+                  </LiquidGlassCta>
                 </div>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
           </div>
 
           <div

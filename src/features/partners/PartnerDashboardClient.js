@@ -1,6 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
@@ -256,7 +256,7 @@ export default function PartnerDashboardClient() {
             </div>
 
             {/* Status Card */}
-            <div className={`${ADMIN_PANEL_CLASS} p-8 hover:border-primary/30 transition-all duration-500 mb-8 animate-slideInUp`.trim()}>
+            <LiquidGlassCard className="mb-8 p-8 transition-all duration-500 animate-slideInUp">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-4">
                   <IconGlyph chromatic={false}>
@@ -288,58 +288,49 @@ export default function PartnerDashboardClient() {
                   </div>
                 )}
               </div>
-            </div>
+            </LiquidGlassCard>
 
-            {/* Partner Events Card */}
+            {/* Partner Events */}
             {memberData.approvalStatus === ACCEPTED && (
-              <section className="group animate-fadeIn">
-                <div
-                  className={`${ADMIN_PANEL_CLASS} relative h-full overflow-hidden p-8 transition-all duration-500 hover:border-primary/30`.trim()}
-                  id="events"
-                >
-                  <div className="relative z-10 flex items-center justify-between mb-8">
-                    <div className="space-y-1">
-                      <h2 className="text-2xl font-semibold text-white">
-                        Events and Webinars
-                      </h2>
-                      <p className="text-muted">
-                        Manage your schedule
+              <section className="group mb-8 animate-fadeIn" id="events">
+                <div className="mb-8 flex items-center justify-between">
+                  <div className="space-y-1">
+                    <h2 className="text-2xl font-semibold text-white">
+                      Events and Webinars
+                    </h2>
+                    <p className="text-muted">
+                      Manage your schedule
+                    </p>
+                  </div>
+                  <IconGlyph>
+                    <FontAwesomeIcon icon={faChartBar} className="h-6 w-6" aria-hidden />
+                  </IconGlyph>
+                </div>
+
+                <div className="mb-6 max-w-md rounded-xl border border-primary/20 bg-primary/5 p-4 sm:max-w-full">
+                  <div className="flex items-center space-x-3">
+                    <IconGlyph className="hidden md:inline-flex">
+                      <FontAwesomeIcon icon={faClock} className="h-5 w-5" aria-hidden />
+                    </IconGlyph>
+                    <div className="space-y-0.5">
+                      <h3 className="text-sm font-semibold text-white">
+                        Reminder
+                      </h3>
+                      <p className="text-xs leading-relaxed text-purple-100">
+                        No need to delete past events—they&apos;ll remain on
+                        the events page. Delete only those you no longer want
+                        to display.
                       </p>
                     </div>
-                    <IconGlyph>
-                      <FontAwesomeIcon icon={faChartBar} className="h-6 w-6" aria-hidden />
-                    </IconGlyph>
                   </div>
-
-                  {/* Enhanced Reminder Section */}
-                  <div
-                    className="mb-6 p-4 rounded-xl border border-gray-700/30 hover:border-primary/50 bg-gradient-to-br from-gray-800/60 via-purple-900/10 to-gray-800/40
-                         shadow-lg hover:shadow-purple-600/20 duration-300 backdrop-blur-xl max-w-md sm:max-w-full transition-all"
-                  >
-                    <div className="flex items-center space-x-3">
-                      <IconGlyph className="hidden md:inline-flex">
-                        <FontAwesomeIcon icon={faClock} className="h-5 w-5" aria-hidden />
-                      </IconGlyph>
-                      <div className="space-y-0.5">
-                        <h3 className="text-sm font-semibold text-white">
-                          Reminder
-                        </h3>
-                        <p className="text-xs text-purple-100 leading-relaxed">
-                          No need to delete past events—they&apos;ll remain on
-                          the events page. Delete only those you no longer want
-                          to display.
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <Events mode="partner" />
                 </div>
+
+                <Events mode="partner" />
               </section>
             )}
 
             {/* Member Information Card */}
-            <div className={`${ADMIN_PANEL_CLASS} p-8 hover:border-primary/30 transition-all duration-500 mb-8 animate-slideInUp animation-delay-300`.trim()}>
+            <LiquidGlassCard className="mb-8 p-8 transition-all duration-500 animate-slideInUp animation-delay-300">
               <div className="flex items-center justify-between mb-8">
                 <div>
                   <h2 className="text-3xl font-bold text-white mb-2">
@@ -386,8 +377,8 @@ export default function PartnerDashboardClient() {
                   )}
 
                   <div className="space-y-6">
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Organization Name
                       </label>
                       <p className="text-white text-lg font-medium">
@@ -395,8 +386,8 @@ export default function PartnerDashboardClient() {
                       </p>
                     </div>
 
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Username
                       </label>
                       <p className="text-white text-lg font-medium">
@@ -404,8 +395,8 @@ export default function PartnerDashboardClient() {
                       </p>
                     </div>
 
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Website
                       </label>
                       <a
@@ -437,8 +428,8 @@ export default function PartnerDashboardClient() {
                   </div>
 
                   <div className="space-y-6">
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Main Contact
                       </label>
                       <p className="text-white text-lg font-medium">
@@ -447,8 +438,8 @@ export default function PartnerDashboardClient() {
                       </p>
                     </div>
 
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Contact Email
                       </label>
                       <a
@@ -466,8 +457,8 @@ export default function PartnerDashboardClient() {
                       </a>
                     </div>
 
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Contact Phone
                       </label>
                       <a
@@ -485,8 +476,8 @@ export default function PartnerDashboardClient() {
                       </a>
                     </div>
 
-                    <div className="bg-gray-800/30 rounded-xl p-4 border border-white/5">
-                      <label className="text-label block text-sm font-medium text-gray-400 mb-2">
+                    <div className="rounded-xl border border-white/10 p-4">
+                      <label className="text-label mb-2 block text-sm font-medium text-gray-400">
                         Organization Email
                       </label>
                       <a
@@ -513,8 +504,8 @@ export default function PartnerDashboardClient() {
                   <IconGlyph icon={FiMapPin} iconClassName="w-6 h-6" />
                   <h3 className="text-2xl font-bold text-white">Address</h3>
                 </div>
-                <div className="bg-gray-800/30 rounded-xl p-6 border border-white/5">
-                  <div className="text-white space-y-2">
+                <div className="rounded-xl border border-white/10 p-6">
+                  <div className="space-y-2 text-white">
                     <p className="text-lg font-medium">{memberData.address}</p>
                     <p className="text-lg">
                       {memberData.city}, {memberData.province}{" "}
@@ -581,12 +572,12 @@ export default function PartnerDashboardClient() {
                     <IconGlyph icon={FiUser} iconClassName="w-6 h-6" />
                     <h3 className="text-2xl font-bold text-white">About Us</h3>
                   </div>
-                  <div className="bg-gray-800/30 rounded-xl p-6 border border-white/5">
+                  <div className="rounded-xl border border-white/10 p-6">
                     <p className="text-body-lg">{memberData.aboutUs}</p>
                   </div>
                 </div>
               )}
-            </div>
+            </LiquidGlassCard>
           </motion.div>
           </div>
         </div>

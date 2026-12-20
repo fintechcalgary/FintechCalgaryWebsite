@@ -3,7 +3,7 @@ import { useDrag, useDrop } from "react-dnd";
 import { motion } from "framer-motion";
 import { FiEdit2, FiTrash2, FiDownload, FiGlobe, FiImage } from "react-icons/fi";
 import Image from "next/image";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import IconButton from "@/components/ui/IconButton";
 
 function DraggablePartner({
@@ -39,13 +39,7 @@ function DraggablePartner({
       transition={{ duration: 0.2 }}
       className="h-full"
     >
-      <GlowCard
-        customSize
-        color={partner.color || undefined}
-        glowColor="purple"
-        className="flex h-full w-full flex-col !gap-0 !p-4 sm:!p-6"
-      >
-        <div className="relative z-10 flex h-full flex-col">
+      <LiquidGlassCard className="flex h-full w-full flex-col !p-4 sm:!p-6">
           <div className="flex items-start justify-between gap-2 sm:gap-3 mb-3 sm:mb-4">
             <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
               {partner.logo ? (
@@ -125,8 +119,7 @@ function DraggablePartner({
               {partner.description}
             </p>
           )}
-        </div>
-      </GlowCard>
+      </LiquidGlassCard>
     </motion.div>
   );
 }

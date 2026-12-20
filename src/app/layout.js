@@ -9,6 +9,7 @@ import ClientSessionProvider from "@/components/providers/ClientSessionProvider"
 import { SettingsProvider } from "@/contexts/SettingsContext";
 import { Analytics } from "@vercel/analytics/next";
 import ChromaticIcons from "@/components/ui/ChromaticIcons";
+import GlassLens from "@/components/ui/GlassLens";
 import HazeGlowBackground from "@/components/ui/HazeGlowBackground";
 
 /* Slim geometric UI — body, nav, buttons */
@@ -103,6 +104,7 @@ export default function RootLayout({ children }) {
           <style>{`body.hazeglow-boot .site-content{opacity:1!important}`}</style>
         </noscript>
         <ChromaticIcons />
+        <GlassLens />
         <HazeGlowBackground />
         {/* Main content wrapper — revealed after first hazeglow frame */}
         <div className="site-content relative z-10 min-h-screen">

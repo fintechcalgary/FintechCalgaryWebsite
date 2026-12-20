@@ -6,12 +6,31 @@ import { useState, useEffect, useCallback, useMemo } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
 import { usePathname } from "next/navigation";
 
+function DesktopNavLink({ href, external, isActive, isScrolled, children }) {
+  const className = `rounded-xl px-6 py-2.5 text-sm font-medium tracking-wide text-white hover:glass focus-visible:glass motion-safe:transition-transform motion-safe:hover:scale-105 motion-safe:active:scale-95 ${
+    isActive
+      ? isScrolled
+        ? "bg-gray-700/50"
+        : "bg-gray-700/30"
+      : ""
+  }`;
+
+  if (external) {
+    return (
+      <a href={href} className={className} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+
+  return <Link href={href} className={className}>{children}</Link>;
+}
+
 export default function PublicNavbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
 
-  // Memoize navigation items to prevent recreation on every render
   const navigationItems = useMemo(
     () => [
       ["About", "/about"],
@@ -29,12 +48,10 @@ export default function PublicNavbar() {
     []
   );
 
-  // Memoize the toggle menu handler
   const toggleMenu = useCallback(() => {
     setIsMenuOpen((prev) => !prev);
   }, []);
 
-  // Memoize the close menu handler
   const closeMenu = useCallback(() => {
     setIsMenuOpen(false);
   }, []);
@@ -65,17 +82,48 @@ export default function PublicNavbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navBarInner = (
+    <>
+      {isScrolled && (
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.9 }}
+          transition={{ duration: 0.3 }}
+        >
+          <Link href="/" className="group mr-4 flex items-center">
+            <motion.img
+              src="/logo.svg"
+              alt="FinTech Calgary"
+              className="h-11 w-11 transition-all group-hover:brightness-110"
+              whileHover={{ scale: 1.05 }}
+              transition={{ duration: 0.2 }}
+            />
+          </Link>
+        </motion.div>
+      )}
+      <div className="flex items-center space-x-4">
+        {navigationItems.map(([title, path]) => (
+          <DesktopNavLink
+            key={path}
+            href={path}
+            external={path.startsWith("http")}
+            isActive={!path.startsWith("http") && pathname === path}
+            isScrolled={isScrolled}
+          >
+            {title}
+          </DesktopNavLink>
+        ))}
+      </div>
+    </>
+  );
+
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 mt-4 transform-gpu`}
-    >
+    <nav className="fixed top-0 z-50 mt-4 w-full transform-gpu transition-all duration-300">
       <div className="mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center h-24">
+        <div className="hidden h-24 items-center lg:flex">
           <motion.div
-            className={`w-full flex ${
-              isScrolled ? "justify-center" : "justify-between"
-            }`}
+            className={`flex w-full ${isScrolled ? "justify-center" : "justify-between"}`}
             animate={{
               scale: isScrolled ? 0.95 : 1,
               x: isScrolled ? "0%" : "0%",
@@ -97,11 +145,11 @@ export default function PublicNavbar() {
                 exit={{ opacity: 0, x: -20 }}
                 transition={{ duration: 0.3 }}
               >
-                <Link href="/" className="flex items-center group">
+                <Link href="/" className="group flex items-center">
                   <motion.img
                     src="/logo.svg"
                     alt="FinTech Calgary"
-                    className="w-11 h-11 group-hover:brightness-110 transition-all"
+                    className="h-11 w-11 transition-all group-hover:brightness-110"
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.2 }}
                   />
@@ -109,93 +157,29 @@ export default function PublicNavbar() {
               </motion.div>
             )}
 
-            <motion.div
-              className={`flex items-center gap-2 ${
-                isScrolled
-                  ? "bg-gray-800/70 backdrop-blur-md border border-gray-700/30"
-                  : ""
-              } rounded-2xl px-3 py-2`}
-              transition={{
-                duration: 0.3,
-                ease: "easeOut",
-              }}
-            >
-              {isScrolled && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.9 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <Link href="/" className="flex items-center mr-4 group">
-                    <motion.img
-                      src="/logo.svg"
-                      alt="FinTech Calgary"
-                      className="w-11 h-11 group-hover:brightness-110 transition-all"
-                      whileHover={{ scale: 1.05 }}
-                      transition={{ duration: 0.2 }}
-                    />
-                  </Link>
-                </motion.div>
-              )}
-              <div className="flex items-center space-x-4">
-                {navigationItems.map(([title, path]) => {
-                  const isExternal = path.startsWith("http");
-                  const isActive = !isExternal && pathname === path;
-                  const itemClass = `relative px-6 py-2.5 text-sm font-medium tracking-wide rounded-xl text-white hover:text-primary transition-colors
-                        ${
-                          isActive
-                            ? isScrolled
-                              ? "bg-gray-700/50 text-white"
-                              : "bg-gray-700/30 text-white"
-                            : isScrolled
-                            ? "hover:bg-gray-700/30"
-                            : "hover:bg-gray-700/20"
-                        }`;
-                  const motionProps = {
-                    className: itemClass,
-                    whileHover: { scale: 1.05 },
-                    whileTap: { scale: 0.95 },
-                  };
-                  if (isExternal) {
-                    return (
-                      <a
-                        key={path}
-                        href={path}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <motion.div {...motionProps}>{title}</motion.div>
-                      </a>
-                    );
-                  }
-                  return (
-                    <Link key={path} href={path}>
-                      <motion.div {...motionProps}>{title}</motion.div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </motion.div>
+            <div className={`flex items-center gap-2 rounded-2xl px-3 py-2 ${isScrolled ? "glass glass-lens" : ""}`}>
+              {navBarInner}
+            </div>
           </motion.div>
         </div>
 
-        {/* Mobile Navigation */}
-        <div className="lg:hidden flex justify-between items-center h-20">
+        <div className="flex h-20 items-center justify-between lg:hidden">
           <Link href="/">
             <motion.img
               src="/logo.svg"
               alt="FinTech Calgary"
-              className="w-10 h-10"
+              className="h-10 w-10"
               whileHover={{ scale: 1.05 }}
             />
           </Link>
 
           <motion.button
+            type="button"
             onClick={toggleMenu}
-            className="p-2.5 rounded-xl tracking-wide text-white hover:text-primary transition-colors"
+            className="rounded-xl p-2.5 tracking-wide text-white transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           >
             {isMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </motion.button>
@@ -211,25 +195,17 @@ export default function PublicNavbar() {
             duration: 0.3,
             ease: "easeOut",
           }}
-          className="lg:hidden overflow-hidden"
+          className="overflow-hidden lg:hidden"
         >
-          <div
-            className={`bg-gray-800/90 backdrop-blur-xl border border-gray-700/30 rounded-2xl p-3 mb-4 space-y-1`}
-          >
+          <div className="glass mb-4 space-y-1 rounded-2xl p-3 [--glass-opacity:0.94]">
             {navigationItems.map(([title, path]) => {
               const isExternal = path.startsWith("http");
               const isActive = !isExternal && pathname === path;
-              const mobileClass = `px-4 py-3 tracking-wide text-white hover:text-primary rounded-xl transition-colors
-                    ${
-                      isActive
-                        ? "bg-gray-700/50 text-white"
-                        : "hover:bg-gray-700/30"
-                    }`;
+              const mobileClass = `rounded-xl px-4 py-3 tracking-wide text-white transition-colors ${
+                isActive ? "bg-gray-700/50" : "hover:bg-gray-700/30"
+              }`;
               const motionDiv = (
-                <motion.div
-                  className={mobileClass}
-                  whileHover={{ backgroundColor: "rgba(109, 40, 217, 0.1)" }}
-                >
+                <motion.div className={mobileClass} whileTap={{ scale: 0.98 }}>
                   {title}
                 </motion.div>
               );

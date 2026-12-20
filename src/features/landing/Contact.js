@@ -6,7 +6,7 @@ import {
   LandingSection,
   LandingSectionHeader,
 } from "@/components/layout/LandingSection";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import SocialLinks from "@/components/ui/SocialLinks";
 import { SITE_CONTACT } from "@/lib/constants";
 
@@ -18,12 +18,8 @@ export default function Contact() {
 
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-6">
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="group relative w-full !gap-0 !p-6"
-            >
-              <div className="relative z-10 flex items-start gap-4">
+            <LiquidGlassCard className="group relative w-full p-6">
+              <div className="flex items-start gap-4">
                 <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
                 <div className="min-w-0 flex-1">
                   <h3 className="mb-2 text-xl">
@@ -42,14 +38,10 @@ export default function Contact() {
                   </a>
                 </div>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
 
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="group relative w-full !gap-0 !p-6"
-            >
-              <div className="relative z-10 flex items-start gap-4">
+            <LiquidGlassCard className="group relative w-full p-6">
+              <div className="flex items-start gap-4">
                 <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
                 <div className="flex-1">
                   <h3 className="mb-2 text-xl">
@@ -65,15 +57,11 @@ export default function Contact() {
                   <p className="text-muted">{SITE_CONTACT.addressLine}</p>
                 </div>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
           </div>
 
-          <GlowCard
-            customSize
-            glowColor="pink"
-            className="group relative w-full !gap-0 !p-6"
-          >
-            <div className="relative z-10 flex h-full flex-col">
+          <LiquidGlassCard className="group relative w-full p-6">
+            <div className="flex h-full flex-col">
               <div className="mb-6 flex items-start gap-4">
                 <IconGlyph tile icon={FiGithub} iconClassName="h-6 w-6" />
                 <div>
@@ -88,7 +76,7 @@ export default function Contact() {
 
               <SocialLinks className="flex-1" />
             </div>
-          </GlowCard>
+          </LiquidGlassCard>
         </div>
       </LandingContainer>
     </LandingSection>

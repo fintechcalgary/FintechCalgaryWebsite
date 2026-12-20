@@ -1,7 +1,7 @@
 "use client";
 
 import { PageHeading } from "@/components/ui/SectionHeading";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 /** Shared public-page gutter: clears the fixed navbar and matches side padding. */
 export const PUBLIC_PAGE_GUTTER =
@@ -9,21 +9,21 @@ export const PUBLIC_PAGE_GUTTER =
 
 export const PUBLIC_TITLE_SIZE = "text-3xl sm:text-4xl md:text-5xl mb-6";
 
-export const PUBLIC_GLOW_CARD =
-  "w-full !gap-0 !p-6 sm:!p-8";
+export const PUBLIC_GLOW_CARD = "w-full rounded-2xl p-6 sm:p-8";
 
-export function PublicGlowCard({ className = "", children, ...props }) {
+export function PublicLiquidGlassCard({ className = "", children, ...props }) {
   return (
-    <GlowCard
-      customSize
-      glowColor="purple"
+    <LiquidGlassCard
       className={`${PUBLIC_GLOW_CARD} ${className}`.trim()}
       {...props}
     >
       {children}
-    </GlowCard>
+    </LiquidGlassCard>
   );
 }
+
+/** @deprecated Use PublicLiquidGlassCard */
+export const PublicGlowCard = PublicLiquidGlassCard;
 
 export function PublicPageFrame({ children, className = "" }) {
   return (

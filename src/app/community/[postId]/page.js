@@ -18,7 +18,6 @@ import { serializeCommunityPost, isAllowedBannerUrl } from "@/lib/communityPosts
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PUBLIC_PAGE_GUTTER } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { formatEventDate, normalizeDate, startOfToday } from "@/lib/dates";
 
@@ -123,12 +122,8 @@ export default async function CommunityPostPage({ params }) {
         <div className={PUBLIC_PAGE_GUTTER}>
           <BackLink href="/community" label="Back to Community" />
 
-          <GlowCard
-            customSize
-            glowColor="purple"
-            className="mt-8 w-full animate-fadeIn !gap-0 !overflow-hidden !p-0"
-          >
-            {/* Full-width media — contain + inset so banners aren't edge-cropped by the card */}
+          <div className="mt-8 animate-fadeIn">
+            {/* Full-width media — contain + inset so banners aren't edge-cropped */}
             <div className="relative bg-gray-950/80 sm:p-5">
               <div className="relative mx-auto flex h-[min(70vh,520px)] min-h-[240px] w-full items-center justify-center overflow-hidden bg-gray-950 sm:rounded-xl">
                 {showBanner ? (
@@ -166,7 +161,7 @@ export default async function CommunityPostPage({ params }) {
               </div>
             </div>
 
-            <div className="relative z-10 p-6 md:p-8 lg:p-12">
+            <div className="mt-8">
               {post.organizationName ? (
                 <p className="mb-3 text-sm font-medium tracking-wide text-primary">
                   {post.organizationName}
@@ -191,7 +186,7 @@ export default async function CommunityPostPage({ params }) {
                 ) : null}
               </div>
 
-              <div className="mb-8">
+              <div className="prose prose-invert mb-8 max-w-none">
                 <h2 className={`${titleAccent} mb-3 text-xl`.trim()}>About</h2>
                 <p className="text-body-lg whitespace-pre-wrap">
                   {post.description}
@@ -210,7 +205,7 @@ export default async function CommunityPostPage({ params }) {
                 </a>
               ) : null}
             </div>
-          </GlowCard>
+          </div>
         </div>
       </div>
     </PublicPageShell>

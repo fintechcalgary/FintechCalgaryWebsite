@@ -1,7 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
-
 import { useEffect, useState } from "react";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { useParams } from "next/navigation";
 import AdminBackLink from "@/components/ui/AdminBackLink";
 import { LoadingState } from "@/components/ui/Spinner";
@@ -103,9 +102,9 @@ export default function ExecutiveApplicationDetailPage() {
         />
 
         {error ? (
-          <div className={`${ADMIN_PANEL_CLASS} p-8 text-center`.trim()}>
+          <LiquidGlassCard className="p-8 text-center">
             <p className="text-red-400">{error}</p>
-          </div>
+          </LiquidGlassCard>
         ) : application ? (
           <ExecutiveApplicationDetail
             application={application}

@@ -1,5 +1,4 @@
 "use client";
-import { GLASS_CARD_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { motion } from "framer-motion";
 import { FiCheck } from "react-icons/fi";
@@ -21,8 +20,8 @@ export default function RegistrationSuccess() {
           >
             <BackLink href="/" label="Back to Home" />
 
-            <div className={`${GLASS_CARD_CLASS} p-8 shadow-2xl animate-fade-in`.trim()}>
-              <div className="flex items-center justify-center mb-6">
+            <div className="animate-fade-in py-12 text-center">
+              <div className="mb-6 flex items-center justify-center">
                 <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" />
               </div>
 
@@ -30,9 +29,7 @@ export default function RegistrationSuccess() {
                 Registration Successful!
               </PageTitle>
 
-              <p className="text-center">
-                Thank you for registering.
-              </p>
+              <p>Thank you for registering.</p>
             </div>
           </motion.div>
         </div>

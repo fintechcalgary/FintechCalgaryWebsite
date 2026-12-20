@@ -1,5 +1,7 @@
 "use client";
-import { ALERT_ERROR_CLASS, BTN_GRADIENT_PRIMARY_CLASS, GLASS_CARD_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import { useState, useEffect, useRef } from "react";
 import { useSession, signIn } from "next-auth/react";
 import Image from "next/image";
@@ -56,7 +58,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4 sm:p-6 md:p-8">
-      <div className={`${GLASS_CARD_CLASS} w-full max-w-md space-y-6 p-6 shadow-xl sm:space-y-8 sm:p-8`.trim()}>
+      <LiquidGlassCard className="w-full max-w-md space-y-6 p-6 sm:space-y-8 sm:p-8">
         <div className="flex justify-start">
           <BackLink href="/" label="Back to Home" spacing="tight" />
         </div>
@@ -116,10 +118,11 @@ export default function Login() {
             />
           </div>
 
-          <button
+          <LiquidGlassButton
             type="submit"
+            size="lg"
+            className="w-full"
             disabled={isLoading}
-            className={`${BTN_GRADIENT_PRIMARY_CLASS} w-full !px-4 !py-2.5 text-sm sm:!py-3 sm:text-base disabled:cursor-not-allowed disabled:hover:translate-y-0 ${isLoading ? "opacity-70" : ""}`.trim()}
           >
             {isLoading ? (
               <>
@@ -129,9 +132,9 @@ export default function Login() {
             ) : (
               "Sign In"
             )}
-          </button>
+          </LiquidGlassButton>
         </form>
-      </div>
+      </LiquidGlassCard>
     </div>
   );
 }

@@ -24,7 +24,7 @@ import { downloadCsv } from "@/lib/csv";
 import { formatDateShort, formatDateTimeShort, todayIsoDate } from "@/lib/dates";
 import { UPLOAD_FOLDERS } from "@/lib/constants";
 import { PERMISSIONS } from "@/lib/permissions";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 export default function ExecutiveApplicationsPage() {
   const { status, canAccess, isLoading: authLoading, isAdmin } = useRoleAccess(
@@ -645,12 +645,7 @@ export default function ExecutiveApplicationsPage() {
         {isAdmin ? (
           <>
             {/* Executive Applications Toggle */}
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="mb-8 w-full max-w-md !gap-0 !p-6"
-            >
-              <div className="relative z-10">
+            <LiquidGlassCard className="mb-8 w-full max-w-md !p-6">
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-lg">
                     Executive Applications
@@ -681,8 +676,7 @@ export default function ExecutiveApplicationsPage() {
                 {settingsError && (
                   <div className="text-red-400 text-sm mt-2">{settingsError}</div>
                 )}
-              </div>
-            </GlowCard>
+            </LiquidGlassCard>
 
             <RoleManager
               roles={roles}

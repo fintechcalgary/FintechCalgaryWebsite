@@ -1,14 +1,14 @@
 "use client";
-import { titleAccent } from "@/lib/uiClassNames";
-import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faChartBar, faClock } from "@fortawesome/free-solid-svg-icons";
+import { faClock } from "@fortawesome/free-solid-svg-icons";
 import Events from "@/features/events/Events";
 import { LoadingState } from "@/components/ui/Spinner";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import IconGlyph from "@/components/ui/IconGlyph";
 import AdminBackLink from "@/components/ui/AdminBackLink";
+import { AdminPageHeader } from "@/components/layout/AdminPageShell";
 import useRoleAccess from "@/hooks/useRoleAccess";
 import { PERMISSIONS } from "@/lib/permissions";
 
@@ -35,46 +35,29 @@ export default function EventsDashboardPage() {
     <div className="relative min-h-screen">
       <main className="container relative mx-auto max-w-7xl animate-fadeIn px-6 py-8">
         <AdminBackLink />
+        <AdminPageHeader
+          title="Events"
+          lede="Manage events, webinars, and registration."
+        />
 
-        <div className="mb-8 space-y-2">
-          <h1 className="heading-accent text-4xl font-bold tracking-tight">Events</h1>
-          <p className="text-lede">Manage events, webinars, and registration.</p>
-        </div>
-
-        <GlowCard
-          customSize
-          glowColor="purple"
-          className="relative h-full w-full !gap-0 !p-8"
-        >
-          <div className="relative z-10 mb-8 flex items-center justify-between">
-            <div className="space-y-1">
-              <h2 className={`${titleAccent} text-2xl`.trim()}>Events and Webinars</h2>
-              <p>Manage your schedule</p>
-            </div>
-            <IconGlyph>
-              <FontAwesomeIcon icon={faChartBar} className="h-6 w-6" aria-hidden />
+        <LiquidGlassCard className="mb-6 max-w-3xl p-4">
+          <div className="flex items-center space-x-3">
+            <IconGlyph className="hidden md:inline-flex">
+              <FontAwesomeIcon icon={faClock} className="h-5 w-5" aria-hidden />
             </IconGlyph>
-          </div>
-
-          <div className="mb-6 max-w-md rounded-xl border border-gray-700/30 bg-gradient-to-br from-gray-800/60 via-purple-900/10 to-gray-800/40 p-4 shadow-lg backdrop-blur-xl transition-all duration-300 hover:border-primary/50 hover:shadow-purple-600/20 sm:max-w-full">
-            <div className="flex items-center space-x-3">
-              <IconGlyph className="hidden md:inline-flex">
-                <FontAwesomeIcon icon={faClock} className="h-5 w-5" aria-hidden />
-              </IconGlyph>
-              <div className="space-y-0.5">
-                <h3 className="text-sm">Reminder</h3>
-                <p className="text-xs leading-relaxed">
-                  No need to delete past events—they&apos;ll remain on the
-                  events page. Delete only those you no longer want to display.
-                  If an event fills up, close registration on its card instead
-                  of deleting it.
-                </p>
-              </div>
+            <div className="space-y-0.5">
+              <h3 className="text-sm">Reminder</h3>
+              <p className="text-xs leading-relaxed">
+                No need to delete past events—they&apos;ll remain on the
+                events page. Delete only those you no longer want to display.
+                If an event fills up, close registration on its card instead
+                of deleting it.
+              </p>
             </div>
           </div>
+        </LiquidGlassCard>
 
-          <Events />
-        </GlowCard>
+        <Events />
       </main>
     </div>
   );

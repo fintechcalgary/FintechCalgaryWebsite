@@ -1,6 +1,8 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, BTN_SUCCESS_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, BTN_SUCCESS_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import PartnersStatCard from "@/features/partners/admin/PartnersStatCard";
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
@@ -404,50 +406,26 @@ export default function ContractsPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-primary/30 transition-all duration-300">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-gray-400 text-sm font-medium">
-                  Total Contracts
-                </p>
-                <p className="text-3xl font-bold text-white">
-                  {contracts.length}
-                </p>
-              </div>
-              <IconGlyph icon={FiFileText} iconClassName="text-xl" />
-            </div>
-          </div>
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-purple-500/30 transition-all duration-300">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-gray-400 text-sm font-medium">In Progress</p>
-                <p className="text-3xl font-bold text-white">{activeCount}</p>
-              </div>
-              <IconGlyph icon={FiClock} iconClassName="text-xl" />
-            </div>
-          </div>
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-green-500/30 transition-all duration-300">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-gray-400 text-sm font-medium">Completed</p>
-                <p className="text-3xl font-bold text-white">
-                  {completedCount}
-                </p>
-              </div>
-              <IconGlyph icon={FiCheckCircle} iconClassName="text-xl" />
-            </div>
-          </div>
-          <div className="bg-gray-900/60 backdrop-blur-xl rounded-2xl p-6 border border-white/10 hover:border-red-500/30 transition-all duration-300">
-            <div className="flex items-center justify-between">
-              <div className="space-y-1">
-                <p className="text-gray-400 text-sm font-medium">
-                  Do Not Proceed
-                </p>
-                <p className="text-3xl font-bold text-white">{haltedCount}</p>
-              </div>
-              <IconGlyph icon={FiXCircle} iconClassName="text-xl" />
-            </div>
-          </div>
+          <PartnersStatCard
+            label="Total Contracts"
+            value={contracts.length}
+            icon={FiFileText}
+          />
+          <PartnersStatCard
+            label="In Progress"
+            value={activeCount}
+            icon={FiClock}
+          />
+          <PartnersStatCard
+            label="Completed"
+            value={completedCount}
+            icon={FiCheckCircle}
+          />
+          <PartnersStatCard
+            label="Do Not Proceed"
+            value={haltedCount}
+            icon={FiXCircle}
+          />
         </div>
 
         {/* Legend */}
@@ -488,8 +466,8 @@ export default function ContractsPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, delay: index * 0.05 }}
-                  className={`${ADMIN_PANEL_CLASS} p-6 hover:border-white/20 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10`.trim()}
                 >
+                  <LiquidGlassCard className="w-full !p-6 transition-all duration-300 hover:shadow-xl hover:shadow-primary/10">
                   {/* Card header */}
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-6">
                     <div className="flex items-start gap-3 min-w-0">
@@ -704,6 +682,7 @@ export default function ContractsPage() {
                       )}
                     </div>
                   )}
+                  </LiquidGlassCard>
                 </motion.div>
               );
             })}

@@ -1,6 +1,6 @@
 "use client";
 import { body, muted } from "@/lib/uiClassNames";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { motion } from "framer-motion";
 import { FiMail, FiDownload, FiTrash2 } from "react-icons/fi";
@@ -158,7 +158,7 @@ export default function MembersPage() {
         {members.length === 0 ? (
           <EmptyState variant="admin" icon={FiMail} title="No members found" />
         ) : (
-          <div className={`${ADMIN_PANEL_CLASS} overflow-hidden`.trim()}>
+          <LiquidGlassCard className="w-full overflow-hidden !p-0">
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead className="bg-gray-800/50 border-b border-gray-700/50">
@@ -274,7 +274,7 @@ export default function MembersPage() {
                 </tbody>
               </table>
             </div>
-          </div>
+          </LiquidGlassCard>
         )}
       </main>
 

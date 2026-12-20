@@ -1,7 +1,8 @@
 "use client";
-import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
 
 import Link from "next/link";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import { useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import { formatEventDate } from "@/lib/dates";
@@ -14,7 +15,6 @@ import {
   getViewEventLabel,
   shouldShowEventTypeBadge,
 } from "@/lib/eventHelpers";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import StatusBadge from "@/components/ui/StatusBadge";
 
 export default function EventCard({ event }) {
@@ -41,11 +41,7 @@ export default function EventCard({ event }) {
 
   return (
     <Link href={`/events/${event._id}`} className="block">
-      <GlowCard
-        customSize
-        glowColor="purple"
-        className="group h-[400px] w-full !gap-0 !p-0"
-      >
+      <LiquidGlassCard className="group h-[400px] w-full overflow-hidden p-0">
         <div
           className="absolute inset-0 overflow-hidden rounded-2xl"
           style={{
@@ -61,30 +57,38 @@ export default function EventCard({ event }) {
 
           {images.length > 1 && (
             <>
-              <button
+              <LiquidGlassButton
+                type="button"
                 onClick={prevImage}
-                className="absolute left-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/70 group-hover:opacity-100"
+                size="icon"
+                aria-label="Previous image"
+                className="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               >
                 <FiChevronLeft size={24} />
-              </button>
+              </LiquidGlassButton>
 
-              <button
+              <LiquidGlassButton
+                type="button"
                 onClick={nextImage}
-                className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-black/50 p-2 text-white opacity-0 transition-opacity duration-300 hover:bg-black/70 group-hover:opacity-100"
+                size="icon"
+                aria-label="Next image"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100"
               >
                 <FiChevronRight size={24} />
-              </button>
+              </LiquidGlassButton>
 
               <div className="absolute bottom-20 left-1/2 flex -translate-x-1/2 gap-2">
                 {images.map((_, idx) => (
                   <button
                     key={idx}
+                    type="button"
                     onClick={(e) => handleImageDotClick(e, idx)}
-                    className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                    className={`h-2 rounded-full transition-all duration-300 ${
                       idx === currentImageIndex
-                        ? "w-4 bg-white"
-                        : "bg-white/50 hover:bg-white/80"
+                        ? "w-4 bg-white/90"
+                        : "w-2 bg-white/50 hover:bg-white/80"
                     }`}
+                    aria-label={`Show image ${idx + 1}`}
                   />
                 ))}
               </div>
@@ -124,12 +128,16 @@ export default function EventCard({ event }) {
               </p>
             )}
 
-            <div className={`${BTN_GRADIENT_PRIMARY_CLASS} px-4 py-2 pointer-events-none`.trim()}>
+            <LiquidGlassButton
+              as="span"
+              size="sm"
+              className="pointer-events-none !px-5 !py-3 text-sm"
+            >
               {getViewEventLabel(event.eventType)}
-            </div>
+            </LiquidGlassButton>
           </div>
         </div>
-      </GlowCard>
+      </LiquidGlassCard>
     </Link>
   );
 }

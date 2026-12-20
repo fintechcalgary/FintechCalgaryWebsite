@@ -1,27 +1,22 @@
-import { BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
-import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import {
   LandingContainer,
   LandingSection,
   LandingSectionHeader,
 } from "@/components/layout/LandingSection";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import FintechModel from "@/components/ui/FintechModel";
 
-const FeatureCard = ({ feature, glowColor }) => {
+const FeatureCard = ({ feature }) => {
   return (
-    <GlowCard
-      customSize
-      glowColor={glowColor}
-      className="group relative flex h-full min-h-0 w-full flex-col !gap-0 !p-6"
-    >
+    <LiquidGlassCard className="group relative flex h-full min-h-0 w-full flex-col p-6">
       <FintechModel model={feature.model} compact />
       <h3 className="mb-2 text-xl transition-transform duration-300 group-hover:-translate-y-0.5">
         {feature.title}
       </h3>
       <p className="mb-4 flex-1">{feature.description}</p>
-    </GlowCard>
+    </LiquidGlassCard>
   );
 };
 
@@ -57,19 +52,15 @@ export default function MissionStatement() {
 
         <div className="mb-12 grid gap-6 md:grid-cols-3 lg:gap-8">
           {features.map((feature) => (
-            <FeatureCard
-              key={feature.title}
-              feature={feature}
-              glowColor={feature.glowColor}
-            />
+            <FeatureCard key={feature.title} feature={feature} />
           ))}
         </div>
 
         <div className="flex justify-center">
-          <Link href="/join" className={`${BTN_MARKETING_PRIMARY_CLASS} group`.trim()}>
+          <LiquidGlassCta href="/join" className="group">
             Join Now
             <FiArrowRight className="text-xl transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          </LiquidGlassCta>
         </div>
       </LandingContainer>
     </LandingSection>

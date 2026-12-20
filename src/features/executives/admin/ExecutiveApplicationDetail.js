@@ -1,6 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import {
   FiEye,
@@ -17,13 +17,13 @@ import { formatDateTimeShort } from "@/lib/dates";
 
 function InfoCard({ icon: Icon, title, children }) {
   return (
-    <section className={`${ADMIN_PANEL_CLASS} p-5 sm:p-6`.trim()}>
+    <LiquidGlassCard className="p-5 sm:p-6">
       <div className="mb-4 flex items-center gap-3">
         <IconGlyph icon={Icon} iconClassName="h-4 w-4" />
         <h2 className="text-lg font-semibold text-white">{title}</h2>
       </div>
       {children}
-    </section>
+    </LiquidGlassCard>
   );
 }
 
@@ -43,7 +43,7 @@ function FieldRow({ icon: Icon, label, children }) {
 
 function AnswerBlock({ label, answer }) {
   return (
-    <div className={`${ADMIN_PANEL_CLASS} p-5 sm:p-6`.trim()}>
+    <LiquidGlassCard className="p-5 sm:p-6">
       <h3 className="mb-3 flex items-start gap-2 font-semibold text-primary">
         <FiHelpCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <span className="min-w-0 break-words">{label}</span>
@@ -51,7 +51,7 @@ function AnswerBlock({ label, answer }) {
       <p className="whitespace-pre-wrap break-words rounded-lg bg-gray-900/50 p-4">
         {answer?.trim() ? answer : "No response provided"}
       </p>
-    </div>
+    </LiquidGlassCard>
   );
 }
 

@@ -1,30 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FiArrowUpRight, FiMail, FiMapPin } from "react-icons/fi";
+import { FiMail, FiMapPin } from "react-icons/fi";
 import SocialLinks from "@/components/ui/SocialLinks";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { SITE_CONTACT } from "@/lib/constants";
 import styles from "./Footer.module.css";
 
 const navigation = [
-  {
-    title: "Explore",
-    links: [
-      ["/about", "About Us"],
-      ["/events", "Events"],
-      ["/community", "Community"],
-      ["/insights", "Insights"],
-    ],
-  },
-  {
-    title: "Get involved",
-    links: [
-      ["/join", "Join Us"],
-      ["/partners", "Partners"],
-      ["/executives", "Executives"],
-      ["/dashboard", "Dashboard"],
-    ],
-  },
+  [
+    ["/about", "About Us"],
+    ["/events", "Events"],
+    ["/community", "Community"],
+    ["/insights", "Insights"],
+  ],
+  [
+    ["/join", "Join Us"],
+    ["/partners", "Partners"],
+    ["/executives", "Executives"],
+    ["/dashboard", "Dashboard"],
+  ],
 ];
 
 export default function Footer() {
@@ -54,24 +48,18 @@ export default function Footer() {
         </div>
 
         <nav aria-label="Footer" className={styles.navigation}>
-          {navigation.map(({ title, links }) => (
-            <div key={title}>
-              <h2 className={styles.heading}>{title}</h2>
-              <ul>
-                {links.map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className={styles.link}>{label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {navigation.map((links, columnIndex) => (
+            <ul key={columnIndex}>
+              {links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className={styles.link}>{label}</Link>
+                </li>
+              ))}
+            </ul>
           ))}
         </nav>
 
         <div className={styles.contact}>
-          <Link href="/contact" className={`${styles.heading} gap-2 hover:text-white`}>
-            Contact <FiArrowUpRight aria-hidden className="size-4" />
-          </Link>
           <div className="flex items-start gap-3">
             <IconGlyph icon={FiMapPin} iconClassName="size-4" className="mt-1 shrink-0" />
             <address className="not-italic leading-relaxed">

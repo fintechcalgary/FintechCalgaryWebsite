@@ -1,5 +1,7 @@
 "use client";
-import { ALERT_ERROR_CLASS, ALERT_SUCCESS_CLASS, BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, ALERT_SUCCESS_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { useState } from "react";
 import {
@@ -14,7 +16,6 @@ import {
   PublicPageFrame,
   PublicPageHeader,
 } from "@/components/layout/PublicPageFrame";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import SocialLinks from "@/components/ui/SocialLinks";
 import FintechModel from "@/components/ui/FintechModel";
 import { createFormChangeHandler } from "@/lib/frontend-helpers";
@@ -75,12 +76,8 @@ export default function ContactPage() {
         <div className="mb-16 grid items-stretch gap-8 lg:grid-cols-2">
           <div className="flex h-full flex-col gap-8">
             <div className="animate-slideInLeft">
-              <GlowCard
-                customSize
-                glowColor="purple"
-                className="h-full w-full !gap-0 !p-8"
-              >
-                <div className="relative z-10 flex items-start gap-4">
+              <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
+                <div className="flex items-start gap-4">
                   <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
                   <div>
                     <h3 className="mb-2 text-xl">Email</h3>
@@ -96,16 +93,12 @@ export default function ContactPage() {
                     </a>
                   </div>
                 </div>
-              </GlowCard>
+              </LiquidGlassCard>
             </div>
 
             <div className="flex-1 animate-slideInLeft">
-              <GlowCard
-                customSize
-                glowColor="purple"
-                className="h-full w-full !gap-0 !p-8"
-              >
-                <div className="relative z-10 flex items-start gap-4">
+              <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
+                <div className="flex items-start gap-4">
                   <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
                   <div>
                     <h3 className="mb-2 text-xl">Find us</h3>
@@ -119,48 +112,37 @@ export default function ContactPage() {
                     <p className="text-muted">{SITE_CONTACT.addressLine}</p>
                   </div>
                 </div>
-              </GlowCard>
+              </LiquidGlassCard>
             </div>
           </div>
 
           <div className="h-full animate-slideInRight">
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="h-full w-full !gap-0 !p-8"
-            >
-              <div className="relative z-10">
-                <div className="mb-6 flex items-start gap-4">
-                  <IconGlyph tile icon={FiMessageSquare} iconClassName="h-6 w-6" />
-                  <div>
-                    <h3 className="mb-2 text-xl">Social media</h3>
-                    <p>
-                      Event posts, club updates, and the occasional fintech
-                      note. Pick whichever you already use.
-                    </p>
-                  </div>
+            <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
+              <div className="mb-6 flex items-start gap-4">
+                <IconGlyph tile icon={FiMessageSquare} iconClassName="h-6 w-6" />
+                <div>
+                  <h3 className="mb-2 text-xl">Social media</h3>
+                  <p>
+                    Event posts, club updates, and the occasional fintech
+                    note. Pick whichever you already use.
+                  </p>
                 </div>
-                <SocialLinks />
               </div>
-            </GlowCard>
+              <SocialLinks />
+            </LiquidGlassCard>
           </div>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 mb-16">
           <div className="order-2 lg:order-1 animate-slideInUp">
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="h-full w-full !gap-0 !p-8"
-            >
-              <div className="relative z-10 mb-6">
+              <div className="mb-6">
                 <h2 className="mb-2 text-2xl">Send a message</h2>
                 <p>
                   Tell us who you are and what you need. We reply from{" "}
                   {SITE_CONTACT.email}.
                 </p>
               </div>
-              <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="contact-name" className="text-label">
@@ -226,10 +208,11 @@ export default function ContactPage() {
                   />
                 </div>
                 <div>
-                  <button
+                  <LiquidGlassButton
                     type="submit"
+                    size="lg"
+                    className="w-full"
                     disabled={isSubmitting}
-                    className={`${BTN_MARKETING_PRIMARY_CLASS} w-full disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`.trim()}
                   >
                     {isSubmitting ? (
                       "Sending..."
@@ -239,7 +222,7 @@ export default function ContactPage() {
                         <FiSend />
                       </>
                     )}
-                  </button>
+                  </LiquidGlassButton>
                 </div>
                 {submitStatus === "success" && (
                   <p className={`${ALERT_SUCCESS_CLASS} text-center`.trim()}>
@@ -252,7 +235,6 @@ export default function ContactPage() {
                   </p>
                 )}
               </form>
-            </GlowCard>
           </div>
 
           <div className="order-1 lg:order-2 flex items-center justify-center">

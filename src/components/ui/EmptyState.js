@@ -1,12 +1,11 @@
 "use client";
-import { ADMIN_PANEL_CLASS, GLASS_CARD_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 /**
- * Shared empty / zero-data panel for public (fc-card) and admin (fc-admin-panel).
+ * Shared empty / zero-data panel using liquid glass card surface.
  */
 export default function EmptyState({
-  variant = "admin",
   icon,
   title,
   children,
@@ -14,11 +13,9 @@ export default function EmptyState({
   className = "",
   minHeightClass = "min-h-[240px]",
 }) {
-  const shell = variant === "public" ? GLASS_CARD_CLASS : ADMIN_PANEL_CLASS;
-
   return (
-    <div
-      className={`${shell} flex flex-col items-center justify-center px-6 py-12 text-center ${minHeightClass} ${className}`.trim()}
+    <LiquidGlassCard
+      className={`flex flex-col items-center justify-center px-6 py-12 text-center ${minHeightClass} ${className}`}
     >
       {icon ? (
         <IconGlyph
@@ -33,6 +30,6 @@ export default function EmptyState({
         <p className="text-muted max-w-md">{children}</p>
       ) : null}
       {action ? <div className="mt-4">{action}</div> : null}
-    </div>
+    </LiquidGlassCard>
   );
 }

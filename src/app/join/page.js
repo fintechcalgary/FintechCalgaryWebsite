@@ -1,6 +1,8 @@
 "use client";
 import { body, linkUnderline, muted, titleAccent } from "@/lib/uiClassNames";
-import { ALERT_ERROR_CLASS, BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import IconGlyph from "@/components/ui/IconGlyph";
 
 import { useState } from "react";
@@ -15,7 +17,6 @@ import { FiCheck, FiAlertCircle, FiUpload, FiX } from "react-icons/fi";
 import BackLink from "@/components/ui/BackLink";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PageTitle } from "@/components/ui/SectionHeading";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import FintechModel from "@/components/ui/FintechModel";
 import {
   uploadFile,
@@ -141,13 +142,8 @@ export default function JoinPage() {
               <BackLink href="/" label="Back to Home" />
             </div>
 
-            <div className="relative z-40">
-              <GlowCard
-                customSize
-                glowColor="purple"
-                className="w-full !gap-0 !p-8"
-              >
-                <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 mb-8">
+            <div>
+                <div className="flex flex-col md:flex-row items-center gap-6 mb-8">
                   <div className="w-full md:w-1/2">
                     <FintechModel model="wallet" />
                   </div>
@@ -165,7 +161,7 @@ export default function JoinPage() {
                 </div>
 
                 {submitStatus === "success" ? (
-                  <div className="relative z-10 text-center py-8">
+                  <div className="text-center py-8">
                     <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                     <h2 className="mb-2 text-2xl">
                       Thank you for joining!
@@ -177,33 +173,28 @@ export default function JoinPage() {
                 ) : (
                   <>
                     {/* Membership Options */}
-                    <div className="relative z-10 mb-6">
+                    <div className="mb-6">
                       <h2 className={`${titleAccent} mb-4 text-xl`.trim()}>
                         Choose Your Membership
                       </h2>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Free Membership Option */}
-                        <GlowCard
-                          customSize
-                          glowColor="purple"
-                          className={`w-full !gap-0 !p-5 cursor-pointer transition-all duration-200 ${
+                        <LiquidGlassCard
+                          className={`w-full cursor-pointer p-5 transition-all duration-200 ${
                             membershipType === "free"
-                              ? "!border-primary"
+                              ? "ring-2 ring-primary"
                               : ""
                           }`}
+                          onClick={() => setMembershipType("free")}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              setMembershipType("free");
+                            }
+                          }}
+                          role="button"
+                          tabIndex={0}
                         >
-                          <div
-                            className="relative z-10"
-                            onClick={() => setMembershipType("free")}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                setMembershipType("free");
-                              }
-                            }}
-                          >
                           <div className="flex justify-between items-start mb-3">
                             <h3 className="text-lg">
                               Free Membership
@@ -246,30 +237,24 @@ export default function JoinPage() {
                               / forever
                             </span>
                           </div>
-                          </div>
-                        </GlowCard>
+                        </LiquidGlassCard>
 
                         {/* Resume Submission Option (temporary label; backend still "premium") */}
-                        <GlowCard
-                          customSize
-                          glowColor="purple"
-                          className={`w-full !gap-0 !p-5 cursor-pointer transition-all duration-200 ${
+                        <LiquidGlassCard
+                          className={`w-full cursor-pointer p-5 transition-all duration-200 ${
                             membershipType === "premium"
-                              ? "!border-primary"
+                              ? "ring-2 ring-primary"
                               : ""
                           }`}
+                          onClick={() => setMembershipType("premium")}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                              setMembershipType("premium");
+                            }
+                          }}
+                          role="button"
+                          tabIndex={0}
                         >
-                          <div
-                            className="relative z-10"
-                            onClick={() => setMembershipType("premium")}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                              if (e.key === "Enter" || e.key === " ") {
-                                setMembershipType("premium");
-                              }
-                            }}
-                          >
                           <div className="flex justify-between items-start mb-3">
                             <div>
                               <h3 className="text-lg">
@@ -321,12 +306,11 @@ export default function JoinPage() {
                               / year
                             </span>
                           </div>
-                          </div>
-                        </GlowCard>
+                        </LiquidGlassCard>
                       </div>
                     </div>
 
-                    <div className="relative z-10 mt-6">
+                    <div className="mt-6">
                       <form onSubmit={handleSubmit} className="space-y-4">
                         {membershipType === "premium" && (
                           <div className={`rounded-lg border border-primary/30 bg-primary/10 p-4 ${body}`.trim()}>
@@ -498,22 +482,22 @@ export default function JoinPage() {
                           )}
                         </div>
 
-                        <button
+                        <LiquidGlassButton
                           type="submit"
+                          size="lg"
+                          className="mt-2 w-full"
                           disabled={isSubmitting}
-                          className={`${BTN_GRADIENT_PRIMARY_CLASS} mt-2 w-full !px-4 !py-2.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`.trim()}
                         >
                           {isSubmitting
                             ? "Submitting..."
                             : membershipType === "premium"
                               ? "Submit Resume"
                               : "Join Free"}
-                        </button>
+                        </LiquidGlassButton>
                       </form>
                     </div>
                   </>
                 )}
-              </GlowCard>
             </div>
           </motion.div>
         </div>

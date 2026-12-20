@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import Image from "next/image";
 import IconButton from "@/components/ui/IconButton";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 const DEFAULT_PROFILE_IMAGE = "/default-profile.webp";
 
@@ -37,8 +38,8 @@ function DraggableExecutive({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.2 }}
-      className="bg-gray-800/50 rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-200"
     >
+      <LiquidGlassCard className="p-6 shadow-lg transition-shadow duration-200 hover:shadow-xl">
       <div className="flex flex-col items-center text-center">
         <div className="w-32 h-32 mb-4 relative">
           <Image
@@ -78,6 +79,7 @@ function DraggableExecutive({
           </IconButton>
         </div>
       </div>
+      </LiquidGlassCard>
     </motion.div>
   );
 }

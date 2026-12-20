@@ -15,7 +15,7 @@ import {
 } from "react-icons/fi";
 import Navbar from "@/components/layout/AdminNavbar";
 import { LoadingState } from "@/components/ui/Spinner";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import AdminBackLink from "@/components/ui/AdminBackLink";
 import {
   AdminPageTitle,
@@ -116,11 +116,7 @@ export default function InfoPage() {
         </div>
 
         <div className="relative mb-8 animate-fadeIn sm:mb-10">
-          <GlowCard
-            customSize
-            glowColor="purple"
-            className="w-full !gap-0 !p-6 sm:!p-8"
-          >
+          <LiquidGlassCard className="w-full p-6 sm:p-8">
             <div className="relative z-10 space-y-4">
               <div className="inline-flex items-center gap-2 text-sm font-medium text-white/80">
                 <IconGlyph icon={FiBookOpen} iconClassName="h-4 w-4" />
@@ -139,16 +135,12 @@ export default function InfoPage() {
                 </p>
               </div>
             </div>
-          </GlowCard>
+          </LiquidGlassCard>
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
           <section className="space-y-6 sm:space-y-8">
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="w-full !gap-0 !p-6 sm:!p-8"
-            >
+            <LiquidGlassCard className="w-full p-6 sm:p-8">
               <div className="relative z-10">
                 <div className="mb-5 flex items-center gap-3">
                   <IconGlyph icon={FiGithub} iconClassName="h-5 w-5" />
@@ -170,13 +162,9 @@ export default function InfoPage() {
                   <FiArrowUpRight className="h-4 w-4 flex-shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
 
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="w-full !gap-0 !p-6 sm:!p-8"
-            >
+            <LiquidGlassCard className="w-full p-6 sm:p-8">
               <div className="relative z-10">
                 <div className="mb-5 flex items-center gap-3">
                   <IconGlyph icon={FiCheckCircle} iconClassName="h-5 w-5" />
@@ -199,15 +187,11 @@ export default function InfoPage() {
                   For detailed setup instructions, please contact the team lead.
                 </p>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
           </section>
 
           <section>
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="h-full w-full !gap-0 !p-6 sm:!p-8"
-            >
+            <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
               <div className="relative z-10">
                 <div className="mb-6 flex items-center gap-3">
                   <IconGlyph icon={FiTerminal} iconClassName="h-5 w-5" />
@@ -229,7 +213,7 @@ export default function InfoPage() {
                   ))}
                 </ol>
               </div>
-            </GlowCard>
+            </LiquidGlassCard>
           </section>
         </div>
       </main>

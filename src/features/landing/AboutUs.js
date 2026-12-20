@@ -6,16 +6,12 @@ import {
   LandingSection,
   LandingSectionHeader,
 } from "@/components/layout/LandingSection";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { linkAccent } from "@/lib/uiClassNames";
 
-const ServiceCard = ({ title, description, glowColor = "purple" }) => {
+const ServiceCard = ({ title, description }) => {
   return (
-    <GlowCard
-      customSize
-      glowColor={glowColor}
-      className="group relative flex min-h-0 flex-1 !gap-0 !p-6"
-    >
+    <LiquidGlassCard className="group relative flex min-h-0 flex-1 p-6">
       <div className="relative z-10 flex h-full flex-col justify-center">
         <h3 className="mb-2 text-xl transition-transform duration-300 group-hover:-translate-y-0.5">
           {title}
@@ -31,7 +27,7 @@ const ServiceCard = ({ title, description, glowColor = "purple" }) => {
           <FiArrowRight className="transform transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </div>
-    </GlowCard>
+    </LiquidGlassCard>
   );
 };
 
@@ -51,11 +47,7 @@ export default function AboutUs() {
         <LandingSectionHeader href="/about">About Us</LandingSectionHeader>
 
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-8">
-          <GlowCard
-            customSize
-            glowColor="purple"
-            className="group relative flex min-h-[32rem] flex-col !gap-0 !p-7 sm:min-h-[34rem] lg:min-h-[36rem] lg:!p-8"
-          >
+          <LiquidGlassCard className="group relative flex min-h-[32rem] flex-col p-7 sm:min-h-[34rem] lg:min-h-[36rem] lg:p-8">
             <div className="relative z-10 shrink-0">
               <h3 className="mb-3 text-2xl">Our Mission</h3>
               <p className="mb-4 sm:text-base sm:leading-[1.75]">
@@ -78,18 +70,16 @@ export default function AboutUs() {
             <div className="relative z-10 mt-6">
               <FintechModel model="vault" />
             </div>
-          </GlowCard>
+          </LiquidGlassCard>
 
           <div className="flex min-h-[32rem] flex-col gap-6 sm:min-h-[34rem] lg:min-h-[36rem]">
             <ServiceCard
               title="Our Services"
               description="We help tech companies reach businesses that might buy from them — through partner features, digital marketing, and event demos aimed at decision-makers."
-              glowColor="pink"
             />
             <ServiceCard
               title="Our Network"
               description="We work with companies and associations in payments, hospitality, and services so vendors and buyers can meet without relying only on cold outreach."
-              glowColor="purple"
             />
           </div>
         </div>

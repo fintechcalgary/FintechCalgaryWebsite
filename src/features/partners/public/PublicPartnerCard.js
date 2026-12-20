@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 const DEFAULT_COLOR = "#8B5CF6";
 
@@ -24,10 +24,8 @@ export default function PublicPartnerCard({ partner, onSelect }) {
       className={`group w-full cursor-pointer overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 rounded-2xl ${CARD_HEIGHT_CLASS}`}
       aria-label={`View details for ${partner.name}`}
     >
-      <GlowCard
-        customSize
-        color={color}
-        className={`relative !gap-0 !p-6 transition-transform duration-300 group-hover:scale-[1.01] group-active:scale-[0.99] ${CARD_HEIGHT_CLASS}`}
+      <LiquidGlassCard
+        className={`relative !p-6 transition-transform duration-300 group-hover:scale-[1.01] group-active:scale-[0.99] ${CARD_HEIGHT_CLASS}`}
       >
         <div
           className="pointer-events-none absolute inset-0 z-0 scale-100 rounded-2xl opacity-0 transition-all duration-500 group-hover:scale-110 group-hover:opacity-80"
@@ -70,7 +68,7 @@ export default function PublicPartnerCard({ partner, onSelect }) {
           View details
         </span>
         </div>
-      </GlowCard>
+      </LiquidGlassCard>
     </button>
   );
 }

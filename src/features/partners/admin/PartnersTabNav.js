@@ -1,6 +1,6 @@
 "use client";
-import { GLASS_CARD_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 export default function PartnersTabNav({
   tabs,
@@ -13,10 +13,10 @@ export default function PartnersTabNav({
       <p className="mb-2 text-xs font-medium tracking-wider text-white/45">
         Choose a section
       </p>
-      <div
+      <LiquidGlassCard
         role="tablist"
         aria-label="Partners sections"
-        className={`${GLASS_CARD_CLASS} flex flex-col gap-1 p-1.5 sm:flex-row`.trim()}
+        className="flex flex-col gap-1 p-1.5 sm:flex-row"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -70,7 +70,7 @@ export default function PartnersTabNav({
             </button>
           );
         })}
-      </div>
+      </LiquidGlassCard>
     </div>
   );
 }

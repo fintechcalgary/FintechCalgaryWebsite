@@ -1,6 +1,7 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -280,40 +281,44 @@ export default function DocumentationPage() {
               </EmptyState>
             ) : (
               folders.map((folder) => (
-                <button
+                <LiquidGlassCard
                   key={folder._id}
-                  type="button"
-                  onClick={() => setSelectedFolder(folder)}
-                  className={`${ADMIN_PANEL_CLASS} text-left p-6 hover:border-primary/40 hover:bg-gray-900/80 transition-all group`.trim()}
+                  className="w-full !p-0 transition-all hover:shadow-lg hover:shadow-primary/10"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      <IconGlyph icon={FiFolder} iconClassName="w-5 h-5" />
-                      <div>
-                        <h2 className="text-xl font-semibold text-white">
-                          {folder.name}
-                        </h2>
-                        <p className="text-sm text-gray-500 mt-1">
-                          {folder.documentCount}{" "}
-                          {folder.documentCount === 1
-                            ? "document"
-                            : "documents"}
-                        </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedFolder(folder)}
+                    className="group w-full p-6 text-left transition-all"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-3">
+                        <IconGlyph icon={FiFolder} iconClassName="w-5 h-5" />
+                        <div>
+                          <h2 className="text-xl font-semibold text-white">
+                            {folder.name}
+                          </h2>
+                          <p className="text-sm text-gray-500 mt-1">
+                            {folder.documentCount}{" "}
+                            {folder.documentCount === 1
+                              ? "document"
+                              : "documents"}
+                          </p>
+                        </div>
                       </div>
+                      <FiChevronRight className="w-5 h-5 text-gray-500 group-hover:text-primary transition-colors mt-1" />
                     </div>
-                    <FiChevronRight className="w-5 h-5 text-gray-500 group-hover:text-primary transition-colors mt-1" />
-                  </div>
-                  {folder.description && (
-                    <p className="text-gray-400 text-sm mt-4 line-clamp-2">
-                      {folder.description}
-                    </p>
-                  )}
-                </button>
+                    {folder.description && (
+                      <p className="text-gray-400 text-sm mt-4 line-clamp-2">
+                        {folder.description}
+                      </p>
+                    )}
+                  </button>
+                </LiquidGlassCard>
               ))
             )}
           </section>
         ) : (
-          <section className={`${ADMIN_PANEL_CLASS} p-6`.trim()}>
+          <LiquidGlassCard className="w-full !p-6">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
               <div>
                 <BackButton
@@ -402,7 +407,7 @@ export default function DocumentationPage() {
                 ))}
               </div>
             )}
-          </section>
+          </LiquidGlassCard>
         )}
       </main>
 

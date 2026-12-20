@@ -9,7 +9,7 @@ import {
   FiExternalLink,
   FiTrash2,
 } from "react-icons/fi";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import StatusBadge from "@/components/ui/StatusBadge";
 import IconButton from "@/components/ui/IconButton";
 import { normalizeDate, startOfToday } from "@/lib/dates";
@@ -42,11 +42,7 @@ export default function CommunityPostCard({
     : null;
 
   return (
-    <GlowCard
-      customSize
-      glowColor="purple"
-      className="group flex h-full w-full flex-col !gap-0 !p-0"
-    >
+    <LiquidGlassCard className="group flex h-full w-full flex-col !p-0">
       <Link href={href} className="flex flex-1 flex-col">
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-t-2xl bg-gradient-to-br from-primary/40 via-purple-900/50 to-gray-900">
           {showBanner ? (
@@ -76,7 +72,7 @@ export default function CommunityPostCard({
           </div>
         </div>
 
-        <div className="relative z-10 flex flex-1 flex-col p-6">
+        <div className="flex flex-1 flex-col p-6">
           <h4 className="mb-2 line-clamp-2 text-xl transition-colors duration-300 group-hover:text-primary sm:text-2xl">
             {post.title}
           </h4>
@@ -140,6 +136,6 @@ export default function CommunityPostCard({
           </div>
         ) : null}
       </div>
-    </GlowCard>
+    </LiquidGlassCard>
   );
 }

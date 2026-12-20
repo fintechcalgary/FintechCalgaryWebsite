@@ -1,6 +1,7 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useState } from "react";
 import { FiPlus, FiUser } from "react-icons/fi";
@@ -120,9 +121,9 @@ export default function UsersPage() {
 
         <div className="grid gap-4">
           {users.map((user) => (
-            <div
+            <LiquidGlassCard
               key={user._id}
-              className={`${ADMIN_PANEL_CLASS} flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between`.trim()}
+              className="flex w-full flex-col gap-4 !p-4 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-3">
                 <IconGlyph icon={FiUser} iconClassName="h-5 w-5" />
@@ -144,7 +145,7 @@ export default function UsersPage() {
                   </option>
                 ))}
               </select>
-            </div>
+            </LiquidGlassCard>
           ))}
         </div>
       </main>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { FiExternalLink } from "react-icons/fi";
 import ContentModal from "@/components/ui/Modal/ContentModal";
-import { BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 
 const DEFAULT_COLOR = "#8B5CF6";
 
@@ -21,15 +21,14 @@ export default function PartnerDetailModal({ partner, isOpen, onClose }) {
       size="md"
       footer={
         website ? (
-          <a
+          <LiquidGlassCta
             href={website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`${BTN_MARKETING_PRIMARY_CLASS} w-full justify-center sm:w-auto`}
+            external
+            className="w-full justify-center sm:w-auto"
           >
             Visit Website
             <FiExternalLink className="h-4 w-4" />
-          </a>
+          </LiquidGlassCta>
         ) : null
       }
     >

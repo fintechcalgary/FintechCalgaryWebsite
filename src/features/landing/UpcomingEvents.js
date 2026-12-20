@@ -1,14 +1,13 @@
-import { BTN_MARKETING_SECONDARY_CLASS } from "@/lib/uiTokens";
 import EventCard from "@/features/events/EventCard";
 import { FiArrowRight } from "react-icons/fi";
 import { CalendarGlyph } from "@/lib/chromaticIcons";
-import Link from "next/link";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import {
   LandingContainer,
   LandingSection,
   LandingSectionHeader,
 } from "@/components/layout/LandingSection";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 export default function UpcomingEvents({ events }) {
   return (
@@ -31,28 +30,18 @@ export default function UpcomingEvents({ events }) {
             </div>
 
             <div className="flex justify-center">
-              <Link href="/events" className={`${BTN_MARKETING_SECONDARY_CLASS} group`.trim()}>
+              <LiquidGlassCta href="/events" material="regular" className="group">
                 View All Events
                 <FiArrowRight className="text-xl transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              </LiquidGlassCta>
             </div>
           </>
         ) : (
-          <GlowCard
-            customSize
-            glowColor="purple"
-            className="mx-auto max-w-3xl !gap-0 !p-12 text-center"
-          >
-            <div className="relative z-10">
-              <CalendarGlyph size="xl" className="mx-auto mb-6" />
-              <h3 className="mb-3 text-2xl">
-                No events scheduled yet
-              </h3>
-              <p>
-                New events will show up here when they&apos;re scheduled.
-              </p>
-            </div>
-          </GlowCard>
+          <LiquidGlassCard className="mx-auto max-w-3xl p-12 text-center">
+            <CalendarGlyph size="xl" className="mx-auto mb-6" />
+            <h3 className="mb-3 text-2xl">No events scheduled yet</h3>
+            <p>New events will show up here when they&apos;re scheduled.</p>
+          </LiquidGlassCard>
         )}
       </LandingContainer>
     </LandingSection>

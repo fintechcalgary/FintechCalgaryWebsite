@@ -52,17 +52,6 @@
   padding-top: 1rem;
 }
 
-.heading {
-  display: flex;
-  align-items: center;
-  min-height: 2.75rem;
-  margin-bottom: 0.25rem;
-  font: 600 0.85rem/1.5 var(--font-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: #c4b5fd;
-}
-
 .link {
   display: inline-flex;
   align-items: center;
@@ -81,11 +70,6 @@
   grid-area: contact;
   align-self: end;
   margin-top: 2rem;
-}
-
-.contact .heading {
-  width: fit-content;
-  margin-bottom: 0.75rem;
 }
 
 .base {

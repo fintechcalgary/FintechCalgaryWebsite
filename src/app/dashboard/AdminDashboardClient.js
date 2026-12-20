@@ -1,5 +1,5 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
@@ -168,13 +168,13 @@ export default function AdminDashboardClient() {
         </header>
 
         {sections.length === 0 ? (
-          <div className={`${ADMIN_PANEL_CLASS} px-6 py-14 text-center`.trim()}>
+          <LiquidGlassCard className="px-6 py-14 text-center">
             <h3 className="text-lg">No tools assigned</h3>
             <p className="mx-auto mt-2 max-w-md">
               Your role does not include dashboard tools yet. Ask an admin if
               that looks wrong.
             </p>
-          </div>
+          </LiquidGlassCard>
         ) : (
           <div className="space-y-12">
             {sections.map((section) => (

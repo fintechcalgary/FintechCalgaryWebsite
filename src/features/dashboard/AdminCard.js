@@ -1,7 +1,7 @@
 "use client";
 
-import { GLASS_CARD_CLASS } from "@/lib/uiTokens";
 import Link from "next/link";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { FiArrowUpRight } from "react-icons/fi";
 import IconGlyph from "@/components/ui/IconGlyph";
 import WidgetVisual from "@/features/dashboard/WidgetVisual";
@@ -21,9 +21,10 @@ export default function AdminCard({
   const showMetric = widgetState === "ready" && widget;
 
   return (
-    <Link
+    <LiquidGlassCard
+      as={Link}
       href={href}
-      className={`${GLASS_CARD_CLASS} group flex h-full flex-col p-5 outline-none transition-transform duration-300 hover:-translate-y-0.5 hover:bg-gray-900/60 focus-visible:ring-2 focus-visible:ring-primary/50`.trim()}
+      className="group flex h-full flex-col p-5 outline-none transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-primary/50"
     >
       <div className="mb-6 flex items-center justify-between">
         {Icon ? (
@@ -57,6 +58,6 @@ export default function AdminCard({
       ) : (
         <p className="mt-3">{description}</p>
       )}
-    </Link>
+    </LiquidGlassCard>
   );
 }

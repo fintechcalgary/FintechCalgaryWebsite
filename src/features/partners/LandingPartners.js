@@ -1,8 +1,8 @@
 "use client";
-import { BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
 
-import Link from "next/link";
 import { FiArrowRight } from "react-icons/fi";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import {
@@ -16,7 +16,7 @@ function PartnerCard({ partner }) {
   const color = partner.color || "#8B5CF6";
 
   return (
-    <div className="group relative mx-4 flex h-48 w-64 shrink-0 flex-col items-center justify-center overflow-hidden rounded-2xl border border-gray-800/50 bg-gray-950/50 p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10">
+    <LiquidGlassCard className="group relative mx-4 flex h-48 w-64 shrink-0 flex-col items-center justify-center overflow-hidden p-6">
       <div
         className="pointer-events-none absolute inset-0 z-0 rounded-2xl opacity-25 transition-[opacity,transform] duration-500 group-hover:scale-110 group-hover:opacity-80"
         style={{
@@ -49,7 +49,7 @@ function PartnerCard({ partner }) {
       <p className="z-10 mt-4 text-center text-sm font-medium text-gray-300 transition-colors duration-300 group-hover:text-white">
         {partner.name}
       </p>
-    </div>
+    </LiquidGlassCard>
   );
 }
 
@@ -109,10 +109,10 @@ export default function Partners() {
           </div>
 
           <div className="text-center">
-            <Link href="/partners" className={`${BTN_MARKETING_PRIMARY_CLASS} group`.trim()}>
+            <LiquidGlassCta href="/partners" className="group">
               View All Partners
               <FiArrowRight className="text-xl transition-transform duration-300 group-hover:translate-x-1" />
-            </Link>
+            </LiquidGlassCta>
           </div>
         </div>
       </LandingContainer>

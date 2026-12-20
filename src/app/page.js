@@ -1,9 +1,8 @@
 "use client";
-import { BTN_MARKETING_PRIMARY_CLASS, BTN_MARKETING_SECONDARY_CLASS } from "@/lib/uiTokens";
 import { PageHeading } from "@/components/ui/SectionHeading";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import AboutUs from "@/features/landing/AboutUs";
 import UpcomingEvents from "@/features/landing/UpcomingEvents";
 import Contact from "@/features/landing/Contact";
@@ -78,19 +77,22 @@ export default function Home() {
             </p>
 
             <div className="motion-safe:animate-fade-in-up mt-6 flex flex-wrap items-center justify-center gap-3 sm:gap-4 lg:mt-9 lg:justify-start">
-              <Link
+              <LiquidGlassCta
                 href="/join"
-                className={`${BTN_MARKETING_PRIMARY_CLASS} !px-4 !text-base max-[370px]:!px-3 max-[370px]:!text-sm sm:!px-8 sm:!text-lg`}
+                size="lg"
+                className="glass-lens max-[370px]:!px-4 max-[370px]:!py-3 max-[370px]:!text-sm sm:!px-10"
               >
                 Join Us
-              </Link>
-              <Link
+              </LiquidGlassCta>
+              <LiquidGlassCta
                 href="/partner-signup"
-                className={`${BTN_MARKETING_SECONDARY_CLASS} group !px-4 !text-base max-[370px]:!px-3 max-[370px]:!text-sm sm:!px-8 sm:!text-lg`}
+                size="lg"
+                material="regular"
+                className="glass-lens group max-[370px]:!px-4 max-[370px]:!py-3 max-[370px]:!text-sm sm:!px-10"
               >
                 Become an Associate
                 <FiArrowRight className="transition-transform duration-300 group-hover:translate-x-1 max-[370px]:hidden" />
-              </Link>
+              </LiquidGlassCta>
             </div>
           </div>
 

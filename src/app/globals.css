@@ -3,6 +3,7 @@
 @import "../styles/motion.css";
 @import "../styles/typography.css";
 @import "../styles/buttons.css";
+@import "../styles/glass.css";
 
 /* Theme tokens — keep background in sync with tailwind.config.js colors.background */
 :root {

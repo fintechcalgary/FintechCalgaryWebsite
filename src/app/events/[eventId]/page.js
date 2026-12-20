@@ -10,7 +10,7 @@ import DetailRow from "@/components/ui/DetailRow";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PUBLIC_PAGE_GUTTER } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import ImageCarousel from "@/features/events/ImageCarousel";
 import Image from "next/image";
 import { normalizeDate, startOfToday } from "@/lib/dates";
@@ -177,11 +177,7 @@ export default async function EventPage({ params }) {
           <div className={PUBLIC_PAGE_GUTTER}>
             <BackLink href="/events" label="Back to Events" />
 
-            <GlowCard
-              customSize
-              glowColor="purple"
-              className="w-full animate-fadeIn !gap-0 !overflow-hidden !p-0"
-            >
+            <div className="animate-fadeIn">
               {/* Full-width media — contain so photos aren't edge-cropped */}
               <div className="relative">
                 <EventMedia event={event} />
@@ -196,7 +192,7 @@ export default async function EventPage({ params }) {
                 </div>
               </div>
 
-              <div className="relative z-10 flex flex-col justify-between p-6 md:p-8 lg:p-12">
+              <div className="mt-8 flex flex-col justify-between">
                 <div>
                   <PageTitle sizeClass="text-3xl sm:text-4xl md:text-5xl mb-6">
                     {event.title}
@@ -265,21 +261,17 @@ export default async function EventPage({ params }) {
                   )}
                 </div>
               </div>
-            </GlowCard>
+            </div>
 
             {event.additionalInfo ? (
-              <GlowCard
-                customSize
-                glowColor="purple"
-                className="mt-8 w-full !gap-0 !p-6"
-              >
+              <LiquidGlassCard className="mt-8 w-full p-6">
                 <h3 className={`${titleAccent} relative z-10 mb-4 text-xl`.trim()}>
                   Additional Information
                 </h3>
                 <p className="text-body-lg relative z-10">
                   {event.additionalInfo}
                 </p>
-              </GlowCard>
+              </LiquidGlassCard>
             ) : null}
           </div>
         </div>

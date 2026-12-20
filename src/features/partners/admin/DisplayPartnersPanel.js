@@ -1,6 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { FiImage, FiPlus } from "react-icons/fi";
 import Modal from "@/components/ui/Modal/ConfirmModal";
@@ -71,7 +71,7 @@ export default function DisplayPartnersPanel() {
       />
 
       {partners.length === 0 ? (
-        <div className={`${ADMIN_PANEL_CLASS} text-center py-12 sm:py-16 px-4`.trim()}>
+        <LiquidGlassCard className="px-4 py-12 text-center sm:py-16">
           <IconGlyph icon={FiImage} iconClassName="h-10 w-10" className="mx-auto mb-3 sm:mb-4" />
           <p className="mb-4">
             No partners yet
@@ -84,7 +84,7 @@ export default function DisplayPartnersPanel() {
             <FiPlus className="h-4 w-4 flex-shrink-0" />
             Add your first partner
           </Button>
-        </div>
+        </LiquidGlassCard>
       ) : (
         <PartnersGrid
           partners={partners}

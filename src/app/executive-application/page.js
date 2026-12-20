@@ -1,11 +1,11 @@
 "use client";
 import { muted, titleAccent } from "@/lib/uiClassNames";
-import { ALERT_ERROR_CLASS, BTN_MARKETING_PRIMARY_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { useState, useEffect, useRef, useCallback } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PublicPageFrame, PublicPageHeader } from "@/components/layout/PublicPageFrame";
-import { GlowCard } from "@/components/ui/spotlight-card";
 import { FiCheck, FiAlertCircle, FiFileText } from "react-icons/fi";
 import Image from "next/image";
 import logger from "@/lib/logger";
@@ -325,15 +325,9 @@ export default function ExecutiveApplicationPage() {
             lede="Apply to join the FinTech Calgary executive team! Please fill out all required fields. We look forward to learning more about you."
           />
 
-          <div className="flex items-center justify-center">
-            <div className="mx-auto w-full max-w-4xl py-16">
-              <GlowCard
-                customSize
-                glowColor="purple"
-                className="w-full !gap-0 !p-6 sm:!p-8"
-              >
+          <div className="mx-auto w-full max-w-4xl">
               {!applicationsOpen ? (
-                <div className="relative z-10 text-center py-8 animate-fadeIn">
+                <div className="text-center py-8 animate-fadeIn">
                   <FiAlertCircle className="mx-auto mb-4 h-8 w-8 text-white/40" />
                   <h2 className="mb-2 text-2xl">
                     Applications Currently Closed
@@ -344,7 +338,7 @@ export default function ExecutiveApplicationPage() {
                   </p>
                 </div>
               ) : status === "success" ? (
-                <div className="relative z-10 text-center py-8 animate-fadeIn">
+                <div className="text-center py-8 animate-fadeIn">
                   <IconGlyph icon={FiCheck} iconClassName="h-8 w-8" className="mx-auto mb-4" />
                   <h2 className="mb-2 text-2xl">
                     Thank you for your application!
@@ -356,7 +350,7 @@ export default function ExecutiveApplicationPage() {
                 </div>
               ) : (
                 <>
-                  <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
+                  <form onSubmit={handleSubmit} className="space-y-6">
                     <h2 className={`${titleAccent} text-xl`.trim()}>
                       Role Information
                     </h2>
@@ -406,7 +400,7 @@ export default function ExecutiveApplicationPage() {
                             (role) => role.title === form.role,
                           );
                           return selectedRole ? (
-                            <div className="bg-gray-800/30 rounded-lg p-4 border border-gray-700/30">
+                            <div className="pt-4 border-t border-white/10">
                               <h4 className="mb-3 font-medium text-white">
                                 {selectedRole.title} - Responsibilities
                               </h4>
@@ -757,17 +751,18 @@ export default function ExecutiveApplicationPage() {
                         </>
                       )}
 
-                    <button
+                    <LiquidGlassButton
                       type="submit"
+                      size="lg"
+                      className="w-full"
                       disabled={submitting}
-                      className={`${BTN_MARKETING_PRIMARY_CLASS} w-full disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0`.trim()}
                     >
                       {submitting ? "Submitting..." : "Submit Application"}
-                    </button>
+                    </LiquidGlassButton>
                   </form>
 
                   {status === "error" && (
-                    <div className={`${ALERT_ERROR_CLASS} relative z-10 mx-auto mt-6 flex max-w-4xl items-start`.trim()}>
+                    <div className={`${ALERT_ERROR_CLASS} mx-auto mt-6 flex max-w-4xl items-start`.trim()}>
                       <FiAlertCircle className="text-red-400 mt-0.5 mr-3 flex-shrink-0" />
                       <div>
                         <h3 className="mb-2 font-semibold text-red-400">
@@ -808,8 +803,6 @@ export default function ExecutiveApplicationPage() {
                   )}
                 </>
               )}
-              </GlowCard>
-            </div>
           </div>
       </PublicPageFrame>
     </PublicPageShell>

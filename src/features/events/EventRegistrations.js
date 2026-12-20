@@ -1,5 +1,5 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { CalendarGlyph } from "@/lib/chromaticIcons";
 import { useState, useEffect } from "react";
@@ -161,7 +161,7 @@ export default function EventRegistrations({ eventId }) {
           </Button>
         </div>
 
-        <div className={`${ADMIN_PANEL_CLASS} mb-8 p-8 shadow-xl`.trim()}>
+        <LiquidGlassCard className="mb-8 p-8">
           <AdminPageTitle className="mb-4" sizeClass="text-3xl sm:text-4xl">
             {event?.title}
           </AdminPageTitle>
@@ -171,10 +171,10 @@ export default function EventRegistrations({ eventId }) {
               {formatEventDate(event?.date)}
             </span>
           </p>
-        </div>
+        </LiquidGlassCard>
 
         {/* Registrations Section */}
-        <div className={`${ADMIN_PANEL_CLASS} overflow-hidden shadow-xl`.trim()}>
+        <LiquidGlassCard className="overflow-hidden p-0">
           <div className="border-b border-gray-800/50 p-8">
             <h2 className="flex items-center gap-3 text-2xl">
               <IconGlyph tile icon={FiUser} iconClassName="h-5 w-5" />
@@ -322,7 +322,7 @@ export default function EventRegistrations({ eventId }) {
               </div>
             )}
           </div>
-        </div>
+        </LiquidGlassCard>
       </div>
       <Modal
         isOpen={showDeleteModal}

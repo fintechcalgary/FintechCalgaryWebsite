@@ -1,7 +1,6 @@
 "use client";
 import {
   BTN_GRADIENT_PRIMARY_CLASS,
-  GLASS_CARD_CLASS,
   MODAL_ASIDE_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
@@ -9,6 +8,7 @@ import {
   TOPIC_CHIP_CLASS,
 } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useRef, useMemo } from "react";
 import { motion } from "framer-motion";
@@ -298,8 +298,8 @@ function DigestArticleRow({ article, rank }) {
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.25, delay: Math.min(rank * 0.04, 0.4) }}
-      className={`${GLASS_CARD_CLASS} group flex min-w-0 items-start gap-2.5 !rounded-xl p-3 sm:gap-3 sm:p-3.5 hover:border-primary/40`.trim()}
     >
+      <LiquidGlassCard className="group flex min-w-0 items-start gap-2.5 p-3 sm:gap-3 sm:p-3.5">
       <div
         className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border text-[11px] font-bold tabular-nums ${rankColor}`}
       >
@@ -350,6 +350,7 @@ function DigestArticleRow({ article, rank }) {
       >
         <FiExternalLink className="h-3.5 w-3.5" />
       </a>
+      </LiquidGlassCard>
     </motion.div>
   );
 }

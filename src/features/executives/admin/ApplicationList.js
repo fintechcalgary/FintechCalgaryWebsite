@@ -1,9 +1,7 @@
 "use client";
-import { ADMIN_PANEL_CLASS } from "@/lib/uiTokens";
-
 import { useRouter } from "next/navigation";
 import { FiChevronRight, FiTrash2 } from "react-icons/fi";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import StatusBadge from "@/components/ui/StatusBadge";
 import IconButton from "@/components/ui/IconButton";
 
@@ -27,7 +25,7 @@ export default function ApplicationList({
 
   return (
     <>
-      <div className={`${ADMIN_PANEL_CLASS} overflow-hidden`.trim()}>
+      <LiquidGlassCard className="overflow-hidden p-0">
         {error ? (
           <div className="p-6 text-center sm:p-8">
             <p className="text-sm text-red-400 sm:text-base">{error}</p>
@@ -167,12 +165,7 @@ export default function ApplicationList({
                     }}
                     className="cursor-pointer"
                   >
-                    <GlowCard
-                      customSize
-                      glowColor="purple"
-                      className="w-full !gap-0 !p-4"
-                    >
-                      <div className="relative z-10">
+                    <LiquidGlassCard className="w-full !p-4">
                         <div className="mb-3 flex items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <h3 className="mb-1 truncate text-base text-primary">
@@ -234,15 +227,14 @@ export default function ApplicationList({
                             <FiChevronRight className="h-4 w-4" />
                           </span>
                         </div>
-                      </div>
-                    </GlowCard>
+                    </LiquidGlassCard>
                   </div>
                 ))}
               </div>
             </div>
           </>
         )}
-      </div>
+      </LiquidGlassCard>
 
       <p className="text-muted mt-6 text-center sm:text-left">
         Total Applications: {applications.length}

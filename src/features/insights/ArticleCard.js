@@ -11,8 +11,7 @@ import {
   FiZap,
 } from "react-icons/fi";
 import { motion } from "framer-motion";
-import { PUBLIC_GLOW_CARD } from "@/components/layout/PublicPageFrame";
-import { GlowCard } from "@/components/ui/spotlight-card";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { formatDateShort } from "@/lib/dates";
 import { extractReadableSource } from "@/lib/article-display";
 import { ARTICLE_SENTIMENT } from "@/lib/articleSentiment";
@@ -200,15 +199,13 @@ export default function ArticleCard({ article, viewMode = "grid" }) {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.3 }}
     >
-      <GlowCard
-        customSize
-        glowColor="purple"
-        className={`group ${PUBLIC_GLOW_CARD} !p-0 ${
+      <LiquidGlassCard
+        className={`group w-full !p-0 ${
           isListView ? "flex flex-row" : ""
         }`}
       >
         <div
-          className={`relative z-10 ${isListView ? "flex-1 flex flex-row gap-4 min-h-[198px]" : "min-h-[252px]"} p-5`}
+          className={`${isListView ? "flex-1 flex flex-row gap-4 min-h-[198px]" : "min-h-[252px]"} p-5`}
         >
           {isListView && article.imageUrl && (
             <div className="w-32 h-32 flex-shrink-0 rounded-lg overflow-hidden">
@@ -371,7 +368,7 @@ export default function ArticleCard({ article, viewMode = "grid" }) {
             </div>
           </div>
         </div>
-      </GlowCard>
+      </LiquidGlassCard>
     </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
-import { ADMIN_PANEL_CLASS, ALERT_ERROR_CLASS, BTN_CHIP_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useState } from "react";
 import {
@@ -152,10 +153,7 @@ export default function MarketingSubmissionsPage() {
               const StatusIcon =
                 MARKETING_STATUS_ICONS[item.status] || FiClock;
               return (
-                <div
-                  key={item._id}
-                  className={`${ADMIN_PANEL_CLASS} p-6`.trim()}
-                >
+                <LiquidGlassCard key={item._id} className="w-full !p-6">
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                     <div>
                       <h3 className="text-lg font-semibold text-white">
@@ -199,7 +197,7 @@ export default function MarketingSubmissionsPage() {
                       Partner Proof
                     </a>
                   </div>
-                </div>
+                </LiquidGlassCard>
               );
             })}
           </div>

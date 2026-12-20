@@ -1,7 +1,6 @@
 "use client";
 import { linkAccent } from "@/lib/uiClassNames";
 import {
-  ADMIN_PANEL_CLASS,
   BTN_GRADIENT_PRIMARY_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
@@ -50,6 +49,7 @@ import {
   REGISTRATION_CLOSED_MESSAGE,
 } from "@/lib/eventRegistration";
 import EmptyState from "@/components/ui/EmptyState";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import StatusBadge from "@/components/ui/StatusBadge";
 import CustomQuestionsEditor from "@/features/events/CustomQuestionsEditor";
 import {
@@ -642,9 +642,9 @@ export default function Events({ mode }) {
           const isUpcoming = normalizeDate(event.date) >= today;
 
           return (
-          <div
+          <LiquidGlassCard
             key={event._id}
-            className={`${ADMIN_PANEL_CLASS} overflow-hidden`.trim()}
+            className="overflow-hidden p-0"
           >
             <div className="aspect-video w-full relative group">
               {event.images?.length > 0 ? (
@@ -772,7 +772,7 @@ export default function Events({ mode }) {
                 )}
               </div>
             </div>
-          </div>
+          </LiquidGlassCard>
           );
         })}
       </div>

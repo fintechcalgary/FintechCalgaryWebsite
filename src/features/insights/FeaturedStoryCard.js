@@ -1,5 +1,6 @@
 "use client";
-import { BTN_READ_MORE_SUBTLE_CLASS, GLASS_CARD_CLASS } from "@/lib/uiTokens";
+import { BTN_READ_MORE_SUBTLE_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -46,8 +47,8 @@ export default function FeaturedStoryCard({
         </motion.button>
       )}
 
-      <div
-        className={`${GLASS_CARD_CLASS} relative overflow-hidden !rounded-xl p-0 ${isHovered ? "!border-primary/50" : ""}`.trim()}
+      <LiquidGlassCard
+        className={`relative overflow-hidden p-0 ${isHovered ? "ring-1 ring-primary/40" : ""}`.trim()}
       >
         <div
           className={`flex gap-4 p-3.5 sm:p-4 ${
@@ -117,7 +118,7 @@ export default function FeaturedStoryCard({
             </div>
           </div>
         </div>
-      </div>
+      </LiquidGlassCard>
     </div>
   );
 }
