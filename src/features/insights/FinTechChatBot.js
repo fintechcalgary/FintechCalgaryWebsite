@@ -651,11 +651,7 @@ export default function FinTechChatBot({ articles = [] }) {
                         onChange={handleInputChange}
                         onKeyDown={handleKeyDown}
                         placeholder="Ask me anything about FinTech..."
-                        className="w-full bg-gray-900/60 border border-gray-700/50 rounded-xl px-4 py-3 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 resize-none max-h-32 transition-all duration-200 backdrop-blur-sm"
-                        style={{
-                          boxShadow:
-                            "inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05)",
-                        }}
+                        className="form-input text-sm resize-none max-h-32"
                         rows={1}
                         disabled={isLoading || !canSend}
                         maxLength={MAX_MESSAGE_LENGTH}

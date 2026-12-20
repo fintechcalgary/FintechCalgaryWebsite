@@ -268,7 +268,7 @@ export default function ArticlesPage() {
                     setSortBy(e.target.value);
                     if (scope === "all") setArchivePage(1);
                   }}
-                  className="form-input min-w-[280px] border-white/10 bg-white/[0.06] hover:border-primary/35"
+                  className="form-input min-w-[280px]"
                 >
                   <option value="date_desc">Newest to Oldest</option>
                   <option value="date_asc">Oldest to Newest</option>

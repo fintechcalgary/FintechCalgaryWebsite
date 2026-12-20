@@ -178,10 +178,10 @@ export const paginationZoneEnd =
 export const paginationLabel = "whitespace-nowrap text-sm text-white/45";
 
 export const paginationPageInput =
-  "!m-0 !h-9 !w-11 !min-w-0 !max-w-[2.75rem] shrink-0 !rounded-lg !border !border-white/10 !bg-white/[0.04] !px-1 !py-0 text-center text-sm font-semibold tabular-nums text-white !shadow-none transition-all duration-200 focus:!border-primary/45 focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "h-9 w-11 min-w-0 max-w-[2.75rem] shrink-0 rounded-lg px-1 py-0 text-center text-sm font-semibold tabular-nums";
 
 export const paginationSizeSelect =
-  "!m-0 !h-9 !w-[3.25rem] !max-w-[3.25rem] shrink-0 cursor-pointer !rounded-lg !border !border-white/10 !bg-white/[0.04] !px-1.5 !py-0 !pr-6 text-center text-sm font-semibold tabular-nums text-white !shadow-none transition-all duration-200 focus:!border-primary/45 focus:outline-none focus:ring-2 focus:ring-primary/20 bg-[length:1em_1em] bg-[position:right_0.35rem_center]";
+  "h-9 w-[3.25rem] max-w-[3.25rem] shrink-0 cursor-pointer rounded-lg pl-1.5 pr-6 py-0 text-center text-sm font-semibold tabular-nums [--arrow-size:1em] [--arrow-offset:0.35rem]";
 
 export const paginationBtn =
   "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/45 transition-all duration-200 hover:bg-white/[0.07] hover:text-white active:scale-95 disabled:pointer-events-none disabled:opacity-25";

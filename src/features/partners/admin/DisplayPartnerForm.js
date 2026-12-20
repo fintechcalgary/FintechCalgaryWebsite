@@ -30,7 +30,7 @@ export default function DisplayPartnerForm({
             onChange={(e) =>
               setFormData((prev) => ({ ...prev, name: e.target.value }))
             }
-            className="w-full px-3 py-2 rounded-lg bg-gray-900/50 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+            className="form-input px-3 py-2"
             placeholder="Partner name"
             required
           />
@@ -60,7 +60,7 @@ export default function DisplayPartnerForm({
                   color: normalizeHexColor(e.target.value),
                 }))
               }
-              className="w-full min-w-[11rem] sm:min-w-[14rem] max-w-xs px-3 py-2 rounded-lg bg-gray-900/50 border border-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder-gray-500 text-sm sm:text-base"
+              className="form-input min-w-[11rem] sm:min-w-[14rem] max-w-xs px-3 py-2 text-sm sm:text-base"
               placeholder="Hexcode"
               aria-label="Accent color hex code"
             />
@@ -75,7 +75,7 @@ export default function DisplayPartnerForm({
           onChange={(e) =>
             setFormData((prev) => ({ ...prev, website: e.target.value }))
           }
-          className="w-full px-3 py-2 rounded-lg bg-gray-900/50 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+          className="form-input px-3 py-2"
           placeholder="https://..."
         />
       </div>
@@ -87,7 +87,7 @@ export default function DisplayPartnerForm({
             setFormData((prev) => ({ ...prev, description: e.target.value }))
           }
           rows={4}
-          className="w-full px-3 py-2 rounded-lg bg-gray-900/50 border border-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary"
+          className="form-input px-3 py-2"
           placeholder="Short description of the partner"
         />
       </div>

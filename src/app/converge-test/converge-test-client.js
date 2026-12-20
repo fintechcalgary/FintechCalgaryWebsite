@@ -82,7 +82,7 @@ export default function ConvergeTestClient() {
                   }
                   required
                   autoComplete={name === "email" ? "email" : name}
-                  className="w-full rounded-lg border border-gray-700 bg-gray-900/50 px-4 py-2 text-white placeholder-gray-400 focus:border-primary/50 focus:outline-none"
+                  className="form-input py-2"
                 />
               </div>
             ))}
