@@ -1,87 +1,59 @@
-/* Default field chrome for native inputs (modals/dashboard use .fc-form-input instead). */
+:root {
+  /* Temper the reflections behind text, including on fields inside glass cards. */
+  --field-opacity: 0.6;
+  --field-background:
+    linear-gradient(rgb(14 10 29 / 0.32) 0 0),
+    var(--glass-reflections) rgb(22 16 44 / var(--field-opacity));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --field-opacity: 1;
+  }
+}
+
 @layer base {
-  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+  /* Native registration fields and both form-input aliases share one surface.
+     Keep specificity low so compact fields can override dimensions. */
+  input:where(:not([type]), [type="text"], [type="email"], [type="password"],
+    [type="search"], [type="number"], [type="tel"], [type="url"], [type="date"],
+    [type="datetime-local"], [type="time"], [type="month"], [type="week"]),
   textarea,
   select {
-    @apply w-full rounded-lg border border-gray-700/50 bg-gray-900/50 px-4 py-3 text-white shadow-sm shadow-black/10 backdrop-blur-sm ring-0 placeholder:text-gray-400 transition-[border-color] duration-200 focus:border-primary focus:bg-gray-900/50 focus:outline-none focus:ring-2 focus:ring-primary/25;
+    @apply w-full rounded-xl border border-transparent px-4 py-3 text-white placeholder:text-violet-100/70 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+    @apply focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-violet-200;
+    background: var(--field-background);
+    box-shadow: var(--glass-bevel), 0 2px 8px -3px rgb(0 0 0 / 0.24);
     color-scheme: dark;
     -webkit-tap-highlight-color: transparent;
-    -webkit-appearance: none;
-    -moz-appearance: none;
     appearance: none;
   }
 
-  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill,
-  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill:hover,
-  input:not([type="file"]):not([type="checkbox"]):not([type="radio"]):-webkit-autofill:focus,
-  textarea:-webkit-autofill,
-  textarea:-webkit-autofill:hover,
-  textarea:-webkit-autofill:focus,
-  select:-webkit-autofill,
-  select:-webkit-autofill:hover,
-  select:-webkit-autofill:focus {
+  :is(input, textarea, select):-webkit-autofill {
     -webkit-text-fill-color: #fff;
     caret-color: #fff;
-    box-shadow: 0 0 0 1000px rgb(17 24 39 / 0.5) inset;
-    transition: background-color 99999s ease-out 0s;
-  }
-
-  input[type="date"] {
-    @apply text-gray-300;
+    box-shadow: var(--glass-bevel), inset 0 0 0 1000px rgb(35 28 60);
   }
 
   input[type="date"]::-webkit-calendar-picker-indicator {
-    @apply cursor-pointer opacity-50 invert filter transition-opacity hover:opacity-75;
-  }
-
-  input[type="text"],
-  input[type="email"],
-  input[type="password"],
-  input[type="search"],
-  input[type="number"],
-  input[type="tel"],
-  input[type="url"],
-  textarea {
-    -webkit-appearance: none;
+    @apply cursor-pointer opacity-75 transition-opacity hover:opacity-100;
   }
 
   select {
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 0.75rem center;
-    background-size: 1.5em 1.5em;
+    background:
+      url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ddd6fe' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e")
+        right var(--arrow-offset, 0.75rem) center / var(--arrow-size, 1.5em) no-repeat,
+      var(--field-background);
     padding-right: 2.5rem;
   }
 
-  select::-ms-expand {
-    display: none;
+  select option {
+    background-color: rgb(22 16 44);
+    color: white;
   }
 }
 
 @layer components {
-  /* Canonical form control for admin/modals (overrides base input styles) */
-  .form-input,
-  .fc-form-input {
-    @apply w-full rounded-xl border border-gray-700/50 bg-gray-800/50 px-4 py-3 text-white ring-0 placeholder-gray-400 shadow-none transition-[border-color] duration-200 hover:border-gray-600/50 focus:border-primary/50 focus:bg-gray-800/50 focus:outline-none focus:ring-2 focus:ring-primary/20;
-    color-scheme: dark;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .form-input:-webkit-autofill,
-  .form-input:-webkit-autofill:hover,
-  .form-input:-webkit-autofill:focus,
-  .fc-form-input:-webkit-autofill,
-  .fc-form-input:-webkit-autofill:hover,
-  .fc-form-input:-webkit-autofill:focus {
-    -webkit-text-fill-color: #fff;
-    caret-color: #fff;
-    box-shadow: 0 0 0 1000px rgb(31 41 55 / 0.5) inset;
-    transition: background-color 99999s ease-out 0s;
-  }
-
   .form-input-auto,
   .fc-form-input-auto,
   select.form-input-auto,

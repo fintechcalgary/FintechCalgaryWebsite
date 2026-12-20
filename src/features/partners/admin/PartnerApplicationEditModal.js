@@ -49,7 +49,7 @@ export default function PartnerApplicationEditModal({
                     approvalStatus: e.target.value,
                   })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-gray-800/50 border border-gray-700/50 text-white"
+                className="form-input"
               >
                 {PARTNER_APPLICATION_STATUS_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
