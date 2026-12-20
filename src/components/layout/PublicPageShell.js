@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import PublicNavbar from "@/components/layout/PublicNavbar";
 import Footer from "@/components/layout/Footer";
+import { PageArtwork } from "@/components/backgrounds/Artwork";
 
 /**
  * Shared public-page chrome: navbar + main + footer.
@@ -25,7 +26,10 @@ export default function PublicPageShell({
   return (
     <main className={`${mainClassName} ${className}`.trim()}>
       {showNavbar ? <PublicNavbar /> : null}
-      {children}
+      <div className="relative flex flex-grow flex-col">
+        <PageArtwork />
+        {children}
+      </div>
       {showFooter ? <Footer /> : null}
     </main>
   );

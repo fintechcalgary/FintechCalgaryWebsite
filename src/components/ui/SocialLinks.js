@@ -16,7 +16,13 @@ const ICONS = {
  */
 export default function SocialLinks({ className = "", compact = false }) {
   return (
-    <div className={`${compact ? "flex gap-2" : "space-y-3"} ${className}`.trim()}>
+    <div
+      className={
+        compact
+          ? `flex gap-2 ${className}`.trim()
+          : className || "space-y-3"
+      }
+    >
       {SOCIAL_LINKS.map(({ label, href }) => {
         const Icon = ICONS[label];
         if (compact && Icon) {

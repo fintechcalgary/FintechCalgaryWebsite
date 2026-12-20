@@ -87,9 +87,6 @@ export default function Partners() {
 
   return (
     <LandingSection id="partners">
-      <div className="absolute right-0 top-0 h-[500px] w-[500px] translate-x-1/2 rounded-full bg-purple-500/30 opacity-20 blur-[128px]" />
-      <div className="absolute bottom-0 left-0 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-primary/30 opacity-20 blur-[96px]" />
-
       <LandingContainer wide>
         <LandingSectionHeader href="/partners">Our Partners</LandingSectionHeader>
 

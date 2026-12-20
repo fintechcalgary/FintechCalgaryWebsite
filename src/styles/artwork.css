@@ -1,0 +1,167 @@
+/* Static paint only. The negative layer stays inside .site-content's stacking
+   context. No new backdrop captures, image fetches or moving elements. */
+.page-art,
+.scene-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.page-art {
+  display: grid;
+  grid-auto-rows: 1fr;
+}
+
+.page-art > .scene-art {
+  position: relative;
+}
+
+.scene-art {
+  background-image: var(--art-detail, none), var(--art-shape, none), var(--art-light, none);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% min(100%, 70rem), 100% min(100%, 75rem), 100% 100%;
+}
+
+/* Light fields end in transparent pixels before the next section begins. */
+.scene-art[data-light="iris"] {
+  --art-light:
+    radial-gradient(ellipse 39% 35% at 79% 39%, #a16aff63, #6021d82b 55%, transparent),
+    radial-gradient(ellipse 36% 27% at 4% 25%, #5234e63d, transparent),
+    radial-gradient(ellipse 67% 22% at 45% 77%, #15093577, transparent);
+}
+
+.scene-art[data-light="dawn"] {
+  --art-light:
+    radial-gradient(ellipse 56% 37% at 47% 40%, #7c3aed52, transparent),
+    radial-gradient(ellipse 28% 44% at 98% 52%, #d946ef30, transparent);
+}
+
+.scene-art[data-light="bloom"] {
+  --art-light:
+    radial-gradient(ellipse 31% 40% at 0% 42%, #975dff73, #6922f037 57%, transparent),
+    radial-gradient(ellipse 35% 31% at 95% 65%, #b63cef52, transparent),
+    radial-gradient(ellipse 46% 38% at 53% 48%, #0d072f99, transparent);
+}
+
+.scene-art[data-light="horizon"] {
+  --art-light:
+    radial-gradient(ellipse 38% 17% at 50% 29%, #c399ff4f, transparent),
+    radial-gradient(ellipse 66% 28% at 50% 31%, #753cff66, transparent),
+    radial-gradient(ellipse 70% 38% at 50% 60%, #090323ad, transparent);
+}
+
+.scene-art[data-light="pulse"] {
+  --art-light:
+    radial-gradient(ellipse 34% 39% at 96% 40%, #6440ff82, transparent),
+    radial-gradient(ellipse 31% 28% at 3% 68%, #d471ff4d, transparent),
+    radial-gradient(ellipse 54% 49% at 51% 50%, #10082d91, transparent);
+}
+
+.scene-art[data-light="twin"] {
+  --art-light:
+    radial-gradient(ellipse 37% 33% at 12% 52%, #714bff66, transparent),
+    radial-gradient(ellipse 37% 33% at 88% 52%, #b853fa61, transparent);
+}
+
+.scene-art[data-light="dusk"] {
+  --art-light:
+    radial-gradient(ellipse 60% 40% at 69% 60%, #a243ff5c, transparent),
+    radial-gradient(ellipse 47% 29% at 18% 70%, #544cff63, transparent),
+    radial-gradient(ellipse 80% 28% at 50% 72%, #0c0426c9, transparent);
+}
+
+/* 1440 × 640 artboard — stretch to section edges. %23 = # */
+.scene-art[data-shape="silk"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a'><stop stop-color='%23c4b5fd' stop-opacity='.66'/><stop offset='.25' stop-color='%238b5cf6' stop-opacity='.1'/><stop offset='.61' stop-color='%23a78bfa' stop-opacity='.37'/><stop offset='1' stop-color='%23ede9fe' stop-opacity='.67'/></linearGradient></defs>\
+    <path fill='url(%23a)' opacity='.28' d='M-10 410C448 648 991 205 1450 88V182C975 141 437 679 -10 410'/>\
+    <g fill='none' stroke='url(%23a)'><path d='M-10 410C448 648 991 205 1450 88'/>\
+    <path opacity='.65' d='M-10 424C456 638 960 202 1450 115M-10 440C475 611 989 171 1450 182'/>\
+    <path opacity='.38' d='M-10 386C400 695 1060 137 1450 72M-10 435C462 630 982 186 1450 146M-10 458C475 601 1027 145 1450 222'/></g></svg>");
+}
+
+.scene-art[data-shape="contours"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a'><stop stop-color='%23ede9fe' stop-opacity='.48'/><stop offset='.7' stop-color='%23b794ff' stop-opacity='.17'/><stop offset='1' stop-color='%238b5cf6' stop-opacity='0'/></linearGradient></defs>\
+    <g id='b' stroke='url(%23a)' fill='none'><path d='M-5 80C197 214 27 298 235 343S331 550 526 577M-5 98C173 212 10 305 218 354S328 556 509 588M-5 120C140 209 2 320 195 366S307 564 490 598'/>\
+    <path opacity='.65' d='M-5 53C232 211 60 276 259 328S350 540 555 560M-5 25C270 213 87 261 285 310S395 531 584 538M-5 152C100 226 -44 324 166 384S265 569 460 610M-5 195C60 231 -64 340 133 404S230 578 421 624'/></g>\
+    <use href='%23b' transform='translate(1440 640) scale(-1 -1)'/></svg>");
+}
+
+.scene-art[data-shape="eclipse"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a' x2='0' y2='1'><stop stop-color='%23ede9fe' stop-opacity='.95'/><stop offset='.12' stop-color='%23ba9aff' stop-opacity='.54'/><stop offset='1' stop-color='%238b5cf6' stop-opacity='0'/></linearGradient></defs>\
+    <g stroke='url(%23a)' fill='none'><path stroke-width='1.7' d='M-10 523C211 55 1229 55 1450 523'/>\
+    <path opacity='.32' d='M-10 488C215 45 1225 45 1450 488M-10 470C216 40 1224 40 1450 470'/>\
+    <path opacity='.18' stroke-dasharray='2 7' d='M-10 425C214 27 1226 27 1450 425'/></g>\
+    <path fill='url(%23a)' opacity='.22' d='M-10 523C211 55 1229 55 1450 523C1229 103 211 103 -10 523'/></svg>");
+}
+
+.scene-art[data-shape="signal"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a'><stop stop-color='%23bda2ff'/><stop offset='.4' stop-color='%238b5cf6' stop-opacity='.1'/><stop offset='.62' stop-color='%238b5cf6' stop-opacity='.1'/><stop offset='1' stop-color='%23e9d5ff'/></linearGradient></defs>\
+    <g fill='none' stroke='url(%23a)'><path stroke-width='1.5' opacity='.82' d='M-10 400Q48 400 97 316T220 241C455 278 311 558 751 410S1040 102 1250 276S1389 104 1450 120'/>\
+    <path opacity='.4' d='M-10 375C180 432 80 73 342 348S730 483 960 284S1305 506 1450 168M-10 435C230 305 170 102 394 321S790 402 1006 207S1336 492 1450 230'/>\
+    <path opacity='.2' d='M-10 355C180 440 85 44 350 360S720 468 975 289S1305 534 1450 194M-10 478C230 300 180 90 410 298S790 361 1015 183S1336 485 1450 266'/></g></svg>");
+}
+
+.scene-art[data-shape="links"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <g fill='none' stroke='%23c4b5fd'><path opacity='.4' d='M-30 422Q90 220 254 198T720 315T1186 442T1470 218M-30 218Q90 420 254 442T720 325T1186 198T1470 422'/>\
+    <path opacity='.24' stroke-dasharray='3 6' d='M-25 494Q202 16 720 306T1465 146M-25 146Q202 624 720 334T1465 494'/>\
+    <path opacity='.18' d='M-20 380C263 32 543 318 720 320S1170 581 1460 260M-20 260C263 608 543 322 720 320S1170 59 1460 380'/></g></svg>");
+}
+
+.scene-art[data-shape="ridge"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a' x2='0' y2='1'><stop stop-color='%23a78bfa' stop-opacity='.42'/><stop offset='1' stop-color='%237c3aed' stop-opacity='0'/></linearGradient></defs>\
+    <path fill='url(%23a)' d='M-5 313L94 222 175 308 257 276 370 361 617 422 841 387 978 404 1120 295 1178 307 1310 173 1390 239 1445 221V572H-5Z'/>\
+    <g fill='none' stroke='%23ddd6fe'><path opacity='.45' d='M-5 313L94 222 175 308 257 276 370 361 617 422 841 387 978 404 1120 295 1178 307 1310 173 1390 239 1445 221'/>\
+    <path opacity='.2' d='M-5 372L94 222 77 310 140 364 257 276 224 358 370 361M1178 307L1252 285 1310 173 1340 302 1390 239 1445 311M-5 410L140 364 224 358 418 469 970 462 1252 285 1340 302 1445 263'/>\
+    <path opacity='.14' d='M-5 479L154 414 287 426 498 510 1054 477 1298 367 1445 388'/></g></svg>");
+}
+
+.scene-art[data-shape="prism"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <defs><linearGradient id='a' x2='0' y2='1'><stop stop-color='%239479ff' stop-opacity='0'/><stop offset='.52' stop-color='%23b99aff' stop-opacity='.52'/><stop offset='1' stop-color='%238b5cf6' stop-opacity='0'/></linearGradient></defs>\
+    <g fill='url(%23a)' stroke='url(%23a)' transform='skewX(-36)'><rect x='238' y='40' width='130' height='540' fill-opacity='.24'/><rect x='383' y='105' width='47' height='460' fill-opacity='.13'/><rect x='1370' y='30' width='158' height='534' fill-opacity='.26'/><rect x='1539' y='94' width='75' height='510' fill-opacity='.19'/></g></svg>");
+}
+
+.scene-art[data-shape="echo"] {
+  --art-shape: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <g fill='none' stroke='%23c4b5fd' transform='rotate(-14 720 320)'><ellipse cx='720' cy='320' rx='736' ry='168' opacity='.42'/><ellipse cx='720' cy='320' rx='756' ry='191' opacity='.24'/><ellipse cx='720' cy='320' rx='778' ry='224' opacity='.16'/><ellipse cx='720' cy='320' rx='695' ry='146' opacity='.34' stroke-dasharray='2 7'/></g></svg>");
+}
+
+.scene-art[data-detail="matrix"] {
+  --art-detail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <pattern id='p' width='48' height='48' patternUnits='userSpaceOnUse'><path stroke='%23c4b5fd' opacity='.24' fill='none' d='M0 48V0H48'/></pattern>\
+    <path fill='url(%23p)' d='M0 96H144V144H240V384H192V432H96V480H0ZM1440 544H1296V496H1200V256H1248V208H1344V160H1440Z'/></svg>");
+}
+
+.scene-art[data-detail="dust"] {
+  --art-detail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <pattern id='p' width='20' height='20' patternUnits='userSpaceOnUse'><circle cx='10' cy='10' r='1.35' fill='%23ddd6fe'/></pattern>\
+    <g fill='url(%23p)'><path opacity='.43' d='M0 180H120V320H0ZM1440 460H1320V320H1440Z'/><path opacity='.22' d='M0 320H120V400H0ZM120 180H180V320H120ZM1440 320H1320V240H1440ZM1320 460H1260V320H1320Z'/><path opacity='.12' d='M0 400H120V480H0ZM180 180H260V320H180ZM1440 240H1320V160H1440ZM1260 460H1180V320H1260Z'/></g></svg>");
+}
+
+.scene-art[data-detail="crosses"] {
+  --art-detail: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 640' preserveAspectRatio='none'>\
+    <g fill='none' stroke='%23ddd6fe' opacity='.58'><defs><path id='p' d='M-6 0H6M0 -6V6'/></defs><use href='%23p' x='82' y='120'/><use href='%23p' x='300' y='120'/><use href='%23p' x='82' y='520'/><use href='%23p' x='1358' y='120'/><use href='%23p' x='1358' y='520'/><use href='%23p' x='1140' y='520'/>\
+    <path stroke-dasharray='1 8' opacity='.65' d='M98 120H284M82 136V504M1358 136V504M1156 520H1342'/></g></svg>");
+}
+
+@media (max-width: 767px) {
+  .scene-art {
+    background-size: 100% min(100%, 35rem), 100% min(100%, 36rem), 100% 100%;
+  }
+
+  .scene-art[data-section="hero"] {
+    background-position: center 65%, center 75%, center;
+  }
+}
+
+@media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  .scene-art { display: none; }
+}

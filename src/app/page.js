@@ -14,6 +14,7 @@ import ExecutiveApplicationBanner from "@/features/executives/ExecutiveApplicati
 import FintechCardScene from "@/features/landing/FintechCardScene";
 import { useSettings } from "@/contexts/SettingsContext";
 import PublicPageShell from "@/components/layout/PublicPageShell";
+import { LandingArtwork } from "@/components/backgrounds/Artwork";
 import { normalizeDate, startOfToday } from "@/lib/dates";
 
 export default function Home() {
@@ -59,6 +60,7 @@ export default function Home() {
       mainClassName="flex flex-col min-h-screen overflow-hidden relative"
     >
       <div className="relative flex-grow">
+        <LandingArtwork section="hero" />
         <section className="relative mx-auto grid min-h-[100svh] w-full max-w-[1320px] content-center items-center gap-y-7 px-4 pb-10 pt-24 sm:px-8 lg:grid-cols-[0.92fr_1.08fr] lg:gap-y-12 lg:px-12 lg:pb-16 lg:pt-32">
           <div className="relative z-10 text-center lg:text-left">
             <PageHeading

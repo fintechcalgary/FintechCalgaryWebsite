@@ -1,4 +1,5 @@
 import SectionHeading from "@/components/ui/SectionHeading";
+import { LandingArtwork } from "@/components/backgrounds/Artwork";
 
 export const LANDING_SECTION_CLASS = "relative overflow-x-clip py-24";
 
@@ -17,6 +18,7 @@ export function LandingSection({ id, children, className = "" }) {
       id={id}
       className={`${LANDING_SECTION_CLASS} ${className}`.trim()}
     >
+      <LandingArtwork section={id} />
       {children}
     </section>
   );

@@ -34,15 +34,6 @@ const ServiceCard = ({ title, description }) => {
 export default function AboutUs() {
   return (
     <LandingSection id="about">
-      <div
-        className="absolute right-1/4 top-1/4 h-32 w-32 animate-pulse rounded-full bg-primary/10 blur-2xl"
-        style={{ animationDelay: "0.5s" }}
-      />
-      <div
-        className="absolute bottom-1/4 left-1/4 h-24 w-24 animate-pulse rounded-full bg-purple-500/10 blur-xl"
-        style={{ animationDelay: "1.5s" }}
-      />
-
       <LandingContainer>
         <LandingSectionHeader href="/about">About Us</LandingSectionHeader>
 

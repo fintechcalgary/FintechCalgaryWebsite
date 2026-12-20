@@ -1,6 +1,5 @@
 "use client";
 import { ALERT_ERROR_CLASS, ALERT_SUCCESS_CLASS } from "@/lib/uiTokens";
-import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { useState } from "react";
@@ -73,70 +72,60 @@ export default function ContactPage() {
           lede="Have questions? We'd love to hear from you."
         />
 
-        <div className="mb-16 grid items-stretch gap-8 lg:grid-cols-2">
-          <div className="flex h-full flex-col gap-8">
-            <div className="animate-slideInLeft">
-              <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
-                <div className="flex items-start gap-4">
-                  <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
-                  <div>
-                    <h3 className="mb-2 text-xl">Email</h3>
-                    <p className="mb-4">
-                      Questions, partnerships, or a note for the team.
-                    </p>
-                    <a
-                      href={SITE_CONTACT.mailto}
-                      className="link-underline inline-flex items-center gap-2"
-                    >
-                      {SITE_CONTACT.email}
-                      <FiArrowRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </div>
-              </LiquidGlassCard>
+        <div className="mx-auto mb-20 grid max-w-4xl gap-14 md:mb-24 md:gap-20 lg:grid-cols-2 lg:gap-x-20">
+          <div className="flex flex-col divide-y divide-white/10 animate-slideInLeft">
+            <div className="flex items-start gap-5 pb-12 md:pb-14">
+              <IconGlyph tile icon={FiMail} iconClassName="h-6 w-6" />
+              <div>
+                <h3 className="mb-3 text-xl">Email</h3>
+                <p className="mb-5">
+                  Questions, partnerships, or a note for the team.
+                </p>
+                <a
+                  href={SITE_CONTACT.mailto}
+                  className="link-underline inline-flex items-center gap-2"
+                >
+                  {SITE_CONTACT.email}
+                  <FiArrowRight className="h-4 w-4" />
+                </a>
+              </div>
             </div>
 
-            <div className="flex-1 animate-slideInLeft">
-              <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
-                <div className="flex items-start gap-4">
-                  <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
-                  <div>
-                    <h3 className="mb-2 text-xl">Find us</h3>
-                    <p className="mb-3">
-                      Based at the University of Calgary. We work with partners
-                      across campus and the city.
-                    </p>
-                    <p className="font-medium tracking-wide text-primary">
-                      {SITE_CONTACT.addressName}
-                    </p>
-                    <p className="text-muted">{SITE_CONTACT.addressLine}</p>
-                  </div>
-                </div>
-              </LiquidGlassCard>
+            <div className="flex items-start gap-5 pt-12 md:pt-14">
+              <IconGlyph tile icon={FiMapPin} iconClassName="h-6 w-6" />
+              <div>
+                <h3 className="mb-3 text-xl">Find us</h3>
+                <p className="mb-4">
+                  Based at the University of Calgary. We work with partners
+                  across campus and the city.
+                </p>
+                <p className="font-medium tracking-wide text-primary">
+                  {SITE_CONTACT.addressName}
+                </p>
+                <p className="mt-1 text-muted">{SITE_CONTACT.addressLine}</p>
+              </div>
             </div>
           </div>
 
-          <div className="h-full animate-slideInRight">
-            <LiquidGlassCard className="h-full w-full p-6 sm:p-8">
-              <div className="mb-6 flex items-start gap-4">
-                <IconGlyph tile icon={FiMessageSquare} iconClassName="h-6 w-6" />
-                <div>
-                  <h3 className="mb-2 text-xl">Social media</h3>
-                  <p>
-                    Event posts, club updates, and the occasional fintech
-                    note. Pick whichever you already use.
-                  </p>
-                </div>
+          <div className="animate-slideInRight border-t border-white/10 pt-12 md:border-t-0 md:pt-0 lg:pl-4">
+            <div className="mb-8 flex items-start gap-5">
+              <IconGlyph tile icon={FiMessageSquare} iconClassName="h-6 w-6" />
+              <div>
+                <h3 className="mb-3 text-xl">Social media</h3>
+                <p className="text-body-lg">
+                  Event posts, club updates, and the occasional fintech note.
+                  Pick whichever you already use.
+                </p>
               </div>
-              <SocialLinks />
-            </LiquidGlassCard>
+            </div>
+            <SocialLinks className="space-y-4" />
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 mb-16">
-          <div className="order-2 lg:order-1 animate-slideInUp">
-              <div className="mb-6">
-                <h2 className="mb-2 text-2xl">Send a message</h2>
+        <div className="mb-16 grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div className="order-2 animate-slideInUp lg:order-1">
+              <div className="mb-8">
+                <h2 className="mb-3 text-2xl">Send a message</h2>
                 <p>
                   Tell us who you are and what you need. We reply from{" "}
                   {SITE_CONTACT.email}.

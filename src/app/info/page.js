@@ -1,4 +1,5 @@
 "use client";
+import { PageArtwork } from "@/components/backgrounds/Artwork";
 import { body, titleAccent } from "@/lib/uiClassNames";
 import { BTN_SOFT_CHIP_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
@@ -92,18 +93,7 @@ export default function InfoPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-0 h-96 w-96 animate-pulse rounded-full bg-primary/10 blur-3xl" />
-        <div
-          className="absolute bottom-0 right-1/4 h-96 w-96 animate-pulse rounded-full bg-purple-500/10 blur-3xl"
-          style={{ animationDelay: "1s" }}
-        />
-        <div
-          className="absolute left-1/2 top-1/2 h-64 w-64 animate-pulse rounded-full bg-violet-500/5 blur-2xl"
-          style={{ animationDelay: "0.5s" }}
-        />
-      </div>
-
+      <PageArtwork />
       <Navbar />
       <main className="relative z-10 mx-auto max-w-6xl animate-fadeIn px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
         <AdminBackLink />

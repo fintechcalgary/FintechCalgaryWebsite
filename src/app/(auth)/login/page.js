@@ -9,6 +9,7 @@ import BackLink from "@/components/ui/BackLink";
 import { InlineSpinner } from "@/components/ui/Spinner";
 import { PageTitle } from "@/components/ui/SectionHeading";
 import { getPostLoginDestination } from "@/lib/permissions";
+import { PageArtwork } from "@/components/backgrounds/Artwork";
 
 export default function Login() {
   const { data: session, status } = useSession();
@@ -58,6 +59,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center p-4 sm:p-6 md:p-8">
+      <PageArtwork />
       <LiquidGlassCard className="w-full max-w-md space-y-6 p-6 sm:space-y-8 sm:p-8">
         <div className="flex justify-start">
           <BackLink href="/" label="Back to Home" spacing="tight" />
