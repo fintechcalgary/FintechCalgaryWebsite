@@ -69,6 +69,7 @@ export const DASHBOARD_ROUTE_PERMISSIONS = {
 export const API_ROUTE_PERMISSIONS = [
   { prefix: "/api/contracts", permission: PERMISSIONS.CONTRACTS },
   { prefix: "/api/events", permission: PERMISSIONS.EVENTS, publicGet: true },
+  { prefix: "/api/files/cloudinary-download", permission: PERMISSIONS.EVENTS },
   {
     prefix: "/api/partners",
     permission: PERMISSIONS.PARTNERS,

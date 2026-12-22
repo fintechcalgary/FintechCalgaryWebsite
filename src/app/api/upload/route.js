@@ -45,8 +45,6 @@ export async function POST(req) {
     }
 
     const isImage = isImageUpload(file);
-    const isPdf =
-      file.type === "application/pdf" || getFileExtension(file) === "pdf";
 
     if (!isImage && folder === UPLOAD_FOLDERS.EVENT_APPLICATION_DOCUMENTS) {
       const { valid, error } = validateFile(file, {
@@ -64,7 +62,7 @@ export async function POST(req) {
     const buffer = Buffer.from(bytes);
 
     const uploadOptions = {
-      resource_type: isImage || isPdf ? "image" : "raw",
+      resource_type: isImage ? "image" : "raw",
     };
 
     if (isImage) {
@@ -73,7 +71,7 @@ export async function POST(req) {
         { quality: "auto:good" },
         { fetch_format: "auto" },
       ];
-    } else if (!isPdf) {
+    } else {
       const extension = getFileExtension(file);
       if (extension) {
         uploadOptions.format = extension;

@@ -82,11 +82,16 @@ describe("eventHelpers", () => {
       "https://res.cloudinary.com/demo/raw/upload/v123/eventApplicationDocuments/rules.pdf";
 
     expect(getApplicationDocumentUrls(cloudinaryPdf, "rules.pdf")).toEqual({
-      openUrl:
-        "https://res.cloudinary.com/demo/image/upload/v123/eventApplicationDocuments/rules.pdf",
+      openUrl: cloudinaryPdf,
       downloadUrl:
-        "https://res.cloudinary.com/demo/image/upload/fl_attachment:rules.pdf/v123/eventApplicationDocuments/rules.pdf",
+        "https://res.cloudinary.com/demo/raw/upload/fl_attachment:rules.pdf/v123/eventApplicationDocuments/rules.pdf",
     });
+
+    const legacyImagePdf =
+      "https://res.cloudinary.com/demo/image/upload/v123/eventRegistrationAttachments/resume.pdf";
+    expect(getApplicationDocumentUrls(legacyImagePdf, "resume.pdf").openUrl).toBe(
+      "https://res.cloudinary.com/demo/raw/upload/v123/eventRegistrationAttachments/resume.pdf",
+    );
 
     const docxUrl = "https://res.cloudinary.com/demo/raw/upload/v123/guide.docx";
     expect(getApplicationDocumentUrls(docxUrl, "guide.docx").openUrl).toBe(

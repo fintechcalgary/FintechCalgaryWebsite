@@ -27,6 +27,7 @@ import {
   formatCustomAnswerForDisplay,
   isFileCustomAnswer,
 } from "@/lib/eventCustomQuestions";
+import EventRegistrationFileLinks from "@/features/events/EventRegistrationFileLinks";
 
 export default function EventRegistrations({ eventId }) {
   const [event, setEvent] = useState(null);
@@ -272,14 +273,10 @@ export default function EventRegistrations({ eventId }) {
                                 {question.label}
                               </p>
                               {isFile ? (
-                                <a
-                                  href={answer.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="text-primary hover:underline"
-                                >
-                                  {answer.filename}
-                                </a>
+                                <EventRegistrationFileLinks
+                                  url={answer.url}
+                                  filename={answer.filename}
+                                />
                               ) : (
                                 <p className="whitespace-pre-wrap">
                                   {displayValue}

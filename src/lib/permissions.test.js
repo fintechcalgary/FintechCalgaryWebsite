@@ -298,6 +298,26 @@ describe("permissions", () => {
       ).toBe(false);
     });
 
+    it("requires events permission for Cloudinary staff downloads", () => {
+      expect(
+        canAccessApiRoute(
+          USER_ROLES.EVENTS,
+          "/api/files/cloudinary-download",
+          "GET",
+        ),
+      ).toBe(true);
+      expect(
+        canAccessApiRoute(
+          USER_ROLES.OUTREACH,
+          "/api/files/cloudinary-download",
+          "GET",
+        ),
+      ).toBe(false);
+      expect(
+        canAccessApiRoute(null, "/api/files/cloudinary-download", "GET"),
+      ).toBe(false);
+    });
+
     it("allows public GET on community posts and requires permission to mutate", () => {
       expect(canAccessApiRoute(null, "/api/community-posts", "GET")).toBe(true);
       expect(

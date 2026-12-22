@@ -56,10 +56,20 @@ function fileExtension(filename) {
   return filename?.toLowerCase().split(".").pop() || "";
 }
 
-function cloudinaryPdfUrl(url) {
-  return url.includes("res.cloudinary.com")
-    ? url.replace("/raw/upload/", "/image/upload/")
-    : url;
+function sanitizeCloudinaryAttachmentFilename(filename) {
+  const safe = (filename?.trim() || "document")
+    .replace(/[/\\:#?&=,]/g, "_")
+    .slice(0, 120);
+  return safe || "document";
+}
+
+/** Prefer raw delivery for PDFs on Cloudinary (image/upload PDFs often hit delivery ACL). */
+function cloudinaryPdfDeliveryUrl(url) {
+  if (!url?.includes("res.cloudinary.com")) return url;
+  if (url.includes("/image/upload/")) {
+    return url.replace("/image/upload/", "/raw/upload/");
+  }
+  return url;
 }
 
 /** Open vs download URLs for optional application documents. */
@@ -69,21 +79,21 @@ export function getApplicationDocumentUrls(url, filename) {
   }
 
   const ext = fileExtension(filename);
+  const deliveryUrl = ext === "pdf" ? cloudinaryPdfDeliveryUrl(url) : url;
+
   const openUrl =
     ext === "doc" || ext === "docx"
-      ? `${OFFICE_VIEWER_BASE}${encodeURIComponent(url)}`
-      : ext === "pdf"
-        ? cloudinaryPdfUrl(url)
-        : url;
+      ? `${OFFICE_VIEWER_BASE}${encodeURIComponent(deliveryUrl)}`
+      : deliveryUrl;
 
   if (!url.includes("res.cloudinary.com") || !url.includes("/upload/")) {
-    return { openUrl, downloadUrl: url };
+    return { openUrl, downloadUrl: deliveryUrl };
   }
 
-  const base = ext === "pdf" ? cloudinaryPdfUrl(url) : url;
-  const downloadUrl = base.replace(
+  const attachmentName = sanitizeCloudinaryAttachmentFilename(filename);
+  const downloadUrl = deliveryUrl.replace(
     "/upload/",
-    `/upload/fl_attachment:${filename?.trim() || "document"}/`,
+    `/upload/fl_attachment:${attachmentName}/`,
   );
 
   return { openUrl, downloadUrl };

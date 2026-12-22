@@ -31,6 +31,7 @@ const PROTECTED_API_PREFIXES = [
   "/api/users",
   "/api/upload",
   "/api/community-posts",
+  "/api/files",
 ];
 
 const PROTECTED_METHODS = ["POST", "PUT", "DELETE", "PATCH"];
@@ -155,6 +156,7 @@ export const config = {
     "/api/users/:path*",
     "/api/upload/:path*",
     "/api/community-posts/:path*",
+    "/api/files/:path*",
     "/dashboard/:path*",
   ],
 };
