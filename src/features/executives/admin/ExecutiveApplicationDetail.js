@@ -14,22 +14,23 @@ import {
 import { HiCalendar } from "react-icons/hi";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { formatDateTimeShort } from "@/lib/dates";
+import { insetCard } from "@/lib/uiClassNames";
 
-function InfoCard({ icon: Icon, title, children }) {
+function InfoSection({ icon: Icon, title, children }) {
   return (
-    <LiquidGlassCard className="p-5 sm:p-6">
-      <div className="mb-4 flex items-center gap-3">
+    <section className="space-y-3">
+      <h2 className="flex items-center gap-2 text-base font-semibold text-white">
         <IconGlyph icon={Icon} iconClassName="h-4 w-4" />
-        <h2 className="text-lg font-semibold text-white">{title}</h2>
-      </div>
+        {title}
+      </h2>
       {children}
-    </LiquidGlassCard>
+    </section>
   );
 }
 
 function FieldRow({ icon: Icon, label, children }) {
   return (
-    <div className="flex items-start gap-3 rounded-lg bg-gray-900/50 p-3">
+    <div className={`flex items-start gap-3 ${insetCard}`}>
       {Icon ? (
         <IconGlyph icon={Icon} iconClassName="h-4 w-4" className="mt-0.5" />
       ) : null}
@@ -43,15 +44,15 @@ function FieldRow({ icon: Icon, label, children }) {
 
 function AnswerBlock({ label, answer }) {
   return (
-    <LiquidGlassCard className="p-5 sm:p-6">
+    <div className={insetCard}>
       <h3 className="mb-3 flex items-start gap-2 font-semibold text-primary">
         <FiHelpCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <span className="min-w-0 break-words">{label}</span>
       </h3>
-      <p className="whitespace-pre-wrap break-words rounded-lg bg-gray-900/50 p-4">
+      <p className="whitespace-pre-wrap break-words text-white/90">
         {answer?.trim() ? answer : "No response provided"}
       </p>
-    </LiquidGlassCard>
+    </div>
   );
 }
 
@@ -74,7 +75,7 @@ export default function ExecutiveApplicationDetail({
   return (
     <div className="space-y-6">
       {/* Applicant header */}
-      <div className="rounded-2xl border border-primary/20 bg-gradient-to-r from-primary/10 to-purple-500/10 p-5 sm:p-6">
+      <LiquidGlassCard className="border-primary/20 p-5 sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary/20 text-2xl font-bold text-primary sm:h-16 sm:w-16">
@@ -101,10 +102,10 @@ export default function ExecutiveApplicationDetail({
             </div>
           </div>
         </div>
-      </div>
+      </LiquidGlassCard>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <InfoCard icon={FiMail} title="Contact Information">
+        <InfoSection icon={FiMail} title="Contact Information">
           <div className="space-y-3">
             <FieldRow icon={FiMail} label="Email">
               <a
@@ -120,9 +121,9 @@ export default function ExecutiveApplicationDetail({
               </FieldRow>
             ) : null}
           </div>
-        </InfoCard>
+        </InfoSection>
 
-        <InfoCard
+        <InfoSection
           icon={FiBookOpen}
           title="Academic Information"
         >
@@ -134,10 +135,10 @@ export default function ExecutiveApplicationDetail({
               Year {application.year}
             </FieldRow>
           </div>
-        </InfoCard>
+        </InfoSection>
       </div>
 
-      <InfoCard icon={FiLink} title="Links & Documents">
+      <InfoSection icon={FiLink} title="Links & Documents">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FieldRow icon={FiLink} label="LinkedIn">
             {application.linkedin ? (
@@ -169,7 +170,7 @@ export default function ExecutiveApplicationDetail({
             )}
           </FieldRow>
         </div>
-      </InfoCard>
+      </InfoSection>
 
       <div className="space-y-4">
         <h2 className="flex items-center gap-3 text-lg font-semibold text-white">

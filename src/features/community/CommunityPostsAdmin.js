@@ -137,18 +137,16 @@ export default function CommunityPostsAdmin() {
         </div>
       )}
 
-      {showForm ? (
-        <CommunityPostForm
-          key={formKey}
-          isOpen={showForm}
-          onClose={() => {
-            setShowForm(false);
-            setEditingPost(null);
-          }}
-          onSaved={handleSaved}
-          editingPost={editingPost}
-        />
-      ) : null}
+      <CommunityPostForm
+        key={formKey}
+        isOpen={showForm}
+        onClose={() => {
+          setShowForm(false);
+          setEditingPost(null);
+        }}
+        onSaved={handleSaved}
+        editingPost={editingPost}
+      />
 
       <ConfirmModal
         isOpen={deleteModal.isOpen}

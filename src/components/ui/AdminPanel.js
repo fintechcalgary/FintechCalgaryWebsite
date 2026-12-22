@@ -1,5 +1,12 @@
-import { adminPanel } from "@/lib/uiClassNames";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
-export default function AdminPanel({ as: Tag = "div", className = "", ...props }) {
-  return <Tag className={`${adminPanel} ${className}`.trim()} {...props} />;
+const PANEL_EXTRAS = "glass-surface border border-white/10";
+
+export default function AdminPanel({ className = "", ...props }) {
+  return (
+    <LiquidGlassCard
+      className={`${PANEL_EXTRAS} ${className}`.trim()}
+      {...props}
+    />
+  );
 }

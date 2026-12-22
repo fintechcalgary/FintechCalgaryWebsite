@@ -2,8 +2,7 @@
 import { BTN_READ_MORE_SUBTLE_CLASS } from "@/lib/uiTokens";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { memo, useState } from "react";
 import { FiArrowRight, FiSearch } from "react-icons/fi";
 import { useChatBot } from "@/contexts/ChatBotContext";
 import { formatDateShort } from "@/lib/dates";
@@ -12,7 +11,7 @@ import {
   truncateWords,
 } from "@/lib/article-display";
 
-export default function FeaturedStoryCard({
+function FeaturedStoryCard({
   article,
   featured = false,
   onReadMore,
@@ -34,17 +33,18 @@ export default function FeaturedStoryCard({
       onMouseLeave={() => setIsHovered(false)}
     >
       {openChatWithArticle && (
-        <motion.button
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: isHovered ? 1 : 0, scale: isHovered ? 1 : 0.8 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
+        <button
+          type="button"
           onClick={handleCheckoutToAI}
-          className="absolute bottom-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-primary/90 text-white transition-colors duration-200 hover:bg-primary"
+          className={`absolute bottom-3 right-3 z-20 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-primary/90 text-white transition-[opacity,transform,background-color] duration-200 hover:scale-105 hover:bg-primary active:scale-95 ${
+            isHovered
+              ? "pointer-events-auto opacity-100"
+              : "pointer-events-none opacity-0"
+          }`}
           title="Analyze with AI"
         >
           <FiSearch className="h-4 w-4" />
-        </motion.button>
+        </button>
       )}
 
       <LiquidGlassCard
@@ -88,11 +88,12 @@ export default function FeaturedStoryCard({
         </div>
 
         <div
-          className={`absolute inset-0 bg-gray-900/95 p-4 transition-opacity duration-150 ${
+          className={`absolute inset-0 glass p-4 transition-opacity duration-150 ${
             isHovered
               ? "pointer-events-auto opacity-100"
               : "pointer-events-none opacity-0"
           }`}
+          style={{ "--glass-opacity": 0.92 }}
         >
           <div className="flex h-full flex-col">
             <div className="min-h-0 flex-1 overflow-hidden">
@@ -122,3 +123,5 @@ export default function FeaturedStoryCard({
     </div>
   );
 }
+
+export default memo(FeaturedStoryCard);

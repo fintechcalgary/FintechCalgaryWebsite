@@ -1,3 +1,4 @@
+import LiquidGlassModalPanel from "@/components/ui/LiquidGlassModalPanel";
 import {
   modalAside,
   modalBody,
@@ -9,19 +10,29 @@ import {
   modalPanelBleed,
 } from "@/lib/uiClassNames";
 
-export function ModalPanel({ className = "", children, ...props }) {
+export function ModalPanel({ as, className = "", children, lens = true, ...props }) {
   return (
-    <div className={`${modalPanel} ${className}`.trim()} {...props}>
+    <LiquidGlassModalPanel
+      as={as}
+      lens={lens}
+      className={`relative ${modalPanel} ${className}`.trim()}
+      {...props}
+    >
       {children}
-    </div>
+    </LiquidGlassModalPanel>
   );
 }
 
-export function ModalBleedPanel({ className = "", children, ...props }) {
+export function ModalBleedPanel({ as, className = "", children, lens = true, ...props }) {
   return (
-    <div className={`${modalPanel} ${modalPanelBleed} ${className}`.trim()} {...props}>
+    <LiquidGlassModalPanel
+      as={as}
+      lens={lens}
+      className={`${modalPanel} ${modalPanelBleed} ${className}`.trim()}
+      {...props}
+    >
       {children}
-    </div>
+    </LiquidGlassModalPanel>
   );
 }
 

@@ -1,7 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 /** Full-width bar + count badge (Insights page sentiment section). */
 export function OverviewSentimentBar({ label, value, total, color }) {
   const percentage = total > 0 ? Math.round((value / total) * 100) : 0;
@@ -27,17 +25,15 @@ export function OverviewSentimentBar({ label, value, total, color }) {
         </div>
       </div>
       <div className="h-2.5 bg-gray-800/50 rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${percentage}%` }}
-          transition={{ duration: 1, delay: 0.7, ease: "easeOut" }}
-          className={`h-full ${
+        <div
+          className={`sentiment-bar-fill h-full ${
             color === "green"
               ? "bg-gradient-to-r from-green-500 to-emerald-500"
               : color === "red"
                 ? "bg-gradient-to-r from-red-500 to-rose-500"
                 : "bg-gradient-to-r from-gray-500 to-gray-400"
           } rounded-full shadow-sm`}
+          style={{ width: `${percentage}%` }}
         />
       </div>
     </div>
@@ -60,11 +56,9 @@ export function CompactSentimentBar({
         <p className="text-muted inline">{pct}%</p>
       </div>
       <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          animate={{ width: `${pct}%` }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className={`h-full rounded-full ${bgClass}`}
+        <div
+          className={`sentiment-bar-fill h-full rounded-full ${bgClass}`}
+          style={{ width: `${pct}%` }}
         />
       </div>
     </div>

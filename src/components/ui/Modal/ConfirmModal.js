@@ -4,9 +4,9 @@ import { FiAlertCircle, FiCheckCircle, FiInfo } from "react-icons/fi";
 import ModalRoot from "./ModalRoot";
 import ModalCloseButton from "./ModalCloseButton";
 import Button from "@/components/ui/Button";
-import { modalHeader, modalPanel } from "@/lib/uiClassNames";
+import { modalHeader } from "@/lib/uiClassNames";
 import IconGlyph from "@/components/ui/IconGlyph";
-import { ModalTitle } from "./ModalParts";
+import { ModalPanel, ModalTitle } from "./ModalParts";
 
 const TYPE_STYLES = {
   danger: {
@@ -48,8 +48,8 @@ export default function ConfirmModal({
 
   return (
     <ModalRoot isOpen={isOpen} onClose={onClose}>
-      <div
-        className={`${modalPanel} max-w-md border ${typeStyles.border}`.trim()}
+      <ModalPanel
+        className={`max-w-md border ${typeStyles.border}`.trim()}
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -93,7 +93,7 @@ export default function ConfirmModal({
             </Button>
           </div>
         </div>
-      </div>
+      </ModalPanel>
     </ModalRoot>
   );
 }

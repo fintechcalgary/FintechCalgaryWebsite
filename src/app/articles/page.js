@@ -1,16 +1,24 @@
 "use client";
-import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
 
 import { useState, useEffect, useCallback } from "react";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import ArticleCard from "@/features/insights/ArticleCard";
 import Pagination from "@/components/ui/Pagination";
+import Button from "@/components/ui/Button";
+import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import { FiCalendar, FiRefreshCw, FiGrid, FiList } from "react-icons/fi";
 import BackLink from "@/components/ui/BackLink";
 import { motion } from "framer-motion";
 import { LoadingState } from "@/components/ui/Spinner";
 import { PUBLIC_TITLE_SIZE } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
+import {
+  segmentButtonActive,
+  segmentButtonIdle,
+  segmentIconActive,
+  segmentIconIdle,
+  segmentTrack,
+} from "@/lib/uiClassNames";
 
 const ARCHIVE_PAGE_SIZES = [12, 24, 48];
 
@@ -209,25 +217,26 @@ export default function ArticlesPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mb-6 sticky top-24 z-40 rounded-2xl border border-primary/20 bg-gradient-to-br from-violet-950/55 via-gray-900/45 to-purple-950/40 p-5 shadow-lg shadow-primary/10 backdrop-blur-xl"
+            className="mb-6 sticky top-24 z-40"
           >
+            <LiquidGlassCard className="p-5">
             <div className="grid grid-cols-1 xl:grid-cols-[auto_auto_1fr_auto] gap-4 items-stretch xl:items-end">
               <div className="space-y-2">
                 <p className="text-muted text-[11px] font-semibold tracking-[0.14em]">
                   Scope
                 </p>
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-1">
+                <div className={segmentTrack}>
                   <button
                     type="button"
                     onClick={() => handleScopeChange("week")}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${scope === "week" ? "bg-gradient-to-r from-primary to-purple-500/80 text-white shadow-lg shadow-primary/20" : "text-gray-300 hover:bg-white/[0.06] hover:text-white"}`}
+                    className={scope === "week" ? segmentButtonActive : segmentButtonIdle}
                   >
                     This Week
                   </button>
                   <button
                     type="button"
                     onClick={() => handleScopeChange("all")}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${scope === "all" ? "bg-gradient-to-r from-primary to-purple-500/80 text-white shadow-lg shadow-primary/20" : "text-gray-300 hover:bg-white/[0.06] hover:text-white"}`}
+                    className={scope === "all" ? segmentButtonActive : segmentButtonIdle}
                   >
                     Full Archive
                   </button>
@@ -238,11 +247,11 @@ export default function ArticlesPage() {
                 <p className="text-muted text-[11px] font-semibold tracking-[0.14em]">
                   Layout
                 </p>
-                <div className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-1">
+                <div className={segmentTrack}>
                   <button
                     type="button"
                     onClick={() => setViewMode("grid")}
-                    className={`p-2.5 rounded-xl transition-all ${viewMode === "grid" ? "bg-primary text-white shadow-md shadow-primary/25" : "text-gray-400 hover:bg-white/[0.06] hover:text-white"}`}
+                    className={viewMode === "grid" ? segmentIconActive : segmentIconIdle}
                     aria-label="Grid view"
                   >
                     <FiGrid className="w-5 h-5" />
@@ -250,7 +259,7 @@ export default function ArticlesPage() {
                   <button
                     type="button"
                     onClick={() => setViewMode("list")}
-                    className={`p-2.5 rounded-xl transition-all ${viewMode === "list" ? "bg-primary text-white shadow-md shadow-primary/25" : "text-gray-400 hover:bg-white/[0.06] hover:text-white"}`}
+                    className={viewMode === "list" ? segmentIconActive : segmentIconIdle}
                     aria-label="List view"
                   >
                     <FiList className="w-5 h-5" />
@@ -276,19 +285,21 @@ export default function ArticlesPage() {
               </div>
 
               <div className="flex items-end justify-end">
-                <button
+                <Button
                   type="button"
+                  variant="primary"
                   onClick={() => void loadArticles()}
                   disabled={loading}
-                  className={`${BTN_GRADIENT_PRIMARY_CLASS} !px-4 !py-3 disabled:opacity-50`.trim()}
+                  className="!px-4 !py-3"
                   aria-label="Refresh articles"
                 >
                   <FiRefreshCw
                     className={`w-5 h-5 ${loading ? "animate-spin" : ""}`}
                   />
-                </button>
+                </Button>
               </div>
             </div>
+            </LiquidGlassCard>
           </motion.div>
 
           {!loading && (

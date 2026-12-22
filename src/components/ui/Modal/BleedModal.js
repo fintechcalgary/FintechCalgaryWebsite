@@ -1,10 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
-import ModalRoot from "./ModalRoot";
+import ModalRoot, { useModalShown } from "./ModalRoot";
 import ModalCloseButton from "./ModalCloseButton";
-import { useModalMotion } from "@/hooks/useModalMotion";
-import { modalHeader, modalPanel, modalPanelBleed } from "@/lib/uiClassNames";
+import { modalHeader, modalPanelTransition } from "@/lib/uiClassNames";
+import { ModalBleedPanel } from "./ModalParts";
 
 /**
  * Edge-inset modal for large public content (weekly digest, article detail).
@@ -20,33 +19,59 @@ export default function BleedModal({
   panelClassName = "",
   bodyClassName = "",
   bodyRef,
+  panelLens = true,
 }) {
-  const { bleedPanel } = useModalMotion();
-
   return (
     <ModalRoot isOpen={isOpen} onClose={onClose} layout="none">
-      <motion.div
-        key="bleed-panel"
-        initial={bleedPanel.initial}
-        animate={bleedPanel.animate}
-        exit={bleedPanel.exit}
-        transition={bleedPanel.transition}
-        role="dialog"
-        aria-modal="true"
-        aria-label={ariaLabel}
-        className={`${modalPanel} ${modalPanelBleed} ${panelClassName}`.trim()}
-        onClick={(e) => e.stopPropagation()}
+      <BleedPanelMotion
+        ariaLabel={ariaLabel}
+        panelClassName={panelClassName}
+        bodyClassName={bodyClassName}
+        bodyRef={bodyRef}
+        header={header}
+        footer={footer}
+        panelLens={panelLens}
       >
-        {header}
-        <div
-          ref={bodyRef}
-          className={`min-h-0 flex-1 overflow-y-auto overscroll-contain ${bodyClassName}`.trim()}
-        >
-          {children}
-        </div>
-        {footer}
-      </motion.div>
+        {children}
+      </BleedPanelMotion>
     </ModalRoot>
+  );
+}
+
+function BleedPanelMotion({
+  ariaLabel,
+  panelClassName,
+  bodyClassName,
+  bodyRef,
+  header,
+  footer,
+  children,
+  panelLens,
+}) {
+  const isShown = useModalShown();
+
+  return (
+    <ModalBleedPanel
+      lens={panelLens}
+      role="dialog"
+      aria-modal="true"
+      aria-label={ariaLabel}
+      className={`${panelClassName} ${modalPanelTransition} ${
+        isShown
+          ? "translate-y-0 scale-100 opacity-100"
+          : "translate-y-2.5 scale-[0.992] opacity-0"
+      }`.trim()}
+      onClick={(e) => e.stopPropagation()}
+    >
+      {header}
+      <div
+        ref={bodyRef}
+        className={`min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain ${bodyClassName}`.trim()}
+      >
+        {children}
+      </div>
+      {footer}
+    </ModalBleedPanel>
   );
 }
 

@@ -1,17 +1,30 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useSyncExternalStore,
+} from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import { useModalBodyEffects } from "@/hooks/useModalBodyEffects";
-import { useModalMotion } from "@/hooks/useModalMotion";
+import { useModalPresence } from "@/hooks/useModalPresence";
 import { handleBackdropMouseDown } from "@/lib/modalInteraction";
-import { modalBackdrop, modalContainer } from "@/lib/uiClassNames";
+import {
+  modalContainer,
+  modalOverlayTransition,
+  modalPanelTransition,
+} from "@/lib/uiClassNames";
+
+const ModalPresenceContext = createContext(false);
+
+export function useModalShown() {
+  return useContext(ModalPresenceContext);
+}
 
 /**
  * Shared portal modal shell: backdrop, body lock, Escape-to-close.
- * layout="center" wraps children in a centered overlay (default).
- * layout="none" portals backdrop + children only (for custom full-bleed panels).
+ * CSS transitions (150ms) — stays mounted until the close transition ends.
  */
 export default function ModalRoot({
   isOpen,
@@ -25,43 +38,72 @@ export default function ModalRoot({
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
-    () => false
+    () => false,
   );
 
-  const { backdrop, panel } = useModalMotion();
+  const { isMounted, isShown, finishClose } = useModalPresence(isOpen);
   const onExitComplete = useModalBodyEffects(isOpen, onClose);
 
+  const handleBackdropTransitionEnd = (event) => {
+    if (event.propertyName !== "opacity") return;
+    if (event.target !== event.currentTarget) return;
+    if (isOpen || isShown) return;
+    finishClose();
+    onExitComplete();
+  };
+
+  /** If transitions are skipped (reduced motion / zero duration), still unmount. */
+  useEffect(() => {
+    if (isOpen || isShown || !isMounted) return;
+    const id = window.setTimeout(() => {
+      finishClose();
+      onExitComplete();
+    }, 180);
+    return () => window.clearTimeout(id);
+  }, [isOpen, isShown, isMounted, finishClose, onExitComplete]);
+
+  if (!isMounted) {
+    if (!usePortal) return null;
+    if (!mounted) return null;
+    return null;
+  }
+
   const content = (
-    <AnimatePresence onExitComplete={onExitComplete}>
-      {isOpen ? (
-        <>
-          <motion.div
-            key="modal-backdrop"
-            role="presentation"
-            initial={backdrop.initial}
-            animate={backdrop.animate}
-            exit={backdrop.exit}
-            transition={backdrop.transition}
-            className={`${modalBackdrop} ${backdropClassName}`.trim()}
-            onMouseDown={(event) => handleBackdropMouseDown(event, onClose)}
-          />
-          {layout === "center" ? (
-            <motion.div
-              key="modal-panel"
-              initial={panel.initial}
-              animate={panel.animate}
-              exit={panel.exit}
-              transition={panel.transition}
-              className={`${modalContainer} ${containerClassName}`.trim()}
+    <ModalPresenceContext.Provider value={isShown}>
+      <div
+        role="presentation"
+        className={`fixed inset-0 z-[999999] ${isShown ? "" : "pointer-events-none"}`}
+      >
+        <div
+          role="presentation"
+          className={`absolute inset-0 bg-black/80 ${modalOverlayTransition} ${backdropClassName} ${
+            isShown ? "opacity-100" : "opacity-0"
+          }`.trim()}
+          onMouseDown={(event) => {
+            if (!isOpen) return;
+            handleBackdropMouseDown(event, onClose);
+          }}
+          onTransitionEnd={handleBackdropTransitionEnd}
+        />
+        {layout === "center" ? (
+          <div
+            className={`${modalContainer} !pointer-events-none ${containerClassName}`.trim()}
+          >
+            <div
+              className={`w-full pointer-events-auto ${modalPanelTransition} ${
+                isShown
+                  ? "translate-y-0 scale-100 opacity-100"
+                  : "translate-y-2 scale-[0.992] opacity-0"
+              }`.trim()}
             >
               {children}
-            </motion.div>
-          ) : (
-            children
-          )}
-        </>
-      ) : null}
-    </AnimatePresence>
+            </div>
+          </div>
+        ) : (
+          children
+        )}
+      </div>
+    </ModalPresenceContext.Provider>
   );
 
   if (!usePortal) return content;

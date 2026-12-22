@@ -1,6 +1,5 @@
 "use client";
 import {
-  BTN_GRADIENT_PRIMARY_CLASS,
   MODAL_ASIDE_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
@@ -9,9 +8,9 @@ import {
 } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import Button from "@/components/ui/Button";
 
-import { useRef, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useRef, useMemo, memo, useState, useEffect } from "react";
 import {
   FiExternalLink,
   FiZap,
@@ -24,6 +23,7 @@ import { ARTICLE_SENTIMENT } from "@/lib/articleSentiment";
 import BleedModal, {
   BleedModalHeader,
 } from "@/components/ui/Modal/BleedModal";
+import { useModalShown } from "@/components/ui/Modal/ModalRoot";
 import { CompactSentimentBar } from "@/features/insights/SentimentBars";
 import { formatDateMonthDay } from "@/lib/dates";
 import { extractReadableSource } from "@/lib/article-display";
@@ -114,6 +114,7 @@ export default function WeeklyDigestModal({
       onClose={onClose}
       ariaLabel="Weekly FinTech Digest"
       bodyRef={scrollRef}
+      panelLens={false}
       header={
         <BleedModalHeader
           onClose={onClose}
@@ -167,116 +168,143 @@ export default function WeeklyDigestModal({
         />
       }
     >
-      <div className="flex min-h-0 flex-col gap-0 lg:flex-row">
-        <div className={`${MODAL_BODY_CLASS} min-w-0 flex-1 space-y-3 !py-4 sm:!py-5`.trim()}>
-          {articles.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-20 text-center">
-              <IconGlyph icon={FiZap} iconClassName="h-6 w-6" className="mb-4" />
-              <p>No digest available yet.</p>
-              <p className="text-muted mt-1">
-                Check back after the next Friday refresh.
-              </p>
-            </div>
-          ) : (
-            articles.map((article, index) => (
-              <DigestArticleRow
-                key={article._id || article.url || index}
-                article={article}
-                rank={index + 1}
-              />
-            ))
-          )}
-        </div>
-
-        <aside className={MODAL_ASIDE_CLASS}>
-          {sentiment && sentiment.total > 0 && (
-            <div>
-              <p className="eyebrow">Market Sentiment</p>
-              <div className="space-y-3">
-                <CompactSentimentBar
-                  label="Positive"
-                  value={sentiment.positive}
-                  total={sentiment.total}
-                  colorClass="text-green-400"
-                  bgClass="bg-gradient-to-r from-green-500 to-emerald-400"
-                />
-                <CompactSentimentBar
-                  label="Neutral"
-                  value={sentiment.neutral}
-                  total={sentiment.total}
-                  colorClass="text-gray-400"
-                  bgClass="bg-gray-500"
-                />
-                <CompactSentimentBar
-                  label="Negative"
-                  value={sentiment.negative}
-                  total={sentiment.total}
-                  colorClass="text-red-400"
-                  bgClass="bg-gradient-to-r from-red-500 to-rose-400"
-                />
-              </div>
-              <div className={`${MODAL_CALLOUT_CLASS} mt-3 px-3 py-2.5 text-center`.trim()}>
-                <p className="text-muted inline text-xs">Overall mood: </p>
-                <span
-                  className={`text-xs font-semibold ${
-                    sentiment.positive > sentiment.negative
-                      ? "text-green-400"
-                      : sentiment.negative > sentiment.positive
-                        ? "text-red-400"
-                        : "text-white/55"
-                  }`}
-                >
-                  {sentiment.positive > sentiment.negative
-                    ? "Bullish"
-                    : sentiment.negative > sentiment.positive
-                      ? "Cautious"
-                      : "Mixed"}
-                </span>
-              </div>
-            </div>
-          )}
-
-          {topics.length > 0 && (
-            <div>
-              <p className="eyebrow">This Week&apos;s Topics</p>
-              <div className="flex flex-wrap gap-1.5">
-                {topics.map(({ topic, count }) => (
-                  <span
-                    key={topic}
-                    className={`${TOPIC_CHIP_CLASS} !cursor-default capitalize`.trim()}
-                  >
-                    {topic}
-                    <span className="ml-1 text-[10px] opacity-60">{count}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          <div className={MODAL_CALLOUT_CLASS}>
-            <div className="mb-2 flex items-center gap-2">
-              <IconGlyph icon={FiMessageCircle} iconClassName="h-4 w-4" />
-              <h4 className="text-sm">Ask the Digest</h4>
-            </div>
-            <p className="text-muted mb-3 text-xs leading-relaxed">
-              Chat with AI about this week&apos;s stories — ask questions, get
-              deeper analysis.
-            </p>
-            <button
-              type="button"
-              onClick={handleOpenChat}
-              className={`${BTN_GRADIENT_PRIMARY_CLASS} w-full px-3 py-2 text-xs font-semibold`.trim()}
-            >
-              Open AI Chat →
-            </button>
-          </div>
-        </aside>
-      </div>
+      <DigestModalContent
+        articles={articles}
+        sentiment={sentiment}
+        topics={topics}
+        onOpenChat={handleOpenChat}
+      />
     </BleedModal>
   );
 }
 
-function DigestArticleRow({ article, rank }) {
+function DigestModalContent({ articles, sentiment, topics, onOpenChat }) {
+  const isShown = useModalShown();
+  const [renderContent, setRenderContent] = useState(false);
+
+  useEffect(() => {
+    if (isShown) setRenderContent(true);
+  }, [isShown]);
+
+  if (!renderContent) {
+    return <div className="min-h-[40vh] sm:min-h-[50vh]" aria-hidden />;
+  }
+
+  return (
+    <div className="flex min-h-0 w-full min-w-0 flex-col gap-0 lg:flex-row">
+      <div
+        className={`${MODAL_BODY_CLASS} min-w-0 flex-1 space-y-3 !py-4 sm:!py-5 [content-visibility:auto]`.trim()}
+      >
+        {articles.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+            <IconGlyph icon={FiZap} iconClassName="h-6 w-6" className="mb-4" />
+            <p>No digest available yet.</p>
+            <p className="text-muted mt-1">
+              Check back after the next Friday refresh.
+            </p>
+          </div>
+        ) : (
+          articles.map((article, index) => (
+            <DigestArticleRow
+              key={article._id || article.url || index}
+              article={article}
+              rank={index + 1}
+            />
+          ))
+        )}
+      </div>
+
+      <aside className={MODAL_ASIDE_CLASS}>
+        {sentiment && sentiment.total > 0 && (
+          <div>
+            <p className="eyebrow">Market Sentiment</p>
+            <div className="space-y-3">
+              <CompactSentimentBar
+                label="Positive"
+                value={sentiment.positive}
+                total={sentiment.total}
+                colorClass="text-green-400"
+                bgClass="bg-gradient-to-r from-green-500 to-emerald-400"
+              />
+              <CompactSentimentBar
+                label="Neutral"
+                value={sentiment.neutral}
+                total={sentiment.total}
+                colorClass="text-gray-400"
+                bgClass="bg-gray-500"
+              />
+              <CompactSentimentBar
+                label="Negative"
+                value={sentiment.negative}
+                total={sentiment.total}
+                colorClass="text-red-400"
+                bgClass="bg-gradient-to-r from-red-500 to-rose-400"
+              />
+            </div>
+            <div
+              className={`${MODAL_CALLOUT_CLASS} mt-3 px-3 py-2.5 text-center`.trim()}
+            >
+              <p className="text-muted inline text-xs">Overall mood: </p>
+              <span
+                className={`text-xs font-semibold ${
+                  sentiment.positive > sentiment.negative
+                    ? "text-green-400"
+                    : sentiment.negative > sentiment.positive
+                      ? "text-red-400"
+                      : "text-white/55"
+                }`}
+              >
+                {sentiment.positive > sentiment.negative
+                  ? "Bullish"
+                  : sentiment.negative > sentiment.positive
+                    ? "Cautious"
+                    : "Mixed"}
+              </span>
+            </div>
+          </div>
+        )}
+
+        {topics.length > 0 && (
+          <div>
+            <p className="eyebrow">This Week&apos;s Topics</p>
+            <div className="flex flex-wrap gap-1.5">
+              {topics.map(({ topic, count }) => (
+                <span
+                  key={topic}
+                  className={`${TOPIC_CHIP_CLASS} !cursor-default capitalize`.trim()}
+                >
+                  {topic}
+                  <span className="ml-1 text-[10px] opacity-60">{count}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className={MODAL_CALLOUT_CLASS}>
+          <div className="mb-2 flex items-center gap-2">
+            <IconGlyph icon={FiMessageCircle} iconClassName="h-4 w-4" />
+            <h4 className="text-sm">Ask the Digest</h4>
+          </div>
+          <p className="text-muted mb-3 text-xs leading-relaxed">
+            Chat with AI about this week&apos;s stories — ask questions, get
+            deeper analysis.
+          </p>
+          <Button
+            type="button"
+            variant="primary"
+            onClick={onOpenChat}
+            className="w-full !px-3 !py-2 text-xs font-semibold"
+          >
+            Open AI Chat →
+          </Button>
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+const DigestArticleRow = memo(function DigestArticleRow({ article, rank }) {
   const rankColor =
     rank === 1
       ? "border-amber-400/35 bg-amber-400/10 text-amber-300"
@@ -294,12 +322,7 @@ function DigestArticleRow({ article, rank }) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.25, delay: Math.min(rank * 0.04, 0.4) }}
-    >
-      <LiquidGlassCard className="group flex min-w-0 items-start gap-2.5 p-3 sm:gap-3 sm:p-3.5">
+    <LiquidGlassCard className="group flex min-w-0 items-start gap-2.5 p-3 sm:gap-3 sm:p-3.5 [contain:paint]">
       <div
         className={`flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg border text-[11px] font-bold tabular-nums ${rankColor}`}
       >
@@ -351,6 +374,5 @@ function DigestArticleRow({ article, rank }) {
         <FiExternalLink className="h-3.5 w-3.5" />
       </a>
       </LiquidGlassCard>
-    </motion.div>
   );
-}
+});

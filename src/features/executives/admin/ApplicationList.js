@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { FiChevronRight, FiTrash2 } from "react-icons/fi";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import { insetCard } from "@/lib/uiClassNames";
 import StatusBadge from "@/components/ui/StatusBadge";
 import IconButton from "@/components/ui/IconButton";
 
@@ -165,7 +166,7 @@ export default function ApplicationList({
                     }}
                     className="cursor-pointer"
                   >
-                    <LiquidGlassCard className="w-full !p-4">
+                    <div className={`w-full ${insetCard}`}>
                         <div className="mb-3 flex items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
                             <h3 className="mb-1 truncate text-base text-primary">
@@ -227,7 +228,7 @@ export default function ApplicationList({
                             <FiChevronRight className="h-4 w-4" />
                           </span>
                         </div>
-                    </LiquidGlassCard>
+                    </div>
                   </div>
                 ))}
               </div>

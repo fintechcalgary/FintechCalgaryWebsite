@@ -10,14 +10,15 @@ import {
 } from "@/lib/eventCustomQuestions";
 import { FiPlus, FiTrash2 } from "react-icons/fi";
 import FormCheckbox from "@/components/ui/FormCheckbox";
+import { btnChip, insetCard } from "@/lib/uiClassNames";
 
 export default function CustomQuestionsEditor({ questions, onChange }) {
   const items = coerceCustomQuestions(questions);
   const canAddMore = items.length < MAX_CUSTOM_QUESTIONS;
 
   return (
-    <div className="rounded-xl border border-gray-700/50 bg-gray-900/40 p-4">
-      <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+    <div className="space-y-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <p className="text-muted text-xs leading-relaxed sm:max-w-md">
           Optional. File uploads accept PDF, DOCX, and images.
         </p>
@@ -25,7 +26,7 @@ export default function CustomQuestionsEditor({ questions, onChange }) {
           type="button"
           onClick={() => onChange(appendCustomQuestion(items))}
           disabled={!canAddMore}
-          className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-lg border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-medium text-primary transition hover:bg-primary/20 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:py-1.5"
+          className={`${btnChip} w-full shrink-0 !px-3 !py-2 text-xs disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto sm:!py-1.5`}
         >
           <FiPlus className="h-3.5 w-3.5" />
           Add question
@@ -42,7 +43,7 @@ export default function CustomQuestionsEditor({ questions, onChange }) {
           {items.map((question, index) => (
             <div
               key={question.id ?? `custom-question-${index}`}
-              className="rounded-lg border border-gray-700/50 bg-gray-900/60 p-3"
+              className={insetCard}
             >
               <div className="mb-3 flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-white/70">

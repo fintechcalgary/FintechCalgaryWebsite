@@ -2,14 +2,14 @@
   /* Tint only: 0 = clear, 1 = opaque. Override on a section or a single surface. */
   --glass-opacity: 0.44;
   --glass-reflections:
-    radial-gradient(ellipse 65% 42px at 18% 0%, rgb(240 237 255 / 0.32), rgb(227 218 255 / 0.08) 22%, transparent),
-    radial-gradient(ellipse 55% 32px at 85% 100%, rgb(185 162 255 / 0.32), rgb(161 127 255 / 0.09) 25%, transparent),
-    linear-gradient(145deg, rgb(255 255 255 / 0.12), transparent 42%, rgb(151 126 255 / 0.04));
+    radial-gradient(ellipse 65% 42px at 18% 0%, rgb(240 237 255 / 0.18), rgb(227 218 255 / 0.05) 22%, transparent),
+    radial-gradient(ellipse 55% 32px at 85% 100%, rgb(185 162 255 / 0.16), rgb(161 127 255 / 0.05) 25%, transparent),
+    linear-gradient(145deg, rgb(255 255 255 / 0.07), transparent 42%, rgb(151 126 255 / 0.025));
   --glass-bevel:
-    inset 0.5px 1px 0 rgb(255 255 255 / 0.375),
-    inset -0.5px -1px 0 rgb(211 193 255 / 0.24),
-    inset 0 0 0 1px rgb(255 255 255 / 0.075),
-    inset 0 -2px 6px rgb(182 156 255 / 0.12);
+    inset 0.5px 1px 0 rgb(255 255 255 / 0.22),
+    inset -0.5px -1px 0 rgb(211 193 255 / 0.14),
+    inset 0 0 0 1px rgb(255 255 255 / 0.055),
+    inset 0 -2px 6px rgb(182 156 255 / 0.06);
 }
 
 @layer components {
@@ -19,14 +19,23 @@
     background-color: rgb(14 10 29 / var(--glass-opacity));
     background-image: var(--glass-reflections);
     box-shadow: var(--glass-bevel), 0 4px 12px -4px rgb(0 0 0 / 0.24);
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease,
+      opacity 150ms ease;
+  }
+
+  /* Panel / pagination paint — combine with `.glass`, no button chrome. */
+  .glass-surface {
+    @apply relative isolate text-white;
   }
 
   .glass-button {
-    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-full font-semibold tracking-wide text-white disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-full font-semibold tracking-wide text-white transition-[background-color,box-shadow,transform] duration-200 disabled:cursor-not-allowed disabled:opacity-60;
   }
 
-  .glass-clear {
-    background-color: rgb(106 88 166 / var(--glass-opacity));
+  .glass-button--square {
+    @apply rounded-xl;
   }
 
   .glass-button:focus-visible {
@@ -34,19 +43,81 @@
     outline-offset: 3px;
   }
 
-  .glass-button:hover:not(:disabled) {
+  .glass-clear {
+    background-color: rgb(106 88 166 / var(--glass-opacity));
+  }
+
+  .glass-button.glass-clear:hover:not(:disabled) {
     background-color: rgb(135 111 207 / var(--glass-opacity));
+  }
+
+  .glass-muted {
+    background-color: rgb(42 36 62 / var(--glass-opacity));
+  }
+
+  .glass-button.glass-muted:hover:not(:disabled) {
+    background-color: rgb(58 50 82 / var(--glass-opacity));
+  }
+
+  .glass-danger {
+    background-color: rgb(120 42 58 / var(--glass-opacity));
+  }
+
+  .glass-button.glass-danger:hover:not(:disabled) {
+    background-color: rgb(168 52 74 / var(--glass-opacity));
+  }
+
+  .glass-success {
+    background-color: rgb(34 88 68 / var(--glass-opacity));
+  }
+
+  .glass-button.glass-success:hover:not(:disabled) {
+    background-color: rgb(42 118 88 / var(--glass-opacity));
+  }
+
+  .glass-chip {
+    @apply px-4 py-2 text-sm font-medium text-violet-300;
+    background-color: rgb(106 88 166 / calc(var(--glass-opacity) * 0.85));
+  }
+
+  .glass-button.glass-chip:hover:not(:disabled) {
+    background-color: rgb(122 100 186 / calc(var(--glass-opacity) * 0.95));
+    @apply text-violet-200;
+  }
+
+  .glass-chip-soft {
+    @apply px-4 py-2 text-sm font-medium text-violet-300;
+    background-color: rgb(88 72 138 / calc(var(--glass-opacity) * 0.72));
+  }
+
+  .glass-button.glass-chip-soft:hover:not(:disabled) {
+    background-color: rgb(106 88 166 / calc(var(--glass-opacity) * 0.88));
+    @apply text-violet-200;
+  }
+
+  .glass-read-more {
+    @apply self-start px-3 py-1.5 text-sm font-medium text-violet-300;
+    background-color: rgb(88 72 138 / calc(var(--glass-opacity) * 0.65));
+  }
+
+  .glass-button.glass-read-more:hover:not(:disabled) {
+    background-color: rgb(106 88 166 / calc(var(--glass-opacity) * 0.8));
+    @apply text-violet-200;
+  }
+
+  .glass-button:not(.glass-clear):not(.glass-muted):not(.glass-danger):not(.glass-success):not(.glass-chip):not(.glass-chip-soft):not(.glass-read-more):hover:not(:disabled) {
+    background-color: rgb(28 22 48 / var(--glass-opacity));
   }
 
   /* Only small, prominent surfaces opt into sampling the moving background. */
   .glass-lens {
-    -webkit-backdrop-filter: blur(4px);
-    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
   }
 
   @media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
     .glass-lens {
-      backdrop-filter: url("#glass-refraction") blur(3px);
+      backdrop-filter: url("#glass-refraction") blur(2px);
     }
   }
 

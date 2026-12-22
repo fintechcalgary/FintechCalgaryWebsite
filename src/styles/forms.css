@@ -112,7 +112,9 @@
 
   .form-checkbox-row,
   .fc-form-checkbox-row {
-    @apply flex items-center gap-3 rounded-xl border border-gray-700/40 bg-gray-800/30 px-3 py-2.5;
+    @apply flex items-center gap-3 rounded-xl border border-white/10 px-3 py-2.5;
+    background: var(--field-background);
+    box-shadow: var(--glass-bevel), 0 2px 8px -3px rgb(0 0 0 / 0.24);
   }
 
   .form-checkbox-label,

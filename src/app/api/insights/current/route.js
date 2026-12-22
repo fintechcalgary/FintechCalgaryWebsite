@@ -15,8 +15,22 @@ const ROLLOVER_FALLBACK_HOURS = 12;
 function digestResponse(data) {
   return new Response(JSON.stringify(data), {
     status: 200,
-    headers: { "Content-Type": "application/json", "Cache-Control": "no-store" },
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+    },
   });
+}
+
+async function getLastRefreshTimestamp(db) {
+  try {
+    const lastRefresh = await db
+      .collection("refresh_logs")
+      .findOne({}, { sort: { timestamp: -1 }, projection: { timestamp: 1 } });
+    return lastRefresh?.timestamp || null;
+  } catch {
+    return null;
+  }
 }
 
 function isRolloverFallbackDigest(digest) {
@@ -49,7 +63,10 @@ async function liveRssFallback() {
 export async function GET() {
   try {
     const db = await connectToDatabase();
-    const digest = await getCurrentWeeklyDigest(db);
+    const [digest, lastRefresh] = await Promise.all([
+      getCurrentWeeklyDigest(db),
+      getLastRefreshTimestamp(db),
+    ]);
 
     if (digest && digest.articles.length > 0) {
       return digestResponse({
@@ -58,6 +75,7 @@ export async function GET() {
         stats: digest.stats || null,
         articles: digest.articles.slice(0, WEEKLY_DIGEST_ARTICLE_LIMIT),
         count: digest.articles.length,
+        lastRefresh,
       });
     }
 
@@ -70,11 +88,21 @@ export async function GET() {
         articles: latestDigest.articles.slice(0, WEEKLY_DIGEST_ARTICLE_LIMIT),
         count: latestDigest.articles.length,
         source: "latest-published-digest",
+        lastRefresh,
       });
     }
 
     // DB connected but no digest has been published yet — use live RSS
-    return await liveRssFallback();
+    const live = await getLiveWeeklyDigest();
+    return digestResponse({
+      weekStart: live.weekStart,
+      weekEnd: live.weekEnd,
+      stats: live.stats,
+      articles: live.articles,
+      count: live.count,
+      source: live.source,
+      lastRefresh,
+    });
   } catch (error) {
     console.error("GET /api/insights/current error:", error);
 
@@ -92,6 +120,7 @@ export async function GET() {
       stats: null,
       articles: [],
       count: 0,
+      lastRefresh: null,
       error: process.env.NODE_ENV === "development" ? error.message : "Failed to load insights",
     });
   }

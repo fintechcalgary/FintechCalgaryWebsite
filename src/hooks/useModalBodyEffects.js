@@ -4,7 +4,7 @@ import { useCallback, useEffect } from "react";
 
 /**
  * Escape-to-close and body scroll lock while a modal is open.
- * Returns `onExitComplete` — call from AnimatePresence so scroll unlocks after the close animation.
+ * Returns `onExitComplete` — call after the close animation so scroll unlocks.
  */
 export function useModalBodyEffects(
   isOpen,

@@ -1,6 +1,10 @@
 "use client";
 import IconGlyph from "@/components/ui/IconGlyph";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import {
+  segmentButtonActive,
+  segmentButtonIdle,
+} from "@/lib/uiClassNames";
 
 export default function PartnersTabNav({
   tabs,
@@ -31,10 +35,10 @@ export default function PartnersTabNav({
               aria-selected={isActive}
               aria-controls={`partners-panel-${tab.id}`}
               onClick={() => onTabChange(tab.id)}
-              className={`relative flex-1 rounded-xl border px-4 py-3.5 text-left transition-all duration-300 sm:py-4 ${
+              className={`relative flex-1 border px-4 py-3.5 text-left transition-all duration-300 sm:py-4 ${
                 isActive
-                  ? "border-primary/40 bg-gradient-to-r from-primary/20 via-purple-600/15 to-violet-400/10 text-white shadow-lg shadow-primary/10"
-                  : "border-transparent text-gray-300 hover:border-primary/25 hover:bg-primary/5 hover:text-white"
+                  ? `${segmentButtonActive} !rounded-xl border-primary/40`
+                  : `${segmentButtonIdle} border-transparent hover:border-primary/25`
               }`}
             >
               <div className="flex items-center gap-3">

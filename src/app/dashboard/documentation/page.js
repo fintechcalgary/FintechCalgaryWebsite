@@ -1,7 +1,8 @@
 "use client";
-import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import { insetCard } from "@/lib/uiClassNames";
 
 import { useCallback, useEffect, useState } from "react";
 import {
@@ -318,8 +319,8 @@ export default function DocumentationPage() {
             )}
           </section>
         ) : (
-          <LiquidGlassCard className="w-full !p-6">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+          <section className="w-full space-y-6">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <BackButton
                   type="button"
@@ -348,13 +349,14 @@ export default function DocumentationPage() {
                   </Button>
                 )}
                 {canManageDocumentation && !selectedFolder.protected && (
-                  <button
+                  <Button
+                    type="button"
+                    variant="danger-soft"
                     onClick={() => setFolderToDelete(selectedFolder)}
-                    className={BTN_DANGER_SOFT_CLASS}
                   >
                     <FiTrash2 className="w-4 h-4" />
                     Delete Folder
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -371,7 +373,7 @@ export default function DocumentationPage() {
                 {documents.map((doc) => (
                   <div
                     key={doc._id}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-gray-800/40 border border-gray-700/40"
+                    className={`flex flex-col justify-between gap-4 sm:flex-row sm:items-center ${insetCard}`}
                   >
                     <div>
                       <h3 className="font-medium text-white">{doc.title}</h3>
@@ -407,7 +409,7 @@ export default function DocumentationPage() {
                 ))}
               </div>
             )}
-          </LiquidGlassCard>
+          </section>
         )}
       </main>
 

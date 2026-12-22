@@ -1,5 +1,6 @@
 "use client";
-import { body, muted } from "@/lib/uiClassNames";
+import { body, modalHeader, muted } from "@/lib/uiClassNames";
+import LiquidGlassModalPanel from "@/components/ui/LiquidGlassModalPanel";
 
 import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -356,7 +357,7 @@ export default function FinTechChatBot({ articles = [] }) {
             setIsOpen(true);
             setContextIsOpen(true);
           }}
-          className="fixed bottom-4 right-4 z-[60] flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/20 bg-gradient-to-br from-primary to-purple-500/80 text-white backdrop-blur-sm transition-all duration-300 sm:bottom-8 sm:right-8 sm:h-16 sm:w-16"
+          className="fixed bottom-4 right-4 z-[99990] flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/20 bg-gradient-to-br from-primary to-purple-500/80 text-white backdrop-blur-sm transition-all duration-300 sm:bottom-8 sm:right-8 sm:h-16 sm:w-16"
           style={{
             boxShadow:
               "inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 -8px 20px rgba(88, 28, 135, 0.45), 0 4px 12px rgba(0, 0, 0, 0.35)",
@@ -368,22 +369,19 @@ export default function FinTechChatBot({ articles = [] }) {
 
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 12 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className={`fixed bottom-4 left-4 right-4 z-[60] flex max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-950/95 shadow-2xl backdrop-blur-xl sm:bottom-8 sm:left-auto sm:right-8 sm:max-h-[calc(100dvh-4rem)] ${
+          <LiquidGlassModalPanel
+            as={motion.div}
+            initial={{ opacity: 0, y: 10, scale: 0.992 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.992 }}
+            transition={{ duration: 0.18, ease: [0.25, 0.1, 0.25, 1], exit: { duration: 0.14 } }}
+            className={`fixed bottom-4 right-4 z-[99990] flex w-[min(420px,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] min-h-0 flex-col border-primary/25 shadow-2xl sm:bottom-8 sm:right-8 sm:max-h-[calc(100dvh-4rem)] ${
               isMinimized
-                ? "h-20 w-auto sm:w-80"
-                : "h-[min(680px,calc(100dvh-1.5rem))] w-auto sm:h-[min(680px,calc(100dvh-4rem))] sm:w-[min(420px,calc(100vw-4rem))]"
+                ? "h-20 sm:w-80"
+                : "h-[min(680px,calc(100dvh-2rem))] sm:h-[min(680px,calc(100dvh-4rem))]"
             }`}
-            style={{
-              boxShadow:
-                "0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(139, 92, 246, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
-            }}
           >
-            <div className="flex items-center justify-between px-5 py-4 bg-gradient-to-r from-primary/10 to-purple-500/10 border-b border-primary/20 backdrop-blur-sm">
+            <div className={`${modalHeader} shrink-0 !static`}>
               <div>
                 <h3 className="font-bold text-white text-[15px] tracking-tight">
                   FinTech AI Assistant
@@ -637,63 +635,61 @@ export default function FinTechChatBot({ articles = [] }) {
                   <div ref={messagesEndRef} />
                 </div>
 
-                <div className="px-5 py-4 border-t border-gray-800/50 bg-gradient-to-t from-gray-900/80 to-gray-900/50 backdrop-blur-sm">
-                  <div className="flex items-end gap-3">
-                    <div className="flex-1 relative">
-                      {errorMessage && (
-                        <div className="absolute -top-8 left-0 right-0 text-xs text-red-400 bg-red-900/30 px-2 py-1 rounded border border-red-500/30">
-                          {errorMessage}
-                        </div>
-                      )}
+                <div className="shrink-0 border-t border-white/15 bg-[#0c0818]/[0.98] px-3 py-3 shadow-[0_-12px_32px_rgba(0,0,0,0.35)] sm:px-4 sm:py-3.5">
+                  {errorMessage && (
+                    <div className="mb-2 rounded-lg border border-red-500/35 bg-red-950/80 px-2.5 py-1.5 text-xs text-red-200">
+                      {errorMessage}
+                    </div>
+                  )}
+                  <div className="relative w-full">
                       <textarea
                         ref={inputRef}
                         value={input}
                         onChange={handleInputChange}
                         onKeyDown={handleKeyDown}
                         placeholder="Ask me anything about FinTech..."
-                        className="form-input text-sm resize-none max-h-32"
-                        rows={1}
+                        className="form-input w-full resize-none rounded-xl border border-white/15 bg-[#16102c] py-2.5 pl-3.5 pr-12 text-sm shadow-[inset_0_1px_2px_rgba(0,0,0,0.35)] max-h-32 placeholder:text-violet-200/55 focus:border-primary/45 focus:outline-none focus:ring-2 focus:ring-primary/30"
+                        rows={2}
                         disabled={isLoading || !canSend}
                         maxLength={MAX_MESSAGE_LENGTH}
+                        aria-label="Message to FinTech AI assistant"
                       />
-                      <p className="text-muted absolute bottom-2 right-2 text-xs">
-                        {input.length}/{MAX_MESSAGE_LENGTH}
-                      </p>
-                    </div>
-                    <motion.button
-                      onClick={() => handleSend()}
-                      disabled={!input.trim() || isLoading || !canSend}
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className="p-3 bg-gradient-to-br from-primary to-purple-500/80 rounded-xl hover:opacity-90 transition-all disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center shadow-lg hover:shadow-xl border border-white/20"
-                      style={{
-                        boxShadow:
-                          "0 4px 12px rgba(139, 92, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
-                      }}
-                      title={
-                        !canSend
-                          ? `Rate limit: wait ${retryAfter}s`
-                          : "Send message"
-                      }
-                    >
-                      <FiSend className="w-4.5 h-4.5 drop-shadow-sm" />
-                    </motion.button>
+                      <motion.button
+                        type="button"
+                        onClick={() => handleSend()}
+                        disabled={!input.trim() || isLoading || !canSend}
+                        whileHover={{ scale: 1.04 }}
+                        whileTap={{ scale: 0.96 }}
+                        className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-lg border border-white/20 bg-gradient-to-br from-primary to-purple-600 text-white shadow-md transition-opacity hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-35"
+                        title={
+                          !canSend
+                            ? `Rate limit: wait ${retryAfter}s`
+                            : "Send message"
+                        }
+                        aria-label="Send message"
+                      >
+                        <FiSend className="h-4 w-4" />
+                      </motion.button>
                   </div>
-                  <p className="text-muted mt-3 text-center text-xs font-medium">
-                    Press{" "}
-                    <kbd className="px-1.5 py-0.5 bg-gray-800/50 rounded text-[10px] border border-gray-700/50">
-                      Enter
-                    </kbd>{" "}
-                    to send •{" "}
-                    <kbd className="px-1.5 py-0.5 bg-gray-800/50 rounded text-[10px] border border-gray-700/50">
-                      Shift+Enter
-                    </kbd>{" "}
-                    for new line
-                  </p>
+                  <div className="mt-2 flex items-center justify-between gap-3 text-[10px] leading-snug text-white/50">
+                    <p className="min-w-0">
+                      <kbd className="rounded border border-white/15 bg-white/10 px-1 py-0.5 font-medium text-white/70">
+                        Enter
+                      </kbd>{" "}
+                      send ·{" "}
+                      <kbd className="rounded border border-white/15 bg-white/10 px-1 py-0.5 font-medium text-white/70">
+                        Shift+Enter
+                      </kbd>{" "}
+                      new line
+                    </p>
+                    <span className="shrink-0 tabular-nums text-white/45">
+                      {input.length}/{MAX_MESSAGE_LENGTH}
+                    </span>
+                  </div>
                 </div>
               </>
             )}
-          </motion.div>
+          </LiquidGlassModalPanel>
         )}
       </AnimatePresence>
     </>

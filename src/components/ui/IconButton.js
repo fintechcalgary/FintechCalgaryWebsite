@@ -1,14 +1,15 @@
 "use client";
 
 const VARIANT_CLASSES = {
-  edit: "rounded-xl border border-transparent p-2 text-gray-400 transition-all duration-200 hover:scale-105 hover:border-primary/20 hover:bg-primary/10 hover:text-primary",
+  edit:
+    "glass glass-lens rounded-full border border-transparent p-2 text-gray-400 transition-all duration-200 hover:scale-105 hover:text-primary",
   danger:
-    "rounded-xl border border-transparent p-2 text-gray-400 transition-all duration-200 hover:scale-105 hover:border-red-500/20 hover:bg-red-500/10 hover:text-red-400",
+    "glass glass-lens rounded-full border border-transparent p-2 text-gray-400 transition-all duration-200 hover:scale-105 hover:text-red-400",
   ghost:
-    "rounded-xl border border-transparent p-2 text-gray-400 transition-all duration-200 hover:bg-gray-800/50 hover:text-white",
-  soft: "rounded-xl border border-gray-600/50 bg-gray-800/50 p-2.5 text-gray-300 transition-colors hover:border-primary/40 hover:text-primary",
+    "rounded-full border border-transparent p-2 text-gray-400 transition-all duration-200 hover:bg-white/[0.06] hover:text-white",
+  soft: "glass glass-muted glass-lens rounded-full p-2.5 text-gray-300 transition-colors hover:text-primary",
   "soft-danger":
-    "rounded-xl border border-gray-600/50 bg-gray-800/50 p-2.5 text-gray-300 transition-colors hover:border-red-400/40 hover:text-red-300",
+    "glass glass-danger glass-lens rounded-full p-2.5 text-gray-300 transition-colors hover:text-red-300",
 };
 
 /**

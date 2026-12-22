@@ -1,7 +1,7 @@
 "use client";
 import IconGlyph from "@/components/ui/IconGlyph";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import {
-  BTN_GRADIENT_PRIMARY_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
   MODAL_FOOTER_CLASS,
@@ -73,15 +73,15 @@ export default function ArticleDetailModal({ isOpen, onClose, article }) {
               AI analysis powered by Groq · Not financial advice
             </p>
             {article.url ? (
-              <a
+              <LiquidGlassCta
                 href={article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${BTN_GRADIENT_PRIMARY_CLASS} px-4 py-2`.trim()}
+                external
+                size="sm"
+                className="!px-4 !py-2 text-sm"
               >
                 <FiExternalLink className="h-4 w-4" />
                 Read Full Article
-              </a>
+              </LiquidGlassCta>
             ) : null}
           </div>
         ) : null

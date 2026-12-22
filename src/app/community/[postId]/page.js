@@ -1,5 +1,5 @@
 import { titleAccent } from "@/lib/uiClassNames";
-import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import Image from "next/image";
 import {
   FiClock,
@@ -194,15 +194,15 @@ export default async function CommunityPostPage({ params }) {
               </div>
 
               {post.registrationUrl && isUpcoming ? (
-                <a
+                <LiquidGlassCta
                   href={post.registrationUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${BTN_GRADIENT_PRIMARY_CLASS} inline-flex items-center justify-center gap-2 !px-6 !py-3`.trim()}
+                  external
+                  size="sm"
+                  className="!px-6 !py-3 text-sm"
                 >
                   Register
                   <FiExternalLink className="h-4 w-4" />
-                </a>
+                </LiquidGlassCta>
               ) : null}
             </div>
           </div>

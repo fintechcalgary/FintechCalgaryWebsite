@@ -1,31 +1,37 @@
 "use client";
 
-import {
-  btnChip,
-  btnDashboardCancel,
-  btnDangerSoft,
-  btnGradientPrimary,
-  btnSoftChip,
-  btnSuccessSoft,
-} from "@/lib/uiClassNames";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 
-const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900";
-
-const VARIANT_CLASSES = {
-  primary: `${btnGradientPrimary} px-6 py-3 ${FOCUS_RING}`.trim(),
-  secondary: `inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 hover:shadow-lg hover:shadow-primary/10 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900`.trim(),
-  danger:
-    "inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-gradient-to-r from-red-500 to-rose-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-red-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl hover:shadow-red-500/30 active:translate-y-0 active:scale-[0.98]",
-  cancel: btnDashboardCancel,
-  soft: btnSoftChip,
-  ghost:
-    "inline-flex items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-4 py-2 text-sm font-medium text-gray-300 transition-all duration-200 hover:border-white/10 hover:bg-white/[0.06] hover:text-white active:scale-[0.98]",
-  success:
-    "inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-gradient-to-r from-emerald-500 to-green-600 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 hover:shadow-xl hover:shadow-emerald-500/30 active:translate-y-0 active:scale-[0.98]",
-  "success-soft": btnSuccessSoft,
-  "danger-soft": btnDangerSoft,
-  chip: btnChip,
+const VARIANT_CONFIG = {
+  primary: { material: "clear", className: "px-6 py-3 text-sm font-medium" },
+  secondary: {
+    material: "muted",
+    className: "px-6 py-3 text-sm font-medium",
+  },
+  danger: { material: "danger", className: "px-6 py-3 text-sm font-medium" },
+  cancel: {
+    material: "muted",
+    className: "flex-1 px-4 py-2 text-sm font-medium text-gray-200",
+  },
+  soft: { material: "chip-soft", className: "" },
+  ghost: {
+    material: "ghost",
+    className:
+      "rounded-full border border-transparent bg-transparent px-4 py-2 text-sm font-medium text-gray-300 hover:bg-white/[0.06] hover:text-white active:scale-[0.98]",
+  },
+  success: {
+    material: "success",
+    className: "px-6 py-3 text-sm font-medium",
+  },
+  "success-soft": {
+    material: "success",
+    className: "px-4 py-2 text-sm font-medium text-emerald-300",
+  },
+  "danger-soft": {
+    material: "danger",
+    className: "px-4 py-2 text-sm font-medium text-red-300",
+  },
+  chip: { material: "chip", className: "" },
 };
 
 export default function Button({
@@ -36,16 +42,23 @@ export default function Button({
   children,
   ...props
 }) {
-  const variantClass = VARIANT_CLASSES[variant] ?? VARIANT_CLASSES.primary;
+  const config = VARIANT_CONFIG[variant] ?? VARIANT_CONFIG.primary;
+  const compactVariant =
+    variant === "chip" ||
+    variant === "soft" ||
+    variant === "success-soft" ||
+    variant === "danger-soft";
 
   return (
-    <button
+    <LiquidGlassButton
       type={type}
       disabled={disabled}
-      className={`${variantClass} transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 ${className}`.trim()}
+      material={config.material}
+      size={compactVariant ? "auto" : "default"}
+      className={`${config.className} disabled:cursor-not-allowed disabled:opacity-50 ${className}`.trim()}
       {...props}
     >
       {children}
-    </button>
+    </LiquidGlassButton>
   );
 }

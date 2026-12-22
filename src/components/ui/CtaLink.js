@@ -1,14 +1,13 @@
 import Link from "next/link";
-import {
-  btnMarketingPrimary,
-  btnMarketingSecondary,
-  btnMarketingSoft,
-} from "@/lib/uiClassNames";
+import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
 
-const VARIANT_CLASS = {
-  primary: btnMarketingPrimary,
-  secondary: btnMarketingSecondary,
-  soft: btnMarketingSoft,
+const VARIANT_CONFIG = {
+  primary: { material: "clear", className: "gap-3 px-8 py-4 text-lg font-medium" },
+  secondary: { material: "muted", className: "gap-3 px-8 py-4 text-lg font-medium" },
+  soft: {
+    material: "chip-soft",
+    className: "gap-2 px-8 py-4 text-lg font-medium text-white",
+  },
 };
 
 /** Marketing-site CTA styled as Next.js Link. */
@@ -19,13 +18,18 @@ export default function CtaLink({
   children,
   ...props
 }) {
+  const config = VARIANT_CONFIG[variant] ?? VARIANT_CONFIG.primary;
+
   return (
-    <Link
+    <LiquidGlassButton
+      as={Link}
       href={href}
-      className={`${VARIANT_CLASS[variant] ?? btnMarketingPrimary} ${className}`.trim()}
+      material={config.material}
+      size="auto"
+      className={`${config.className} ${className}`.trim()}
       {...props}
     >
       {children}
-    </Link>
+    </LiquidGlassButton>
   );
 }

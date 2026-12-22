@@ -1,8 +1,6 @@
 import { muted, titleAccent } from "@/lib/uiClassNames";
-import { BTN_GRADIENT_PRIMARY_CLASS } from "@/lib/uiTokens";
 import { connectToDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import Link from "next/link";
 import { FiClock, FiMapPin, FiUsers } from "react-icons/fi";
 import { CALENDAR_ICON } from "@/lib/chromaticIcons";
 import BackLink from "@/components/ui/BackLink";
@@ -11,6 +9,7 @@ import PublicPageShell from "@/components/layout/PublicPageShell";
 import { PUBLIC_PAGE_GUTTER } from "@/components/layout/PublicPageFrame";
 import { PageTitle } from "@/components/ui/SectionHeading";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import ImageCarousel from "@/features/events/ImageCarousel";
 import Image from "next/image";
 import { normalizeDate, startOfToday } from "@/lib/dates";
@@ -240,12 +239,13 @@ export default async function EventPage({ params }) {
 
                 <div className="flex flex-col gap-4 sm:flex-row">
                   {isUpcoming && isRegistrationOpen(event) ? (
-                    <Link
+                    <LiquidGlassCta
                       href={`/events/register/${event._id}`}
-                      className={`${BTN_GRADIENT_PRIMARY_CLASS} !px-6 !py-3`.trim()}
+                      size="sm"
+                      className="!px-6 !py-3 text-sm"
                     >
                       {getRegisterTitle(event.eventType)}
-                    </Link>
+                    </LiquidGlassCta>
                   ) : isUpcoming ? (
                     <div className="w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-6 py-4 text-center">
                       <span className="text-lg font-medium text-amber-100">

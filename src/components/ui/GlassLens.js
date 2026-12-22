@@ -6,7 +6,7 @@ export default function GlassLens() {
         <filter id="glass-refraction" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
           {/* Auto sizing uses the filtered element, not the zero-sized SVG viewport. */}
           <feImage href="/glass-map.svg" preserveAspectRatio="none" result="map" />
-          <feDisplacementMap in="SourceGraphic" in2="map" scale="18" xChannelSelector="R" yChannelSelector="G" />
+          <feDisplacementMap in="SourceGraphic" in2="map" scale="14" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </defs>
     </svg>

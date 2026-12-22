@@ -1,9 +1,9 @@
 "use client";
 import { linkAccent, titleAccent } from "@/lib/uiClassNames";
-import { ALERT_WARNING_CLASS, BTN_GRADIENT_PRIMARY_CLASS, BTN_MARKETING_SOFT_CLASS, TOPIC_CHIP_CLASS } from "@/lib/uiTokens";
+import { ALERT_WARNING_CLASS, BTN_MARKETING_SOFT_CLASS, TOPIC_CHIP_CLASS } from "@/lib/uiTokens";
 
-import { useState, useMemo } from "react";
-import { motion } from "framer-motion";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import dynamic from "next/dynamic";
 import useSWR from "swr";
 import PublicPageShell from "@/components/layout/PublicPageShell";
 import {
@@ -13,14 +13,12 @@ import {
   PublicPageMetaLine,
   PublicLiquidGlassCard,
 } from "@/components/layout/PublicPageFrame";
-import FinTechChatBot from "@/features/insights/FinTechChatBot";
-import WeeklyDigestModal from "@/features/insights/WeeklyDigestModal";
-import ArticleDetailModal from "@/features/insights/ArticleDetailModal";
 import DigestSnapshotStrip from "@/features/insights/DigestSnapshotStrip";
 import FeaturedStoryCard from "@/features/insights/FeaturedStoryCard";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import InsightHighlightRow from "@/features/insights/InsightHighlightRow";
 import { OverviewSentimentBar } from "@/features/insights/SentimentBars";
-import { ChatBotProvider } from "@/contexts/ChatBotContext";
+import { ChatBotProvider, useChatBot } from "@/contexts/ChatBotContext";
 import ErrorBoundary from "@/components/providers/ErrorBoundary";
 import Link from "next/link";
 import { FiArrowRight, FiAlertCircle } from "react-icons/fi";
@@ -30,6 +28,19 @@ import {
   calculateArticleSentiment,
   deriveTrendingTopics,
 } from "@/lib/article-display";
+
+const FinTechChatBot = dynamic(
+  () => import("@/features/insights/FinTechChatBot"),
+  { ssr: false },
+);
+const WeeklyDigestModal = dynamic(
+  () => import("@/features/insights/WeeklyDigestModal"),
+  { ssr: false },
+);
+const ArticleDetailModal = dynamic(
+  () => import("@/features/insights/ArticleDetailModal"),
+  { ssr: false },
+);
 
 const fetcher = async (url) => {
   const response = await fetch(url);
@@ -47,10 +58,7 @@ function InsightsPageContent() {
   } = useSWR("/api/insights/current", fetcher, {
     refreshInterval: 15 * 60 * 1000,
     revalidateOnFocus: false,
-    dedupingInterval: 5000,
-    onError: (error) => {
-      console.error("Failed to fetch articles:", error);
-    },
+    dedupingInterval: 30_000,
     shouldRetryOnError: false,
     revalidateOnMount: true,
   });
@@ -58,14 +66,32 @@ function InsightsPageContent() {
   const [digestOpen, setDigestOpen] = useState(false);
   const [articleModalOpen, setArticleModalOpen] = useState(false);
   const [selectedArticle, setSelectedArticle] = useState(null);
+  const [loadDeferredUi, setLoadDeferredUi] = useState(false);
+  const { isOpen: chatOpen } = useChatBot();
 
-  const handleReadMore = (e, article, summary = null) => {
+  useEffect(() => {
+    if (chatOpen) setLoadDeferredUi(true);
+  }, [chatOpen]);
+
+  useEffect(() => {
+    const id = window.requestIdleCallback?.(
+      () => setLoadDeferredUi(true),
+      { timeout: 2000 },
+    );
+    const fallback = window.setTimeout(() => setLoadDeferredUi(true), 1500);
+    return () => {
+      if (id != null) window.cancelIdleCallback?.(id);
+      window.clearTimeout(fallback);
+    };
+  }, []);
+
+  const handleReadMore = useCallback((e, article, summary = null) => {
     e.preventDefault();
     e.stopPropagation();
     const articleWithSummary = summary ? { ...article, summary } : article;
     setSelectedArticle(articleWithSummary);
     setArticleModalOpen(true);
-  };
+  }, []);
 
   const {
     data: statsData,
@@ -74,21 +100,11 @@ function InsightsPageContent() {
   } = useSWR("/api/articles/stats", fetcher, {
     refreshInterval: 15 * 60 * 1000,
     revalidateOnFocus: false,
-    dedupingInterval: 5000,
-    onError: (error) => {
-      console.error("Failed to fetch stats:", error);
-    },
+    dedupingInterval: 60_000,
     shouldRetryOnError: false,
+    isPaused: () => articlesLoading,
   });
 
-  const { data: refreshData } = useSWR("/api/articles/refresh", fetcher, {
-    refreshInterval: 15 * 60 * 1000,
-    revalidateOnFocus: false,
-    dedupingInterval: 10000,
-    shouldRetryOnError: false,
-  });
-
-  const loading = articlesLoading || statsLoading;
   const articles = useMemo(
     () =>
       Array.isArray(weeklyDigestData?.articles)
@@ -97,8 +113,8 @@ function InsightsPageContent() {
     [weeklyDigestData],
   );
   const weeklyStats = weeklyDigestData?.stats || null;
-  const lastRefresh = refreshData?.lastRefresh
-    ? new Date(refreshData.lastRefresh)
+  const lastRefresh = weeklyDigestData?.lastRefresh
+    ? new Date(weeklyDigestData.lastRefresh)
     : null;
 
   const hasConnectionError =
@@ -124,18 +140,20 @@ function InsightsPageContent() {
     };
   }, [statsData?.overall, weeklyStats, articles, totalArchiveArticles]);
 
-  const sentimentData = calculateArticleSentiment(
-    topStories.length > 0 ? topStories : articles.slice(0, 10),
+  const sentimentData = useMemo(
+    () =>
+      calculateArticleSentiment(
+        topStories.length > 0 ? topStories : articles.slice(0, 10),
+      ),
+    [topStories, articles],
   );
 
   return (
     <PublicPageShell title="Insights | FinTech Calgary">
       <PublicPageFrame>
         {hasConnectionError && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className={`${ALERT_WARNING_CLASS} mb-6`.trim()}
+          <div
+            className={`${ALERT_WARNING_CLASS} animate-fade-in-down mb-6`.trim()}
           >
             <div className="flex items-center gap-2">
               <FiAlertCircle className="h-5 w-5 shrink-0" />
@@ -144,7 +162,7 @@ function InsightsPageContent() {
                 connected. Connect to MongoDB to view articles and insights.
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
 
         <PublicPageHeader
@@ -167,6 +185,9 @@ function InsightsPageContent() {
             <div className="mt-8 w-full max-w-full px-1 sm:px-0">
               <button
                 type="button"
+                onMouseEnter={() => {
+                  void import("@/features/insights/WeeklyDigestModal");
+                }}
                 onClick={() => setDigestOpen(true)}
                 className={`${BTN_MARKETING_SOFT_CLASS} group mx-auto flex w-full max-w-md flex-wrap items-center justify-center gap-x-2 gap-y-1 !px-4 !py-3 !text-sm !tracking-normal sm:w-auto sm:max-w-none sm:flex-nowrap sm:!px-5 sm:!py-2.5`.trim()}
               >
@@ -196,15 +217,11 @@ function InsightsPageContent() {
 
         <div className="mt-12 grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="flex flex-col gap-6 lg:col-span-8">
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.15 }}
-            >
-              <PublicLiquidGlassCard>
-                <div className="relative z-10 mb-4 flex items-center justify-between gap-4 sm:mb-5">
+            <section className="animate-fade-in-up">
+              <div className="space-y-4 sm:space-y-5">
+                <div className="flex items-center justify-between gap-4">
                   <h2
-                    className={`${titleAccent} relative z-10 mb-0 text-xl sm:text-2xl`.trim()}
+                    className={`${titleAccent} mb-0 text-xl sm:text-2xl`.trim()}
                   >
                     This Week&apos;s Top Stories
                   </h2>
@@ -217,19 +234,18 @@ function InsightsPageContent() {
                   </Link>
                 </div>
 
-                <div className="relative z-10">
-                  {loading ? (
+                <div>
+                  {articlesLoading ? (
                     <LoadingState size="md" className="py-8" />
                   ) : topStories.length > 0 ? (
                     <div className="space-y-3">
                       {topStories.slice(0, 3).map((article, index) => (
-                        <motion.div
+                        <div
                           key={article._id || article.url || index}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{
-                            duration: 0.4,
-                            delay: 0.2 + index * 0.08,
+                          className="animate-fade-in-up"
+                          style={{
+                            animationDelay: `${120 + index * 60}ms`,
+                            animationFillMode: "backwards",
                           }}
                         >
                           <FeaturedStoryCard
@@ -237,7 +253,7 @@ function InsightsPageContent() {
                             featured={index === 0}
                             onReadMore={handleReadMore}
                           />
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   ) : (
@@ -249,14 +265,10 @@ function InsightsPageContent() {
                     </div>
                   )}
                 </div>
-              </PublicLiquidGlassCard>
-            </motion.section>
+              </div>
+            </section>
 
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-            >
+            <section className="animate-fade-in-up animation-delay-300">
               <PublicLiquidGlassCard>
                 <h2
                   className={`${titleAccent} relative z-10 mb-4 text-xl sm:mb-5 sm:text-2xl`.trim()}
@@ -280,20 +292,20 @@ function InsightsPageContent() {
                         description={`${trendingTopics.length} topics appearing most often in this week's coverage`}
                       />
                     </div>
-                  ) : (
+                  ) : statsLoading ? (
                     <LoadingState size="sm" className="py-6" />
+                  ) : (
+                    <p className="text-muted py-6 text-center text-sm">
+                      Insights will appear once article stats are available.
+                    </p>
                   )}
                 </div>
               </PublicLiquidGlassCard>
-            </motion.section>
+            </section>
           </div>
 
           <div className="flex flex-col gap-6 lg:col-span-4">
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
+            <section className="animate-fade-in-up animation-delay-300">
               <PublicLiquidGlassCard>
                 <h3
                   className={`${titleAccent} relative z-10 mb-3 text-lg sm:mb-4`.trim()}
@@ -304,19 +316,10 @@ function InsightsPageContent() {
                 <div className="relative z-10">
                   {trendingTopics.length > 0 ? (
                     <div className="flex flex-wrap gap-2">
-                      {trendingTopics.map((topic, index) => (
-                        <motion.span
-                          key={topic}
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{
-                            duration: 0.3,
-                            delay: 0.3 + index * 0.04,
-                          }}
-                          className={TOPIC_CHIP_CLASS}
-                        >
+                      {trendingTopics.map((topic) => (
+                        <span key={topic} className={TOPIC_CHIP_CLASS}>
                           {topic}
-                        </motion.span>
+                        </span>
                       ))}
                     </div>
                   ) : (
@@ -324,13 +327,9 @@ function InsightsPageContent() {
                   )}
                 </div>
               </PublicLiquidGlassCard>
-            </motion.section>
+            </section>
 
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
+            <section className="animate-fade-in-up animation-delay-600">
               <PublicLiquidGlassCard>
                 <h3
                   className={`${titleAccent} relative z-10 mb-3 text-lg sm:mb-4`.trim()}
@@ -363,13 +362,9 @@ function InsightsPageContent() {
                   />
                 </div>
               </PublicLiquidGlassCard>
-            </motion.section>
+            </section>
 
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.35 }}
-            >
+            <section className="animate-fade-in-up animation-delay-600">
               <PublicLiquidGlassCard>
                 <div className="relative z-10 text-center">
                   <h3
@@ -380,36 +375,44 @@ function InsightsPageContent() {
                   <p className="mb-4">
                     Browse every saved article with filters and search
                   </p>
-                  <Link
+                  <LiquidGlassCta
                     href="/articles"
-                    className={`${BTN_GRADIENT_PRIMARY_CLASS} px-5 py-2.5`.trim()}
+                    size="sm"
+                    className="!px-5 !py-2.5 text-sm"
                   >
                     Browse All Articles
                     <FiArrowRight className="h-4 w-4" />
-                  </Link>
+                  </LiquidGlassCta>
                 </div>
               </PublicLiquidGlassCard>
-            </motion.section>
+            </section>
           </div>
         </div>
       </PublicPageFrame>
 
-      <FinTechChatBot articles={articles} />
+      {loadDeferredUi && <FinTechChatBot articles={articles} />}
 
-      <WeeklyDigestModal
-        isOpen={digestOpen}
-        onClose={() => setDigestOpen(false)}
-        articles={articles}
-        stats={weeklyStats}
-        weekStart={weeklyDigestData?.weekStart}
-        weekEnd={weeklyDigestData?.weekEnd}
-      />
+      {digestOpen ? (
+        <WeeklyDigestModal
+          isOpen={digestOpen}
+          onClose={() => setDigestOpen(false)}
+          articles={articles}
+          stats={weeklyStats}
+          weekStart={weeklyDigestData?.weekStart}
+          weekEnd={weeklyDigestData?.weekEnd}
+        />
+      ) : null}
 
-      <ArticleDetailModal
-        isOpen={articleModalOpen}
-        onClose={() => setArticleModalOpen(false)}
-        article={selectedArticle}
-      />
+      {articleModalOpen && selectedArticle ? (
+        <ArticleDetailModal
+          isOpen={articleModalOpen}
+          onClose={() => {
+            setArticleModalOpen(false);
+            setSelectedArticle(null);
+          }}
+          article={selectedArticle}
+        />
+      ) : null}
     </PublicPageShell>
   );
 }

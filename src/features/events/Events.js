@@ -1,7 +1,6 @@
 "use client";
 import { linkAccent } from "@/lib/uiClassNames";
 import {
-  BTN_GRADIENT_PRIMARY_CLASS,
   MODAL_BODY_CLASS,
   MODAL_CALLOUT_CLASS,
   MODAL_FILE_BTN_CLASS,
@@ -50,6 +49,7 @@ import {
 } from "@/lib/eventRegistration";
 import EmptyState from "@/components/ui/EmptyState";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import StatusBadge from "@/components/ui/StatusBadge";
 import CustomQuestionsEditor from "@/features/events/CustomQuestionsEditor";
 import {
@@ -744,13 +744,14 @@ export default function Events({ mode }) {
                     </Button>
                     )
                   ) : isRegistrationOpen(event) ? (
-                    <Link
+                    <LiquidGlassCta
                       href={`/events/register/${event._id}`}
+                      size="sm"
+                      className="!px-4 !py-2 text-sm"
                       onClick={(e) => e.stopPropagation()}
-                      className={`${BTN_GRADIENT_PRIMARY_CLASS} !px-4 !py-2 text-sm`.trim()}
                     >
                       Register for Event
-                    </Link>
+                    </LiquidGlassCta>
                   ) : (
                     <span className="text-sm font-medium text-amber-200">
                       {REGISTRATION_CLOSED_MESSAGE}

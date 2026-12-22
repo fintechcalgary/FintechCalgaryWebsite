@@ -7,33 +7,43 @@
 export const modalBackdrop =
   "fixed inset-0 z-[999998] bg-black/80";
 
+/** Fast opacity fade for modal overlay (CSS, not Framer). */
+export const modalOverlayTransition =
+  "transition-opacity duration-150 ease-out motion-reduce:duration-75";
+
+/** Fast panel enter/exit — opacity + slight shift. */
+export const modalPanelTransition =
+  "transition-[opacity,transform] duration-150 ease-out motion-reduce:duration-75";
+
 export const modalContainer =
   "fixed inset-0 z-[999999] flex items-center justify-center p-3 pointer-events-none sm:p-4 md:p-6";
 
+/** Layout/chrome on top of LiquidGlassModalPanel (glass paint lives on the component). */
 export const modalPanel =
-  "w-full overflow-hidden rounded-2xl border border-gray-800/50 bg-gray-900/95 shadow-2xl backdrop-blur-xl pointer-events-auto";
+  "w-full border border-white/10 shadow-2xl";
 
+/** Inset sizing only — avoid 100vw / w-full or the panel wider than the viewport. */
 export const modalPanelBleed =
-  "fixed z-[999999] flex min-h-0 flex-col inset-3 max-h-[calc(100dvh-1.5rem)] w-[calc(100vw-1.5rem)] max-w-[calc(100vw-1.5rem)] sm:inset-4 sm:max-h-[calc(100dvh-2rem)] sm:w-auto sm:max-w-none md:inset-6 lg:inset-x-12 lg:inset-y-8 xl:inset-x-20";
+  "fixed z-[999999] flex min-h-0 min-w-0 !w-auto max-w-full flex-col overflow-x-hidden inset-3 max-h-[calc(100dvh-1.5rem)] sm:inset-4 sm:max-h-[calc(100dvh-2rem)] md:inset-6 lg:inset-x-12 lg:inset-y-8 xl:inset-x-20";
 
 export const modalSectionLabel =
   "mb-3 text-xs font-medium uppercase tracking-wider text-white/45";
 
 export const modalAside =
-  "min-w-0 flex-shrink-0 space-y-6 border-t border-gray-800/50 px-4 py-4 sm:px-5 sm:py-5 lg:w-64 lg:max-w-[18rem] lg:border-l lg:border-t-0 xl:w-72";
+  "min-w-0 w-full flex-shrink-0 space-y-6 border-t border-white/10 px-4 py-4 sm:px-5 sm:py-5 lg:w-64 lg:max-w-[18rem] lg:border-l lg:border-t-0 xl:w-72";
 
 export const modalCallout =
-  "rounded-xl border border-white/10 bg-white/[0.03] p-4";
+  "rounded-xl border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm";
 
 export const modalHeader =
-  "sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-gray-800/50 bg-gray-900/95 px-4 py-4 backdrop-blur-sm sm:px-6 sm:py-5";
+  "z-10 flex items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-5";
 
 export const modalTitle = "text-lg font-bold text-white sm:text-xl";
 
 export const modalBody = "p-4 sm:p-6";
 
 export const modalFooter =
-  "sticky bottom-0 z-10 flex flex-col-reverse gap-3 border-t border-gray-800/50 bg-gray-900/95 px-4 py-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-end sm:px-6 sm:py-5";
+  "z-10 flex flex-col-reverse gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6 sm:py-5";
 
 /** Scrollable body for header/footer split modals (ContentModal). */
 export const modalScrollBody =
@@ -46,17 +56,17 @@ export const modalPanelMaxHeight =
   "max-h-[min(90vh,calc(100dvh-1.5rem))]";
 
 export const modalIconClose =
-  "rounded-xl p-2 text-gray-400 transition-all duration-200 hover:bg-gray-800/50 hover:text-white hover:scale-105";
+  "rounded-xl border border-white/10 bg-white/[0.04] p-2 text-white/50 transition-all duration-200 hover:border-white/20 hover:bg-white/[0.1] hover:text-white hover:scale-105";
 
 export const modalFileButton =
-  "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-gray-700 bg-gray-900/50 px-3 py-2 text-white transition-all duration-200 hover:border-primary hover:bg-gray-700";
+  "inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-white transition-all duration-200 hover:border-primary/40 hover:bg-white/[0.08]";
 
 /* ——— Buttons ——— */
 export const btnDashboardCancel =
-  "flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2 text-sm font-medium text-gray-200 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08] hover:text-white active:scale-[0.98]";
+  "glass glass-button glass-muted glass-lens flex-1 px-4 py-2 text-sm font-medium text-gray-200 active:scale-[0.98]";
 
 export const btnGradientPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-gradient-to-r from-violet-500 via-primary to-purple-600 text-sm font-medium text-white shadow-lg shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/25 hover:shadow-xl hover:shadow-primary/30 hover:brightness-110 active:translate-y-0 active:scale-[0.98]";
+  "glass glass-button glass-clear glass-lens gap-2 px-6 py-3 text-sm font-medium active:scale-[0.98]";
 
 export const btnMarketingPrimary = "btn-marketing-primary";
 
@@ -65,32 +75,48 @@ export const btnMarketingSecondary = "btn-marketing-secondary";
 export const btnMarketingSoft = "btn-marketing-soft";
 
 export const btnSoftChip =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/20 px-4 py-2 text-sm font-medium text-primary transition-all duration-200 hover:bg-primary/30 hover:border-primary/50 active:scale-[0.98]";
+  "glass glass-button glass-chip-soft glass-lens gap-2 active:scale-[0.98]";
 
 export const btnChip =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/15 px-4 py-2 text-sm font-medium text-primary transition-all duration-200 hover:border-primary/50 hover:bg-primary/25 active:scale-[0.98]";
+  "glass glass-button glass-chip glass-lens gap-2 active:scale-[0.98]";
 
 export const btnSuccessSoft =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/15 px-4 py-2 text-sm font-medium text-emerald-300 transition-all duration-200 hover:bg-emerald-500/25 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "glass glass-button glass-success glass-lens gap-2 px-4 py-2 text-sm font-medium text-emerald-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 export const btnDangerSoft =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-300 transition-all duration-200 hover:bg-red-500/20 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "glass glass-button glass-danger glass-lens gap-2 px-4 py-2 text-sm font-medium text-red-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 
 export const btnReadMoreSubtle =
-  "flex cursor-pointer items-center gap-2 self-start rounded-xl border border-primary/35 bg-gradient-to-r from-primary/15 to-purple-500/15 px-3 py-1.5 text-sm font-medium text-primary backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-primary/55 hover:from-primary/25 hover:to-purple-500/25 hover:shadow-lg hover:shadow-primary/15";
+  "glass glass-button glass-read-more glass-lens flex cursor-pointer items-center gap-2 active:scale-[0.98]";
 
 /* ——— Surfaces ——— */
 export const glassCard =
-  "rounded-2xl border border-gray-800/50 bg-gradient-to-br from-gray-900/40 to-gray-800/20 backdrop-blur-sm transition-all duration-500 hover:border-primary/30";
+  "glass glass-surface rounded-2xl border border-gray-800/50 transition-all duration-500 hover:border-primary/30";
 
 export const adminPanel =
-  "rounded-2xl border border-white/10 bg-gray-900/60 backdrop-blur-xl";
+  "glass glass-surface rounded-2xl border border-white/10";
 
 export const insetCard =
-  "rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-3 transition-colors hover:border-primary/30 hover:bg-white/[0.04]";
+  "glass rounded-xl border border-white/10 px-3.5 py-3 transition-colors hover:border-primary/30";
 
 export const topicChip =
-  "cursor-pointer whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 text-sm font-medium text-gray-200 transition-colors hover:border-primary/40 hover:text-white";
+  "glass glass-lens cursor-pointer whitespace-nowrap rounded-full border border-white/10 px-3 py-1.5 text-sm font-medium text-gray-200 transition-colors hover:border-primary/40 hover:text-white";
+
+/** Segmented control track (scope toggles, tab strips inside a card). */
+export const segmentTrack =
+  "flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] p-1";
+
+export const segmentButtonActive =
+  "glass glass-clear glass-lens rounded-xl px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/15";
+
+export const segmentButtonIdle =
+  "rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-all hover:bg-white/[0.06] hover:text-white";
+
+export const segmentIconActive =
+  "glass glass-clear glass-lens rounded-xl p-2.5 text-white ring-1 ring-white/15";
+
+export const segmentIconIdle =
+  "rounded-xl p-2.5 text-gray-400 transition-all hover:bg-white/[0.06] hover:text-white";
 
 /* ——— Alerts ——— */
 export const alertError =
@@ -157,7 +183,7 @@ export const statBand =
 
 /* ——— Pagination ——— */
 export const pagination =
-  "grid w-full grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-gray-900/60 px-3 py-3 shadow-lg shadow-black/25 backdrop-blur-xl sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-4 sm:py-2.5";
+  "glass glass-surface grid w-full grid-cols-1 gap-3 rounded-2xl border border-white/10 px-3 py-3 shadow-lg shadow-black/25 sm:grid-cols-3 sm:items-center sm:gap-2 sm:px-4 sm:py-2.5";
 
 export const paginationZone = "flex items-center gap-2";
 

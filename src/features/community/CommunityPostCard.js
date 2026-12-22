@@ -1,5 +1,5 @@
 "use client";
-import { BTN_GRADIENT_PRIMARY_CLASS, BTN_SOFT_CHIP_CLASS } from "@/lib/uiTokens";
+import { BTN_SOFT_CHIP_CLASS } from "@/lib/uiTokens";
 
 import Link from "next/link";
 import { CalendarGlyph } from "@/lib/chromaticIcons";
@@ -10,6 +10,7 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import LiquidGlassCta from "@/components/ui/LiquidGlassCta";
 import StatusBadge from "@/components/ui/StatusBadge";
 import IconButton from "@/components/ui/IconButton";
 import { normalizeDate, startOfToday } from "@/lib/dates";
@@ -98,12 +99,9 @@ export default function CommunityPostCard({
       </Link>
 
       <div className="flex flex-wrap items-center gap-3 px-6 pb-6">
-        <Link
-          href={href}
-          className={`${BTN_GRADIENT_PRIMARY_CLASS} px-4 py-2`.trim()}
-        >
+        <LiquidGlassCta href={href} size="sm" className="!px-4 !py-2 text-sm">
           View Details
-        </Link>
+        </LiquidGlassCta>
 
         {post.registrationUrl && isUpcoming ? (
           <a

@@ -1,5 +1,5 @@
 "use client";
-import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, BTN_DANGER_SOFT_CLASS, BTN_SUCCESS_SOFT_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
+import { ALERT_ERROR_CLASS, BTN_CHIP_CLASS, FILE_INPUT_CLASS } from "@/lib/uiTokens";
 import IconGlyph from "@/components/ui/IconGlyph";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import PartnersStatCard from "@/features/partners/admin/PartnersStatCard";
@@ -560,16 +560,18 @@ export default function ContractsPage() {
                                 contract.eoiPdf.uploadedAt,
                               ).toLocaleDateString()}`}
                           </span>
-                          <button
+                          <Button
+                            type="button"
+                            variant="ghost"
                             onClick={() => triggerPdfUpload(contract)}
                             disabled={uploadingId === contract._id}
-                            className="px-3 py-2 rounded-lg bg-gray-800/50 border border-gray-700/50 text-gray-300 hover:bg-gray-700/50 transition-all duration-300 flex items-center gap-2 text-xs disabled:opacity-50"
+                            className="!px-3 !py-2 text-xs"
                           >
                             <FiUpload className="w-3.5 h-3.5" />
                             {uploadingId === contract._id
                               ? "Uploading..."
                               : "Replace"}
-                          </button>
+                          </Button>
                         </>
                       ) : (
                         <>
@@ -577,23 +579,27 @@ export default function ContractsPage() {
                             <FiFileText className="w-4 h-4" />
                             No EOI PDF attached
                           </span>
-                          <button
+                          <Button
+                            type="button"
+                            variant="soft"
                             onClick={() => triggerPdfUpload(contract)}
                             disabled={uploadingId === contract._id}
-                            className="px-4 py-2 rounded-lg bg-yellow-600/20 border border-yellow-500/30 text-yellow-400 hover:bg-yellow-600/30 transition-all duration-300 flex items-center gap-2 text-sm disabled:opacity-50"
+                            className="!px-4 !py-2 text-sm"
                           >
                             <FiUpload className="w-4 h-4" />
                             {uploadingId === contract._id
                               ? "Uploading..."
                               : "Attach EOI PDF"}
-                          </button>
+                          </Button>
                         </>
                       )}
                     </div>
 
                     {isActive && (
                       <div className="flex flex-wrap items-center gap-3">
-                        <button
+                        <Button
+                          type="button"
+                          variant="success-soft"
                           onClick={() =>
                             openStageModal(
                               contract,
@@ -606,25 +612,25 @@ export default function ContractsPage() {
                               ? "Attach the EOI PDF before advancing past EOI Submission"
                               : undefined
                           }
-                          className={BTN_SUCCESS_SOFT_CLASS}
                         >
                           <FiCheck className="w-4 h-4" />
                           {isFinalStage
                             ? "Approve & Complete"
                             : "Approve & Advance"}
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="danger-soft"
                           onClick={() =>
                             openStageModal(
                               contract,
                               CONTRACT_STAGE_ACTIONS.DO_NOT_PROCEED,
                             )
                           }
-                          className={BTN_DANGER_SOFT_CLASS}
                         >
                           <FiX className="w-4 h-4" />
                           Do Not Proceed
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </div>

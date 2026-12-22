@@ -1,5 +1,5 @@
 "use client";
-import { body, linkUnderline, muted, titleAccent } from "@/lib/uiClassNames";
+import { body, insetCard, linkUnderline, muted, titleAccent } from "@/lib/uiClassNames";
 import { ALERT_ERROR_CLASS } from "@/lib/uiTokens";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
 import LiquidGlassButton from "@/components/ui/LiquidGlassButton";
@@ -431,7 +431,7 @@ export default function JoinPage() {
                             <span className="text-red-400">*</span>
                           </label>
                           {resumeFileName ? (
-                            <div className="flex items-center justify-between p-3 bg-gray-900/50 border border-gray-700 rounded-lg">
+                            <div className={`${insetCard} flex items-center justify-between`}>
                               <div className="flex items-center gap-2">
                                 <IconGlyph icon={FiUpload} iconClassName="w-4 h-4" />
                                 <span className="text-white text-sm">
@@ -447,12 +447,12 @@ export default function JoinPage() {
                               </button>
                             </div>
                           ) : (
-                            <div
+                            <LiquidGlassCard
                               {...dragHandlers}
-                              className={`border-2 border-dashed rounded-lg p-6 text-center transition-colors ${
+                              className={`border-2 border-dashed p-6 text-center transition-colors ${
                                 isDragOver
-                                  ? "border-primary bg-primary/10"
-                                  : "border-gray-700 bg-gray-900/30 hover:border-gray-600"
+                                  ? "border-primary ring-1 ring-primary/30"
+                                  : "border-white/15 hover:border-white/25"
                               }`}
                             >
                               <input
@@ -478,7 +478,7 @@ export default function JoinPage() {
                                   PDF only, max 5MB
                                 </span>
                               </label>
-                            </div>
+                            </LiquidGlassCard>
                           )}
                         </div>
 

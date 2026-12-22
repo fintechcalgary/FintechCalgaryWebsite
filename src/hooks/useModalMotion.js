@@ -3,47 +3,52 @@
 import { useMemo } from "react";
 import { useReducedMotion } from "framer-motion";
 
-const EASE = [0.25, 0.1, 0.25, 1];
-const OPEN = { duration: 0.3, ease: EASE };
-const CLOSE = { duration: 0.26, ease: EASE };
+const EASE_OUT = [0.25, 0.1, 0.25, 1];
+const OPEN_MS = 0.18;
+const CLOSE_MS = 0.14;
 
-function fade(reduced) {
-  if (reduced) {
-    const t = { duration: 0.15, ease: "linear" };
-    return {
-      initial: { opacity: 0 },
-      animate: { opacity: 1 },
-      exit: { opacity: 0, transition: t },
-      transition: t,
-    };
-  }
+function timings(reduced) {
+  if (reduced) return { open: 0.12, close: 0.1 };
+  return { open: OPEN_MS, close: CLOSE_MS };
+}
+
+function overlayVariants(reduced) {
+  const { open, close } = timings(reduced);
   return {
-    initial: { opacity: 0 },
-    animate: { opacity: 1 },
-    exit: { opacity: 0, transition: CLOSE },
-    transition: OPEN,
+    closed: { opacity: 0, transition: { duration: close, ease: EASE_OUT } },
+    open: { opacity: 1, transition: { duration: open, ease: EASE_OUT } },
   };
 }
 
-/** Shared modal enter/exit (opacity; bleed modals add a small vertical slide). */
+function panelVariants(reduced, y = 8) {
+  const { open, close } = timings(reduced);
+  if (reduced) return overlayVariants(reduced);
+  return {
+    closed: {
+      opacity: 0,
+      y: y * 0.75,
+      scale: 0.992,
+      transition: { duration: close, ease: EASE_OUT },
+    },
+    open: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { duration: open, ease: EASE_OUT },
+    },
+  };
+}
+
+/** Variant-based modal motion (open/closed) — works with portaled modals on close. */
 export function useModalMotion() {
   const reduced = useReducedMotion();
 
-  return useMemo(() => {
-    const shared = fade(reduced);
-    const bleedPanel = reduced
-      ? shared
-      : {
-          initial: { opacity: 0, y: 14 },
-          animate: { opacity: 1, y: 0 },
-          exit: { opacity: 0, y: 10, transition: CLOSE },
-          transition: OPEN,
-        };
-
-    return {
-      backdrop: shared,
-      panel: shared,
-      bleedPanel,
-    };
-  }, [reduced]);
+  return useMemo(
+    () => ({
+      overlayVariants: overlayVariants(reduced),
+      panelVariants: panelVariants(reduced, 8),
+      bleedPanelVariants: panelVariants(reduced, 10),
+    }),
+    [reduced],
+  );
 }

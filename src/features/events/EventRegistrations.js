@@ -1,5 +1,6 @@
 "use client";
 import LiquidGlassCard from "@/components/ui/LiquidGlassCard";
+import { insetCard } from "@/lib/uiClassNames";
 import IconGlyph from "@/components/ui/IconGlyph";
 import { CalendarGlyph } from "@/lib/chromaticIcons";
 import { useState, useEffect } from "react";
@@ -265,10 +266,7 @@ export default function EventRegistrations({ eventId }) {
                           if (!displayValue && !isFile) return null;
 
                           return (
-                            <div
-                              key={question.id}
-                              className="rounded-xl border border-gray-700/50 bg-gray-800/30 p-4"
-                            >
+                            <div key={question.id} className={insetCard}>
                               <p className="text-muted mb-2 text-sm">
                                 {question.label}
                               </p>
