@@ -1,6 +1,7 @@
 import cloudinary from "@/lib/cloudinary";
 import {
   EVENT_STAFF_DOWNLOAD_PREFIXES,
+  cloudinaryPrivateDownloadPublicId,
   isPublicIdUnderAllowedPrefixes,
   parseCloudinaryDeliveryUrl,
 } from "@/lib/cloudinaryDelivery";
@@ -49,7 +50,7 @@ export function getCloudinaryPrivateDownloadUrl(
   }
 
   const downloadUrl = cloudinary.utils.private_download_url(
-    parsed.publicId,
+    cloudinaryPrivateDownloadPublicId(parsed),
     parsed.format,
     {
       resource_type: parsed.resourceType,

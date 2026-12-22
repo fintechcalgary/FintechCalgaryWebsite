@@ -1,6 +1,7 @@
 import { describe, expect, it, beforeEach, afterEach } from "vitest";
 import cloudinary from "./cloudinary";
 import {
+  cloudinaryPrivateDownloadPublicId,
   getStaffCloudinaryFileApiUrl,
   isPublicIdUnderAllowedPrefixes,
   parseCloudinaryDeliveryUrl,
@@ -20,27 +21,31 @@ describe("parseCloudinaryDeliveryUrl", () => {
   });
 
   it("parses image PDF delivery URLs", () => {
-    expect(
-      parseCloudinaryDeliveryUrl(
-        "https://res.cloudinary.com/duf0q5jjv/image/upload/v1797973074/eventRegistrationAttachments/pc5fmacrvyofwv1cnbb6.pdf",
-      ),
-    ).toEqual({
+    const parsed = parseCloudinaryDeliveryUrl(
+      "https://res.cloudinary.com/duf0q5jjv/image/upload/v1797973074/eventRegistrationAttachments/pc5fmacrvyofwv1cnbb6.pdf",
+    );
+    expect(parsed).toEqual({
       resourceType: "image",
       publicId: "eventRegistrationAttachments/pc5fmacrvyofwv1cnbb6",
       format: "pdf",
     });
+    expect(cloudinaryPrivateDownloadPublicId(parsed)).toBe(
+      "eventRegistrationAttachments/pc5fmacrvyofwv1cnbb6",
+    );
   });
 
   it("parses raw uploads", () => {
-    expect(
-      parseCloudinaryDeliveryUrl(
-        "https://res.cloudinary.com/duf0q5jjv/raw/upload/v123/eventApplicationDocuments/rules.pdf",
-      ),
-    ).toEqual({
+    const parsed = parseCloudinaryDeliveryUrl(
+      "https://res.cloudinary.com/duf0q5jjv/raw/upload/v123/eventApplicationDocuments/rules.pdf",
+    );
+    expect(parsed).toEqual({
       resourceType: "raw",
       publicId: "eventApplicationDocuments/rules",
       format: "pdf",
     });
+    expect(cloudinaryPrivateDownloadPublicId(parsed)).toBe(
+      "eventApplicationDocuments/rules.pdf",
+    );
   });
 
   it("rejects other clouds", () => {
@@ -114,5 +119,14 @@ describe("getCloudinaryPrivateDownloadUrl", () => {
     expect(downloadUrl).toContain("api.cloudinary.com");
     expect(downloadUrl).toContain("signature=");
     expect(downloadUrl).toContain("public_id=");
+  });
+
+  it("includes file extension in public_id for raw registration attachments", () => {
+    const url =
+      "https://res.cloudinary.com/duf0q5jjv/raw/upload/v1797973074/eventRegistrationAttachments/znzyiimouwm9km9sotr7.pdf";
+    const downloadUrl = getCloudinaryPrivateDownloadUrl(url);
+    expect(downloadUrl).toContain(
+      "public_id=eventRegistrationAttachments%2Fznzyiimouwm9km9sotr7.pdf",
+    );
   });
 });

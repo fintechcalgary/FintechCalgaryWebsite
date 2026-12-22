@@ -72,6 +72,17 @@ export function parseCloudinaryDeliveryUrl(url, { strictCloud = true } = {}) {
   return { resourceType, publicId, format };
 }
 
+/**
+ * public_id for Cloudinary's private_download_url API.
+ * Raw assets keep the extension on public_id; image/video do not.
+ */
+export function cloudinaryPrivateDownloadPublicId(parsed) {
+  if (parsed.resourceType === "raw") {
+    return `${parsed.publicId}.${parsed.format}`;
+  }
+  return parsed.publicId;
+}
+
 /** Client-safe link to the authenticated staff download API. */
 export function getStaffCloudinaryFileApiUrl(url, { attachment = false } = {}) {
   const parsed = parseCloudinaryDeliveryUrl(url, { strictCloud: false });
