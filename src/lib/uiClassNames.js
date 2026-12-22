@@ -20,7 +20,7 @@ export const modalContainer =
 
 /** Layout/chrome on top of LiquidGlassModalPanel (glass paint lives on the component). */
 export const modalPanel =
-  "w-full border border-white/10 shadow-2xl";
+  "mx-auto w-full border border-white/10 shadow-2xl";
 
 /** Inset sizing only — avoid 100vw / w-full or the panel wider than the viewport. */
 export const modalPanelBleed =

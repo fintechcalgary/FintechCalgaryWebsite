@@ -90,7 +90,7 @@ export default function ModalRoot({
             className={`${modalContainer} !pointer-events-none ${containerClassName}`.trim()}
           >
             <div
-              className={`w-full pointer-events-auto ${modalPanelTransition} ${
+              className={`pointer-events-auto w-auto max-w-full min-w-0 ${modalPanelTransition} ${
                 isShown
                   ? "translate-y-0 scale-100 opacity-100"
                   : "translate-y-2 scale-[0.992] opacity-0"
